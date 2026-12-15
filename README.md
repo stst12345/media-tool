@@ -68,3 +68,7 @@ LD_LIBRARY_PATH=/workspace/.libs/usr/lib/x86_64-linux-gnu python3 tests/test_ui.
 - PDF 기능은 합치기·나누기만이며 **PDF 내부 사진을 재압축하지 않습니다**(용량이 줄지 않음). FAQ에 명시했습니다.
 - 목표 용량이 너무 작으면 해상도가 크게 줄어듭니다(예: 5.4MB → 100KB는 917px). 결과에 표시됩니다.
 - 아주 큰 이미지(수천만 화소)는 기기 메모리에 따라 느려질 수 있습니다.
+
+---
+
+배포: Cloudflare Pages · Git 자동배포(`main` 푸시 시 자동 반영, 빌드 명령 없음) · 2026-12-15 연결
