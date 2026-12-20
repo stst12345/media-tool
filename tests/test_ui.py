@@ -385,7 +385,7 @@ def main():
         hrefs = {h: u for h, u in ep.eval_on_selector_all("link[rel='alternate']", "els => els.map(e => [e.hreflang, e.href])")}
         check("hreflang 링크 ko/en/x-default",
               hrefs.get("ko") == "https://file.1yeol.com/" and hrefs.get("en") == "https://file.1yeol.com/en/" and hrefs.get("x-default") == "https://file.1yeol.com/", str(hrefs))
-        check("EN 동적 canonical", ep.get_attribute("link[rel='canonical']", "href") == "https://file.1yeol.com/en/")
+        check("EN 기본: canonical은 루트 유지(한국어 색인 보호)", ep.get_attribute("link[rel='canonical']", "href") == "https://file.1yeol.com/", str(ep.get_attribute("link[rel='canonical']", "href")))
 
         # 2) KR / EN 토글 → 즉시 전환 + localStorage + URL 동기화
         ep.click('.lang-btn[data-lang-set="ko"]')
@@ -401,6 +401,7 @@ def main():
         check("토글 EN: 영문 복귀", ep.get_attribute("html", "lang") == "en" and "FileDiet" in ep.title())
         check("토글 EN: localStorage en", ep.evaluate("() => localStorage.getItem('filediet.lang')") == "en")
         check("토글 EN: URL(/en/) 동기화", ep.evaluate("() => location.pathname") == "/en/", ep.evaluate("() => location.href"))
+        check("토글 EN: canonical /en/", ep.get_attribute("link[rel='canonical']", "href") == "https://file.1yeol.com/en/", str(ep.get_attribute("link[rel='canonical']", "href")))
         ep.reload()
         ep.wait_for_timeout(600)
         check("/en/ 정적 페이지 영문 렌더", ep.get_attribute("html", "lang") == "en" and "FileDiet" in ep.title() and "without uploading" in ep.inner_text("h1"), ep.title())
@@ -477,6 +478,7 @@ def main():
         pp.goto(url + "?lang=en")
         pp.wait_for_timeout(400)
         check("우선순위: ?lang=en이 localStorage보다 우선", pp.evaluate("() => window.__FILEDIET.getState().lang") == "en" and "FileDiet" in pp.title() and "Shrink JPG" in pp.get_attribute('meta[name="description"]', "content"), pp.title())
+        check("우선순위: ?lang=en canonical /en/", pp.get_attribute("link[rel='canonical']", "href") == "https://file.1yeol.com/en/", str(pp.get_attribute("link[rel='canonical']", "href")))
         check("우선순위: ?lang=en og:title/description 영문",
               "FileDiet" in pp.get_attribute('meta[property="og:title"]', "content")
               and "never sent" in pp.get_attribute('meta[property="og:description"]', "content"))

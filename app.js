@@ -192,6 +192,16 @@
     });
   }
 
+  function canonicalForLocation() {
+    const path = location.pathname || '/';
+    if (/^\/en(\/|$)/.test(path)) return 'https://file.1yeol.com/en/';
+    try {
+      const q = new URLSearchParams(location.search).get('lang');
+      if (q === 'en') return 'https://file.1yeol.com/en/';
+    } catch (e) { /* ignore */ }
+    return 'https://file.1yeol.com/';
+  }
+
   function applyLang(lang, opts) {
     LANG = lang === 'ko' ? 'ko' : 'en';
     document.documentElement.lang = LANG;
@@ -200,7 +210,7 @@
     applyStaticI18n();
 
     /* <title> · 메타 · OG · Twitter */
-    const canonical = LANG === 'en' ? 'https://file.1yeol.com/en/' : 'https://file.1yeol.com/';
+    const canonical = canonicalForLocation();
     document.title = t('meta.title');
     setMeta('meta[name="description"]', t('meta.description'));
     setMeta('meta[name="keywords"]', t('meta.keywords'));
@@ -1315,8 +1325,8 @@
     btn.addEventListener('click', () => {
       const next = btn.getAttribute('data-lang-set') === 'ko' ? 'ko' : 'en';
       if (next === LANG) return;
-      applyLang(next, { persist: true });
       syncUrlLanguage(next);
+      applyLang(next, { persist: true });
     });
   });
 
