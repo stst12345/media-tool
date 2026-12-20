@@ -10,19 +10,30 @@
 ## 파일 구성
 
 ```
-index.html           메인 페이지 (3개 도구 + 신뢰 섹션 + 제출처별 기준 표 + FAQ)
+index.html           메인 페이지 (한국어 원본 · 3개 도구 + 신뢰 섹션 + 제출처별 기준 표 + FAQ)
+en/index.html        영문 정적 페이지 (tools/build_en.py 로 index.html을 영문 렌더해 생성)
+i18n.js              KR/EN 문자열 사전 (UI·메타·JSON-LD 문구 전체)
 style.css            디자인 시스템 (청약 계산기와 같은 계열, 초록 계열 브랜드)
-app.js               모든 처리 로직 (Canvas · pdf-lib · JSZip). 네트워크 전송 없음
-privacy.html         개인정보처리방침 (파일 미전송·미저장 명시)
+app.js               모든 처리 로직 (Canvas · pdf-lib · JSZip) + 언어 전환·메타 동기화. 네트워크 전송 없음
+privacy.html         개인정보처리방침 (한국어) · en/privacy.html (English)
 vendor/pdf-lib.min.js  PDF 합치기·나누기 (MIT, 1.17.1, 로컬 번들 — CDN 요청 없음)
 vendor/jszip.min.js    ZIP 묶기 (MIT, 3.10.1, 로컬 번들)
 ads.txt              google.com, pub-3132562341790872, DIRECT, f08c47fec0942fa0
 robots.txt / sitemap.xml / _headers / og-image.png
-tests/test_ui.py     실제 파일로 압축·변환·PDF를 돌려 결과까지 검증 (Playwright)
+tests/test_ui.py     실제 파일로 압축·변환·PDF를 돌려 결과까지 검증 (Playwright) + EN/KR·SEO 검증
 tests/make_fixtures.py  테스트용 사진 3장 + PDF 2개 생성
 tools/make_og.py     og-image.png 생성
+tools/build_en.py    en/index.html 정적 영문 페이지 생성기
 screenshots/         PC·모바일 스크린샷
 ```
+
+## 다국어 (KR / EN) · 글로벌 SEO
+
+- **언어 결정 우선순위**: ① URL 경로 `/en/`(또는 `/en/index.html`) · 쿼리 `?lang=en` / `?lang=ko` → ② `localStorage['filediet.lang']` → ③ `navigator.language`(`ko`로 시작하면 한국어, 그 외 기본 영어)
+- 헤더 우측 상단 `KR / EN` 토글: 클릭 즉시 전체 UI·`<html lang>`·`<title>`·`<meta name="description">`·OG/Twitter 메타·JSON-LD가 전환되고 `localStorage`에 저장, URL도 `/en/` ↔ `/` 로 동기화
+- `/en/`은 `en/index.html` 정적 페이지(서버 응답 HTML부터 영문)이고, 루트의 `?lang=en` 진입도 JS가 즉시 메타·본문을 영문화
+- `hreflang` ko / en / x-default + canonical, `sitemap.xml`에 `/en/`·hreflang 반영, 영문 개인정보처리방침 `/en/privacy.html`
+- `index.html`이나 `i18n.js` 문구를 고친 뒤에는 `python3 tools/build_en.py`로 `en/index.html`을 다시 생성할 것
 
 ## 처리 방식
 
@@ -35,15 +46,16 @@ screenshots/         PC·모바일 스크린샷
 | PDF | `pdf-lib` 로드 → `copyPages`/`save` | 암호화 PDF는 열 수 없다는 안내 |
 | ZIP | `JSZip` (STORE) | 이미 압축된 사진을 다시 압축하지 않아 빠름 |
 
-처리 중 파일은 브라우저 메모리에만 있고, `localStorage`·쿠키도 쓰지 않습니다.
+처리 중 파일은 브라우저 메모리에만 있고, 저장하지 않습니다. 브라우저 저장소에는 언어 선택(`localStorage['filediet.lang']`)만 기억합니다.
 
-## 검증 (2026-12-15)
+## 검증 (2026-12-20)
 
 ```bash
+LD_LIBRARY_PATH=/workspace/.libs/usr/lib/x86_64-linux-gnu python3 tools/build_en.py   # 문구 변경 후 en/index.html 갱신
 LD_LIBRARY_PATH=/workspace/.libs/usr/lib/x86_64-linux-gnu python3 tests/test_ui.py
 ```
 
-74개 항목 통과 ✅ — 주요 결과:
+한국어 기본 흐름(2026-12-15 기준 74개 항목) + 다국어·글로벌 SEO 검증(EN 기본·토글·localStorage/URL 우선순위·영문 압축/PDF 결과·`/en/` 정적 페이지·hreflang·sitemap·한글 잔여 0)까지 모두 통과 ✅
 
 - 5.4MB JPG → 목표 200KB에서 202,017B(197KB, 1215×810) / 목표 100KB에서 95,774B
 - 724KB PNG → 200KB에서 WebP 201,590B(1600×1200, `PNG→WebP`), 100KB에서 100,636B

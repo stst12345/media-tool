@@ -89,7 +89,7 @@ def main():
 
     with sync_playwright() as p:
         b = p.chromium.launch(args=["--no-sandbox"])
-        ctx = b.new_context(viewport={"width": 1440, "height": 1000}, accept_downloads=True)
+        ctx = b.new_context(viewport={"width": 1440, "height": 1000}, locale="ko-KR", accept_downloads=True)
 
         def route(r):
             u = r.request.url
@@ -110,6 +110,9 @@ def main():
 
         print("\n[A] 첫 화면")
         check("제목", "파일다이어트" in pg.title(), pg.title())
+        check("기본 언어 ko (한국어 브라우저)", pg.get_attribute("html", "lang") == "ko", str(pg.get_attribute("html", "lang")))
+        check("KR/EN 토글 버튼", pg.eval_on_selector_all(".lang-btn[data-lang-set]", "els => els.length") == 2)
+        check("hreflang ko/en/x-default", pg.eval_on_selector_all("link[rel='alternate']", "els => els.map(e => e.hreflang).sort().join(',')") == "en,ko,x-default")
         check("히어로 문구", "서버로 안 보내고" in pg.inner_text("h1"))
         check("상단 안심 문구", "브라우저 안에서 1초 만에" in pg.inner_text(".hero-lead"))
         check("광고 영역 3곳", pg.eval_on_selector_all("ins.adsbygoogle", "els => els.length") == 3,
@@ -312,7 +315,7 @@ def main():
         # ---- 모바일 스크린샷 (파일 넣고 처리한 상태) ----
         print("\n[SHOT] 모바일")
         ctx2 = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2,
-                             is_mobile=True, has_touch=True, accept_downloads=True)
+                             locale="ko-KR", is_mobile=True, has_touch=True, accept_downloads=True)
         pg2 = ctx2.new_page()
         pg2.goto(url)
         pg2.wait_for_timeout(500)
@@ -329,6 +332,179 @@ def main():
         for f in sorted(SHOTS.glob("1*.png")):
             print("  saved", f.name)
         ctx2.close()
+
+        # ---- 다국어(EN/KR) · 글로벌 SEO ----
+        print("\n[J] 다국어(EN/KR) · 글로벌 SEO")
+        en_ctx = b.new_context(viewport={"width": 1440, "height": 1000}, locale="en-US", accept_downloads=True)
+        en_ctx.route("**/*", route)
+        en_requests = []
+        en_errors = []
+        ep = en_ctx.new_page()
+        ep.on("request", lambda req: en_requests.append((req.method, req.url)))
+        ep.on("pageerror", lambda e: en_errors.append(str(e)))
+        ep.on("console", lambda m: en_errors.append(m.text) if m.type == "error" else None)
+
+        def hangul_left(page):
+            return page.evaluate("""() => {
+                const out = [];
+                const re = /[\uAC00-\uD7A3]/;
+                const body = document.body.textContent || '';
+                if (re.test(body)) out.push('text:' + (body.match(/[\uAC00-\uD7A3]+/g) || []).slice(0, 5).join(','));
+                const head = [document.title, ...['meta[name="description"]','meta[name="keywords"]','meta[property="og:title"]','meta[property="og:description"]','meta[name="twitter:title"]'].map(s => { const n = document.head.querySelector(s); return n ? n.getAttribute('content') : ''; })].join(' ');
+                if (re.test(head)) out.push('head:' + head.slice(0, 80));
+                document.querySelectorAll('[aria-label],[title],[placeholder],[alt]').forEach(el => {
+                    ['aria-label','title','placeholder','alt'].forEach(a => {
+                        const v = el.getAttribute(a);
+                        if (v && re.test(v)) out.push(a + ':' + v);
+                    });
+                });
+                const opts = Array.from(document.querySelectorAll('option')).map(o => o.textContent).join(' ');
+                if (re.test(opts)) out.push('options:' + opts);
+                return out;
+            }""")
+
+        # 1) 비한국어 브라우저(en-US) · 저장값 없음 → 기본 영어
+        ep.goto(url)
+        ep.wait_for_timeout(600)
+        check("EN 기본: <html lang=en>", ep.get_attribute("html", "lang") == "en", str(ep.get_attribute("html", "lang")))
+        check("EN 기본: 영문 title", "FileDiet" in ep.title() and "Compress" in ep.title(), ep.title())
+        check("EN 기본: 영문 h1", "without uploading" in ep.inner_text("h1"), ep.inner_text("h1")[:60])
+        check("EN 기본: meta description 영문", "Shrink JPG" in ep.get_attribute('meta[name="description"]', "content"), ep.get_attribute('meta[name="description"]', "content")[:60])
+        check("EN 기본: og:title/description 영문",
+              "FileDiet" in ep.get_attribute('meta[property="og:title"]', "content")
+              and "never sent" in ep.get_attribute('meta[property="og:description"]', "content"))
+        ld_en = json.loads(ep.eval_on_selector("script[type='application/ld+json']", "el => el.textContent"))
+        check("EN 기본: JSON-LD 영문 FAQ 8",
+              len(ld_en["@graph"][1]["mainEntity"]) == 8
+              and "server" in ld_en["@graph"][1]["mainEntity"][0]["acceptedAnswer"]["text"]
+              and ld_en["@graph"][0]["inLanguage"] == "en", str(ld_en["@graph"][0].get("inLanguage")))
+        check("EN 기본: getState lang=en", ep.evaluate("() => window.__FILEDIET.getState().lang") == "en")
+        check("EN 기본: 영문 토글 상태", ep.is_visible(".lang-switch") and ep.get_attribute('.lang-btn[data-lang-set="en"]', "aria-pressed") == "true")
+        check("EN 기본: 한글 잔여 문자열 0", hangul_left(ep) == [], str(hangul_left(ep))[:200])
+        check("i18n 사전 ko/en 키 일치", ep.evaluate("() => { const a = Object.keys(FILEDIET_I18N.ko), b = Object.keys(FILEDIET_I18N.en); const miss = a.filter(k => !(k in FILEDIET_I18N.en)); const extra = b.filter(k => !(k in FILEDIET_I18N.ko)); const empty = a.concat(b).filter(k => !FILEDIET_I18N.ko[k] || !FILEDIET_I18N.en[k]); return miss.length + extra.length + empty.length; }") == 0)
+        hrefs = {h: u for h, u in ep.eval_on_selector_all("link[rel='alternate']", "els => els.map(e => [e.hreflang, e.href])")}
+        check("hreflang 링크 ko/en/x-default",
+              hrefs.get("ko") == "https://file.1yeol.com/" and hrefs.get("en") == "https://file.1yeol.com/en/" and hrefs.get("x-default") == "https://file.1yeol.com/", str(hrefs))
+        check("EN 동적 canonical", ep.get_attribute("link[rel='canonical']", "href") == "https://file.1yeol.com/en/")
+
+        # 2) KR / EN 토글 → 즉시 전환 + localStorage + URL 동기화
+        ep.click('.lang-btn[data-lang-set="ko"]')
+        ep.wait_for_timeout(300)
+        check("토글 KR: <html lang=ko>", ep.get_attribute("html", "lang") == "ko")
+        check("토글 KR: title 한국어", "파일다이어트" in ep.title(), ep.title())
+        check("토글 KR: h1 한국어", "서버로 안 보내고" in ep.inner_text("h1"))
+        check("토글 KR: meta description 한국어", "사진(JPG" in ep.get_attribute('meta[name="description"]', "content"))
+        check("토글 KR: localStorage 저장", ep.evaluate("() => localStorage.getItem('filediet.lang')") == "ko")
+        check("토글 KR: URL은 루트", ep.evaluate("() => location.pathname") == "/", ep.evaluate("() => location.href"))
+        ep.click('.lang-btn[data-lang-set="en"]')
+        ep.wait_for_timeout(300)
+        check("토글 EN: 영문 복귀", ep.get_attribute("html", "lang") == "en" and "FileDiet" in ep.title())
+        check("토글 EN: localStorage en", ep.evaluate("() => localStorage.getItem('filediet.lang')") == "en")
+        check("토글 EN: URL(/en/) 동기화", ep.evaluate("() => location.pathname") == "/en/", ep.evaluate("() => location.href"))
+        ep.reload()
+        ep.wait_for_timeout(600)
+        check("/en/ 정적 페이지 영문 렌더", ep.get_attribute("html", "lang") == "en" and "FileDiet" in ep.title() and "without uploading" in ep.inner_text("h1"), ep.title())
+        check("/en/ 정적 페이지 한글 0", hangul_left(ep) == [], str(hangul_left(ep))[:200])
+        check("/en/ canonical", ep.get_attribute("link[rel='canonical']", "href") == "https://file.1yeol.com/en/")
+        for w, label in [(1440, "데스크톱"), (768, "태블릿"), (390, "모바일")]:
+            ep.set_viewport_size({"width": w, "height": 900})
+            ep.wait_for_timeout(200)
+            over = ep.evaluate("() => document.documentElement.scrollWidth - window.innerWidth")
+            check(f"EN {label} 가로 넘침 없음", over <= 0, f"{over}px")
+        ep.set_viewport_size({"width": 1440, "height": 1000})
+        ep.wait_for_timeout(200)
+        ep.set_input_files("#shrink-input", [str(FIX / "photo_big.jpg")])
+        wait_state(ep, "shrink")
+        st_en = ep.evaluate("() => window.__FILEDIET.getState().shrink")
+        check("EN 압축 동작", st_en[0]["done"] and st_en[0]["out"] <= 200 * 1024, str(st_en[0]["out"]))
+        check("EN 결과 문구", "Done" in ep.inner_text("#shrink-note") and "Download" in ep.inner_text("#shrink-note"), ep.inner_text("#shrink-note"))
+        check("EN 결과 행 요약", "Download" in ep.inner_text("#shrink-list") and "file" in ep.inner_text("#shrink-sum") and "장" not in ep.inner_text("#shrink-sum"), ep.inner_text("#shrink-sum"))
+        check("EN 시간 배지", "Done in" in ep.inner_text("#shrink-time"), ep.inner_text("#shrink-time"))
+        check("EN 압축 후 한글 0", hangul_left(ep) == [], str(hangul_left(ep))[:200])
+        ep.click('.lang-btn[data-lang-set="ko"]')
+        ep.wait_for_timeout(250)
+        check("결과 행 언어 전환 (EN→KR)", "받기" in ep.inner_text("#shrink-list") and ("축소" in ep.inner_text("#shrink-list") or "완료" in ep.inner_text("#shrink-list")), ep.inner_text("#shrink-list")[:80])
+        ep.click('.lang-btn[data-lang-set="en"]')
+        ep.wait_for_timeout(250)
+        check("결과 행 언어 전환 (KR→EN)", "Download" in ep.inner_text("#shrink-list") and "Done" in ep.inner_text("#shrink-list"), ep.inner_text("#shrink-list")[:80])
+        ep.screenshot(path=str(SHOTS / "13-desktop-en-hero.png"), clip={"x": 0, "y": 0, "width": 1440, "height": 980})
+        ep.click("#shrink-clear")
+        ep.wait_for_timeout(200)
+
+        ep.set_input_files("#convert-input", [str(FIX / "shot.png")])
+        wait_state(ep, "convert")
+        check("EN 변환 동작·문구", "converted" in ep.inner_text("#convert-sum") and "Download" in ep.inner_text("#convert-list") and "file" in ep.inner_text("#convert-sum"), ep.inner_text("#convert-sum"))
+        check("EN 변환 후 한글 0", hangul_left(ep) == [], str(hangul_left(ep))[:200])
+        ep.click("#convert-clear")
+        ep.wait_for_timeout(200)
+
+        ep.set_input_files("#merge-input", [str(FIX / "scan_a.pdf"), str(FIX / "scan_b.pdf")])
+        ep.wait_for_function("() => window.__FILEDIET.getState().merge.length === 2 && window.__FILEDIET.getState().merge.every(m => m.pages > 0) && !document.querySelector('#merge-run').disabled", timeout=20000)
+        check("EN PDF 합치기 목록 문구", "pages" in ep.inner_text("#merge-list"), ep.inner_text("#merge-list")[:100])
+        dl_en = grab_download(ep, ep.locator("#merge-run"))
+        check("EN 합치기 파일명", dl_en.name == "merged_5p.pdf", dl_en.name)
+        check("EN 합치기 결과 문구", "Merged 5 pages" in ep.inner_text("#merge-note") and "Merged" in ep.inner_text("#merge-result"), ep.inner_text("#merge-note"))
+        ep.click('.lang-btn[data-lang-set="ko"]')
+        ep.wait_for_timeout(250)
+        check("합치기 결과 언어 전환 (EN→KR)", "합치기 완료" in ep.inner_text("#merge-result") and "5쪽" in ep.inner_text("#merge-result"), ep.inner_text("#merge-result")[:100])
+        ep.click('.lang-btn[data-lang-set="en"]')
+        ep.wait_for_timeout(250)
+        ep.set_input_files("#split-input", [str(FIX / "scan_b.pdf")])
+        ep.wait_for_function("() => window.__FILEDIET.getState().split.pages === 3", timeout=20000)
+        check("EN 나누기 안내", "3 pages" in ep.inner_text("#split-info"), ep.inner_text("#split-info"))
+        ep.fill("#split-range", "1-3")
+        ep.wait_for_timeout(150)
+        dl_en2 = grab_download(ep, ep.locator("#split-run"))
+        check("EN 나누기 파일명", dl_en2.name == "scan_b_p1-3.pdf", dl_en2.name)
+        check("EN 나누기 문구", "Extracted 3 pages" in ep.inner_text("#split-note"), ep.inner_text("#split-note"))
+        check("EN 전체 한글 0 (작업 후)", hangul_left(ep) == [], str(hangul_left(ep))[:200])
+        en_posts = [r for r in en_requests if r[0] != "GET"]
+        check("EN 모드 파일 업로드 요청 0건", len(en_posts) == 0, str(en_posts[:3]))
+        check("EN 모드 콘솔 오류 없음", en_errors == [], str(en_errors[:3]))
+
+        # 4) 언어 결정 우선순위: URL > localStorage > navigator.language
+        print("\n[K] 언어 우선순위 · 정적 파일")
+        pri_ctx = b.new_context(viewport={"width": 1440, "height": 1000}, locale="en-US", accept_downloads=True)
+        pri_ctx.route("**/*", route)
+        pp = pri_ctx.new_page()
+        pp.goto(url)
+        pp.wait_for_timeout(400)
+        check("우선순위: 비한국어 navigator → 기본 en", pp.evaluate("() => window.__FILEDIET.getState().lang") == "en")
+        pp.evaluate("() => localStorage.setItem('filediet.lang', 'ko')")
+        pp.goto(url)
+        pp.wait_for_timeout(400)
+        check("우선순위: localStorage가 navigator보다 우선", pp.evaluate("() => window.__FILEDIET.getState().lang") == "ko" and "파일다이어트" in pp.title(), pp.title())
+        pp.goto(url + "?lang=en")
+        pp.wait_for_timeout(400)
+        check("우선순위: ?lang=en이 localStorage보다 우선", pp.evaluate("() => window.__FILEDIET.getState().lang") == "en" and "FileDiet" in pp.title() and "Shrink JPG" in pp.get_attribute('meta[name="description"]', "content"), pp.title())
+        check("우선순위: ?lang=en og:title/description 영문",
+              "FileDiet" in pp.get_attribute('meta[property="og:title"]', "content")
+              and "never sent" in pp.get_attribute('meta[property="og:description"]', "content"))
+        pp.goto(url + "?lang=ko")
+        pp.wait_for_timeout(400)
+        check("우선순위: ?lang=ko가 navigator보다 우선", pp.evaluate("() => window.__FILEDIET.getState().lang") == "ko")
+        pp.goto(url + "en/")
+        pp.wait_for_timeout(500)
+        check("우선순위: /en/ 경로가 저장값보다 우선", pp.evaluate("() => window.__FILEDIET.getState().lang") == "en" and "FileDiet" in pp.title())
+        pp.goto(url + "?lang=ko")
+        pp.wait_for_timeout(300)
+        pp.click('.lang-btn[data-lang-set="en"]')
+        pp.wait_for_timeout(300)
+        check("쿼리 URL 언어 동기화", "lang=en" in pp.evaluate("() => location.href") and pp.evaluate("() => window.__FILEDIET.getState().lang") == "en", pp.evaluate("() => location.href"))
+
+        r_en = pp.request.get(url + "en/")
+        en_txt = r_en.text()
+        check("/en/ HTTP 200 · 정적 영문", r_en.status == 200 and '<html lang="en"' in en_txt and "Compress Photos" in en_txt, str(r_en.status))
+        check("/en/ 정적 HTML hreflang·canonical", 'hreflang="ko"' in en_txt and 'hreflang="en"' in en_txt and 'hreflang="x-default"' in en_txt and 'rel="canonical" href="https://file.1yeol.com/en/"' in en_txt)
+        en_noscript = re.sub(r"<script[\s\S]*?</script>", "", en_txt)
+        check("/en/ 정적 HTML 한글 0", re.search("[\uAC00-\uD7A3]", en_noscript) is None, str(re.findall("[\uAC00-\uD7A3]+", en_noscript)[:5]))
+        r_ep = pp.request.get(url + "en/privacy.html")
+        check("/en/privacy.html HTTP 200", r_ep.status == 200 and "Privacy Policy" in r_ep.text(), str(r_ep.status))
+        r_sm = pp.request.get(url + "sitemap.xml")
+        check("sitemap에 /en/ URL·hreflang", r_sm.status == 200 and "<loc>https://file.1yeol.com/en/</loc>" in r_sm.text() and 'hreflang="en"' in r_sm.text(), str(r_sm.status))
+        pp.close()
+        pri_ctx.close()
+        en_ctx.close()
         b.close()
 
     httpd.shutdown()

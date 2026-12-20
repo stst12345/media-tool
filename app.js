@@ -59,13 +59,196 @@
     setTimeout(() => URL.revokeObjectURL(url), 60000);
   }
 
-  function timeLabel(ms) {
-    return ms < 1000 ? Math.round(ms) + 'ms 만에 완료' : (ms / 1000).toFixed(1) + '초 만에 완료';
+  /* ---------- 다국어 (KR / EN) ---------- */
+  const I18N = window.FILEDIET_I18N || { ko: {}, en: {} };
+  const LANG_KEY = 'filediet.lang';
+  let LANG = 'ko';
+
+  function t(key, vars) {
+    const d = I18N[LANG] || I18N.ko || {};
+    let s = d[key] != null ? d[key] : (I18N.ko && I18N.ko[key] != null ? I18N.ko[key] : key);
+    if (vars) {
+      s = String(s).replace(/\{(\w+)\}/g, (m, k) => (vars[k] != null ? String(vars[k]) : m));
+    }
+    return s;
   }
 
-  function setNote(node, msg, warn) {
-    node.textContent = msg || '';
-    node.classList.toggle('is-warn', !!warn);
+  function stripHtml(s) {
+    return String(s)
+      .replace(/<[^>]*>/g, '')
+      .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+  }
+
+  function pagesLabel(n) { return LANG === 'ko' ? n + '쪽' : n + ' ' + (n === 1 ? 'page' : 'pages'); }
+  function filesLabel(n) { return LANG === 'ko' ? n + '장' : n + ' ' + (n === 1 ? 'file' : 'files'); }
+  function partsLabel(n) { return LANG === 'ko' ? n + '개 파일' : n + ' ' + (n === 1 ? 'file' : 'files'); }
+
+  function timeLabel(ms) {
+    return ms < 1000
+      ? t('time.ms', { ms: Math.round(ms) })
+      : t('time.sec', { s: (ms / 1000).toFixed(1) });
+  }
+
+  function i18nError(key, vars) {
+    const err = new Error(t(key, vars));
+    err.i18nKey = key;
+    err.i18nVars = vars || null;
+    return err;
+  }
+
+  function setEntryError(entry, err, fallbackKey) {
+    entry.errorKey = (err && err.i18nKey) || fallbackKey;
+    entry.errorVars = (err && err.i18nVars) || null;
+  }
+
+  function setNote(node, key, vars, warn) {
+    node._i18n = key ? { key: key, vars: vars || null, warn: !!warn } : null;
+    renderNote(node);
+  }
+
+  function renderNote(node) {
+    const s = node._i18n;
+    node.textContent = s ? t(s.key, s.vars) : '';
+    node.classList.toggle('is-warn', !!(s && s.warn));
+  }
+
+  function setMeta(selector, value) {
+    const node = document.head.querySelector(selector);
+    if (node) node.setAttribute('content', value);
+  }
+
+  function detectLang() {
+    const path = location.pathname || '/';
+    if (/^\/en(\/|$)/.test(path)) return { lang: 'en', source: 'url' };
+    try {
+      const q = new URLSearchParams(location.search).get('lang');
+      if (q === 'en' || q === 'ko') return { lang: q, source: 'url' };
+    } catch (e) { /* ignore */ }
+    try {
+      const saved = localStorage.getItem(LANG_KEY);
+      if (saved === 'en' || saved === 'ko') return { lang: saved, source: 'storage' };
+    } catch (e) { /* ignore */ }
+    let nav = '';
+    try {
+      nav = (navigator.language || (navigator.languages && navigator.languages[0]) || 'en').toLowerCase();
+    } catch (e) { nav = 'en'; }
+    return { lang: nav.indexOf('ko') === 0 ? 'ko' : 'en', source: 'navigator' };
+  }
+
+  function saveLang(lang) {
+    try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* ignore */ }
+  }
+
+  function buildJsonLd() {
+    const isEn = LANG === 'en';
+    const base = isEn ? 'https://file.1yeol.com/en/' : 'https://file.1yeol.com/';
+    const faqs = [];
+    for (let i = 1; i <= 8; i++) {
+      faqs.push({
+        '@type': 'Question',
+        name: stripHtml(t('faq.q' + i)),
+        acceptedAnswer: { '@type': 'Answer', text: stripHtml(t('faq.a' + i)) }
+      });
+    }
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebApplication',
+          '@id': base + '#app',
+          name: t('ld.name'),
+          url: base,
+          applicationCategory: 'MultimediaApplication',
+          operatingSystem: 'Web',
+          inLanguage: isEn ? 'en' : 'ko-KR',
+          browserRequirements: t('ld.req'),
+          description: t('ld.description'),
+          offers: { '@type': 'Offer', price: '0', priceCurrency: isEn ? 'USD' : 'KRW' },
+          featureList: [t('ld.f1'), t('ld.f2'), t('ld.f3'), t('ld.f4'), t('ld.f5'), t('ld.f6')]
+        },
+        { '@type': 'FAQPage', '@id': base + '#faq', mainEntity: faqs }
+      ]
+    };
+  }
+
+  function applyStaticI18n() {
+    $$('[data-i18n]').forEach((node) => {
+      const key = node.getAttribute('data-i18n');
+      const s = I18N[LANG] && I18N[LANG][key];
+      if (s == null) return;
+      if (node.tagName === 'OPTION') node.textContent = stripHtml(s);
+      else node.innerHTML = s;
+    });
+    $$('[data-i18n-attr]').forEach((node) => {
+      node.getAttribute('data-i18n-attr').split(';').forEach((pair) => {
+        const i = pair.indexOf(':');
+        if (i < 0) return;
+        const attr = pair.slice(0, i).trim();
+        const key = pair.slice(i + 1).trim();
+        const s = I18N[LANG] && I18N[LANG][key];
+        if (s != null) node.setAttribute(attr, stripHtml(s));
+      });
+    });
+  }
+
+  function applyLang(lang, opts) {
+    LANG = lang === 'ko' ? 'ko' : 'en';
+    document.documentElement.lang = LANG;
+    document.documentElement.setAttribute('data-lang', LANG);
+
+    applyStaticI18n();
+
+    /* <title> · 메타 · OG · Twitter */
+    const canonical = LANG === 'en' ? 'https://file.1yeol.com/en/' : 'https://file.1yeol.com/';
+    document.title = t('meta.title');
+    setMeta('meta[name="description"]', t('meta.description'));
+    setMeta('meta[name="keywords"]', t('meta.keywords'));
+    setMeta('meta[property="og:site_name"]', t('meta.ogSiteName'));
+    setMeta('meta[property="og:title"]', t('meta.ogTitle'));
+    setMeta('meta[property="og:description"]', t('meta.ogDescription'));
+    setMeta('meta[property="og:locale"]', t('meta.ogLocale'));
+    setMeta('meta[property="og:locale:alternate"]', LANG === 'en' ? 'ko_KR' : 'en_US');
+    setMeta('meta[property="og:url"]', canonical);
+    setMeta('meta[name="twitter:title"]', t('meta.twitterTitle'));
+    setMeta('meta[name="twitter:description"]', t('meta.twitterDescription'));
+    const canonLink = document.head.querySelector('link[rel="canonical"]');
+    if (canonLink) canonLink.setAttribute('href', canonical);
+
+    /* JSON-LD */
+    const ld = $('script[type="application/ld+json"]');
+    if (ld) ld.textContent = JSON.stringify(buildJsonLd(), null, 2);
+
+    /* 토글 상태 */
+    $$('.lang-btn[data-lang-set]').forEach((b) => {
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang-set') === LANG ? 'true' : 'false');
+    });
+
+    /* 푸터 개인정보처리방침 링크 */
+    const priv = $('.foot-legal a');
+    if (priv) priv.setAttribute('href', LANG === 'en' ? '/en/privacy.html' : 'privacy.html');
+
+    refreshDynamic();
+
+    if (opts && opts.persist) saveLang(LANG);
+  }
+
+  function syncUrlLanguage(lang) {
+    try {
+      const cur = location.pathname + location.search + location.hash;
+      const url = new URL(location.href);
+      const isEnPath = /^\/en(\/|$)/.test(url.pathname);
+      if (url.searchParams.has('lang')) {
+        url.searchParams.set('lang', lang);
+      } else if (lang === 'en' && !isEnPath) {
+        url.pathname = '/en/';
+      } else if (lang === 'ko' && isEnPath) {
+        url.pathname = '/';
+      }
+      const qs = url.searchParams.toString();
+      const next = url.pathname + (qs ? '?' + qs : '') + url.hash;
+      if (next !== cur) history.replaceState(null, '', next);
+    } catch (e) { /* ignore */ }
   }
 
   /* 이미지 코덱 지원 확인 */
@@ -95,7 +278,7 @@
       const url = URL.createObjectURL(file);
       const img = new Image();
       img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
-      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('이미지를 열 수 없습니다')); };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(i18nError('err.imgOpen')); };
       img.src = url;
     });
   }
@@ -115,7 +298,7 @@
     return new Promise((resolve, reject) => {
       canvas.toBlob((blob) => {
         if (blob) resolve(blob);
-        else reject(new Error('이 형식으로 저장할 수 없습니다'));
+        else reject(i18nError('err.encode'));
       }, mime, LOSSY[mime] ? quality : undefined);
     });
   }
@@ -209,7 +392,7 @@
   window.addEventListener('drop', (e) => e.preventDefault());
 
   /* ---------- 01 사진 용량 줄이기 ---------- */
-  const shrink = { files: [], token: 0, timer: 0, done: 0 };
+  const shrink = { files: [], token: 0, timer: 0, done: 0, ms: null, fineMissed: false };
   const shrinkList = $('#shrink-list');
   const shrinkNote = $('#shrink-note');
 
@@ -245,10 +428,10 @@
     const files = Array.prototype.slice.call(fileList);
     const imgs = files.filter((f) => /^image\//.test(f.type) || /\.(jpe?g|png|webp|avif|gif|bmp)$/i.test(f.name));
     if (!imgs.length) {
-      setNote(shrinkNote, '이미지 파일만 넣을 수 있습니다 (JPG·PNG·WebP).', true);
+      setNote(shrinkNote, 'note.imagesOnlyShrink', null, true);
       return;
     }
-    let skipped = files.length - imgs.length;
+    const skipped = files.length - imgs.length;
     imgs.slice(0, 40).forEach((f) => {
       const entry = {
         id: 's' + Math.random().toString(36).slice(2, 9),
@@ -257,12 +440,15 @@
         size: f.size,
         type: f.type,
         result: null,
-        previewUrl: URL.createObjectURL(f)
+        previewUrl: URL.createObjectURL(f),
+        busy: false,
+        errorKey: null,
+        errorVars: null
       };
       shrink.files.push(entry);
       shrinkList.appendChild(makeImgRow(entry));
     });
-    setNote(shrinkNote, skipped ? '이미지가 아닌 ' + skipped + '개는 건너뛰었습니다.' : '', skipped > 0);
+    setNote(shrinkNote, skipped ? 'note.skipped' : null, skipped ? { n: skipped } : null, skipped > 0);
     runShrink();
   }
 
@@ -271,14 +457,21 @@
     const r = entry.result;
     const remove = onRemove || (() => removeShrink(entry));
     meta.innerHTML = '';
-    if (entry.error) {
+    if (entry.busy) {
+      li.classList.remove('is-fail');
+      li.classList.add('is-busy');
+      meta.appendChild(el('span', 'f-tag', t('tag.processing')));
+      side.innerHTML = '';
+      return;
+    }
+    if (entry.errorKey) {
       li.classList.add('is-fail');
       li.classList.remove('is-busy');
-      meta.appendChild(el('span', 'f-err', entry.error));
+      meta.appendChild(el('span', 'f-err', t(entry.errorKey, entry.errorVars)));
       side.innerHTML = '';
       const rm = el('button', 'f-ico-btn', '✕');
       rm.type = 'button';
-      rm.title = '목록에서 빼기';
+      rm.title = t('row.remove');
       rm.addEventListener('click', remove);
       side.appendChild(rm);
       return;
@@ -286,17 +479,17 @@
     if (!r) return;
     li.classList.remove('is-fail');
     li.classList.remove('is-busy');
-    const tag = el('span', 'f-tag ok', '완료');
-    if (r.missed) { tag.className = 'f-tag warn'; tag.textContent = '목표 근접'; }
+    const tag = el('span', 'f-tag ok', t('tag.done'));
+    if (r.missed) { tag.className = 'f-tag warn'; tag.textContent = t('tag.nearTarget'); }
+    else if (r.convertedKey) { tag.className = 'f-tag'; tag.textContent = t(r.convertedKey); }
     else if (r.converted) { tag.className = 'f-tag'; tag.textContent = r.converted; }
 
     meta.appendChild(el('span', '', fmtBytes(entry.size)));
     meta.appendChild(el('span', 'arrow', '→'));
-    const out = el('b', '', fmtBytes(r.blob.size));
-    meta.appendChild(out);
+    meta.appendChild(el('b', '', fmtBytes(r.blob.size)));
     const pct = entry.size > 0 ? Math.round((1 - r.blob.size / entry.size) * 100) : 0;
     if (r.unchanged) {
-      meta.appendChild(el('span', 'f-tag', '원본 유지'));
+      meta.appendChild(el('span', 'f-tag', t('tag.unchanged')));
     } else {
       const pctTag = el('span', pct > 0 ? 'f-tag ok' : pct < 0 ? 'f-tag warn' : 'f-tag',
         pct > 0 ? '-' + pct + '%' : pct < 0 ? '+' + (-pct) + '%' : '0%');
@@ -305,18 +498,18 @@
     }
     meta.appendChild(el('span', '', r.w + '×' + r.h + 'px'));
     if (r.srcW && r.w < r.srcW * 0.92) {
-      meta.appendChild(el('span', 'f-tag warn', '가로 ' + r.w + 'px로 축소'));
+      meta.appendChild(el('span', 'f-tag warn', t('tag.scaled', { w: r.w })));
     }
     side.innerHTML = '';
     if (r.url) {
-      const a = el('a', 'f-dl', '받기');
+      const a = el('a', 'f-dl', t('row.download'));
       a.href = r.url;
       a.download = r.fileName;
       side.appendChild(a);
     }
     const rm = el('button', 'f-ico-btn', '✕');
     rm.type = 'button';
-    rm.title = '목록에서 빼기';
+    rm.title = t('row.remove');
     rm.addEventListener('click', remove);
     side.appendChild(rm);
   }
@@ -327,9 +520,7 @@
     if (entry.previewUrl) URL.revokeObjectURL(entry.previewUrl);
     if (entry.result && entry.result.url) URL.revokeObjectURL(entry.result.url);
     if (entry.el && entry.el.li.parentNode) entry.el.li.parentNode.removeChild(entry.el.li);
-    const done = convert.files.filter((e) => e.result).length;
-    $('#convert-count').textContent = String(done);
-    $('#convert-zip').disabled = done === 0;
+    updateConvertSummary();
   }
 
   function removeShrink(entry) {
@@ -341,6 +532,18 @@
     updateShrinkSummary();
   }
 
+  function renderShrinkFine() {
+    $('#shrink-fine').textContent = t(shrink.fineMissed ? 'shrink.fineMissed' : 'shrink.fine');
+  }
+
+  function renderTimeBadge(sel, ms) {
+    const badge = $(sel);
+    if (!badge) return;
+    if (ms == null) { badge.hidden = true; badge.textContent = ''; return; }
+    badge.textContent = timeLabel(ms);
+    badge.hidden = false;
+  }
+
   function updateShrinkSummary() {
     const done = shrink.files.filter((e) => e.result);
     const totalIn = done.reduce((a, e) => a + e.size, 0);
@@ -350,15 +553,15 @@
     const sum = $('#shrink-sum');
     if (!done.length) {
       saved.textContent = '–';
-      unit.textContent = '% 절감';
-      sum.textContent = shrink.files.length ? '압축하는 중…' : '사진을 넣으면 바로 압축합니다.';
+      unit.textContent = t('shrink.savedUnit');
+      sum.textContent = shrink.files.length ? t('shrink.sumBusy') : t('shrink.sumIdle');
       $('#shrink-zip').disabled = true;
       return;
     }
     const pct = totalIn > 0 ? Math.round((1 - totalOut / totalIn) * 100) : 0;
     saved.textContent = String(pct);
-    unit.textContent = '% 절감';
-    sum.textContent = fmtBytes(totalIn) + ' → ' + fmtBytes(totalOut) + ' · ' + done.length + '장';
+    unit.textContent = t('shrink.savedUnit');
+    sum.textContent = t('shrink.sum', { 'in': fmtBytes(totalIn), out: fmtBytes(totalOut), files: filesLabel(done.length) });
     $('#shrink-zip').disabled = done.length === 0;
   }
 
@@ -368,31 +571,32 @@
     const token = ++shrink.token;
     const cfg = shrinkSettings();
     const t0 = performance.now();
-    $('#shrink-time').hidden = true;
+    shrink.ms = null;
+    renderTimeBadge('#shrink-time', null);
     $('#shrink-zip').disabled = true;
-    $('#shrink-fine').textContent = '파일은 이 브라우저 안에서만 처리되고 어디에도 저장되지 않습니다. 창을 닫으면 결과도 사라지니, 받을 파일은 바로 내려받으세요.';
-    setNote(shrinkNote, '압축 중…');
+    shrink.fineMissed = false;
+    renderShrinkFine();
+    setNote(shrinkNote, 'note.shrinking');
 
     await pool(entries, 2, async (entry) => {
       if (shrink.token !== token) return;
-      entry.el.li.classList.add('is-busy');
-      entry.el.meta.innerHTML = '';
-      entry.el.meta.appendChild(el('span', 'f-tag', '처리 중'));
-      entry.el.side.innerHTML = '';
+      entry.busy = true;
+      entry.errorKey = null;
+      entry.errorVars = null;
+      renderShrinkRow(entry);
       try {
         if (!entry.bitmap) {
           try {
             entry.bitmap = await decodeImage(entry.file);
           } catch (e) {
-            throw new Error(/heic|heif/i.test(entry.name)
-              ? 'HEIC 사진은 브라우저가 열 수 없습니다. 아이폰 사진 앱에서 JPG로 변환한 뒤 다시 시도하세요.'
-              : '이미지를 열 수 없습니다. 다른 형식으로 저장한 뒤 다시 시도하세요.');
+            throw i18nError(/heic|heif/i.test(entry.name) ? 'err.heic' : 'err.imgOpenFallback');
           }
         }
         const bmp = entry.bitmap;
         const srcW = bmp.width, srcH = bmp.height;
         let mime = cfg.fmt;
         let converted = null;
+        let convertedKey = null;
         if (cfg.fmt === 'auto') {
           mime = entry.type === 'image/png' ? 'image/png'
             : entry.type === 'image/webp' ? 'image/webp' : 'image/jpeg';
@@ -402,7 +606,8 @@
         }
         if (mime === 'image/webp' && !support['image/webp']) {
           mime = 'image/jpeg';
-          converted = 'WebP 미지원→JPG';
+          converted = null;
+          convertedKey = 'tag.unsupportedWebp';
         }
         if (mime === 'image/png' && !support['image/png']) mime = 'image/jpeg';
 
@@ -419,6 +624,7 @@
                 res = alt;
                 mime = 'image/webp';
                 converted = 'PNG→WebP';
+                convertedKey = null;
               }
             }
           }
@@ -432,7 +638,7 @@
           res = { blob, w: Math.round(w), h: Math.round(h), q: cfg.quality };
         }
         if (shrink.token !== token) return;
-        if (!res) throw new Error('이 파일은 처리할 수 없습니다');
+        if (!res) throw i18nError('err.cantProcess');
         if (entry.result && entry.result.url) URL.revokeObjectURL(entry.result.url);
         // 이미 작은 파일을 다시 저장하면 오히려 커지는 경우가 있다 → 원본 그대로
         const targetBytes = cfg.mode === 'target' ? cfg.targetKB * 1024 * 0.99 : Infinity;
@@ -445,6 +651,7 @@
             missed: false,
             unchanged: true,
             converted: null,
+            convertedKey: null,
             ext: extOf(entry.name) || extForMime(mime),
             fileName: entry.name
           };
@@ -458,30 +665,35 @@
             srcW: srcW,
             missed: !!res.missed,
             converted: converted,
+            convertedKey: convertedKey,
             ext,
             fileName: baseName(entry.name) + '_' + kb + 'KB.' + ext
           };
         }
         entry.result.url = URL.createObjectURL(entry.result.blob);
+        entry.busy = false;
       } catch (err) {
-        entry.error = (err && err.message) ? err.message : '처리하지 못했습니다';
+        entry.busy = false;
+        setEntryError(entry, err, 'err.genericShrink');
       }
       if (shrink.token !== token) return;
-      renderShrinkRow(entry, cfg);
+      renderShrinkRow(entry);
       updateShrinkSummary();
     });
 
     if (shrink.token !== token) return;
     shrink.done = token;
-    const ms = performance.now() - t0;
-    const badge = $('#shrink-time');
-    badge.textContent = timeLabel(ms);
-    badge.hidden = false;
-    const fails = entries.filter((e) => e.error).length;
+    shrink.ms = performance.now() - t0;
+    renderTimeBadge('#shrink-time', shrink.ms);
+    const fails = entries.filter((e) => e.errorKey).length;
     const missed = entries.filter((e) => e.result && e.result.missed).length;
-    setNote(shrinkNote, fails ? fails + '개 파일을 처리하지 못했습니다.' : missed ? missed + '개는 목표 용량에 딱 맞추지 못했습니다.' : '완료했습니다. 받기를 눌러 저장하세요.', fails > 0);
+    setNote(shrinkNote,
+      fails ? 'note.shrinkFail' : missed ? 'note.shrinkMissed' : 'note.doneDownload',
+      fails ? { n: fails } : missed ? { n: missed } : null,
+      fails > 0);
     if (shrink.files.some((e) => e.result && e.result.missed)) {
-      $('#shrink-fine').textContent = '목표 용량이 너무 작으면 원본보다 흐려질 수 있습니다. 목표를 조금 키우거나 가로 크기를 줄여 다시 시도해 보세요.';
+      shrink.fineMissed = true;
+      renderShrinkFine();
     }
   }
 
@@ -527,40 +739,54 @@
     });
     shrink.files = [];
     shrinkList.innerHTML = '';
-    $('#shrink-time').hidden = true;
-    setNote(shrinkNote, '');
-    $('#shrink-fine').textContent = '파일은 이 브라우저 안에서만 처리되고 어디에도 저장되지 않습니다. 창을 닫으면 결과도 사라지니, 받을 파일은 바로 내려받으세요.';
+    shrink.ms = null;
+    renderTimeBadge('#shrink-time', null);
+    setNote(shrinkNote, null);
+    shrink.fineMissed = false;
+    renderShrinkFine();
     updateShrinkSummary();
   });
   $('#shrink-zip').addEventListener('click', async () => {
     const done = shrink.files.filter((e) => e.result);
     if (!done.length) return;
     const btn = $('#shrink-zip');
-    const old = btn.textContent;
     btn.disabled = true;
-    btn.textContent = '묶는 중…';
+    btn.textContent = t('note.zipBuilding');
     try {
       const zip = new JSZip();
       const used = {};
       done.forEach((e) => zip.file(uniqueName(e.result.fileName, used), e.result.blob));
       const blob = await zip.generateAsync({ type: 'blob', compression: 'STORE' });
-      download(blob, '줄인사진_' + done.length + '장.zip');
-      setNote(shrinkNote, 'ZIP 파일을 만들었습니다.');
+      download(blob, t('file.shrinkZip', { n: done.length }));
+      setNote(shrinkNote, 'note.zipDone');
     } catch (err) {
-      setNote(shrinkNote, 'ZIP을 만들지 못했습니다: ' + err.message, true);
+      setNote(shrinkNote, 'note.zipFail', { msg: err.message }, true);
     }
-    btn.textContent = old;
+    btn.textContent = t('shrink.zip');
     btn.disabled = false;
   });
 
   /* ---------- 02 포맷 변환 ---------- */
-  const convert = { files: [], token: 0, done: 0 };
+  const convert = { files: [], token: 0, done: 0, ms: null };
+  const convertNote = $('#convert-note');
+
+  function updateConvertSummary() {
+    const done = convert.files.filter((e) => e.result);
+    const totalOut = done.reduce((a, e) => a + e.result.blob.size, 0);
+    $('#convert-count').textContent = String(done.length);
+    const unit = $('#convert-count-unit');
+    if (unit) unit.textContent = LANG === 'ko' ? '장' : (done.length === 1 ? 'file' : 'files');
+    $('#convert-sum').textContent = done.length
+      ? t('convert.sum', { bytes: fmtBytes(totalOut), files: filesLabel(done.length) })
+      : t('convert.sumIdle');
+    $('#convert-zip').disabled = done.length === 0;
+  }
 
   function addConvertFiles(fileList) {
     const files = Array.prototype.slice.call(fileList);
     const imgs = files.filter((f) => /^image\//.test(f.type) || /\.(jpe?g|png|webp|avif|gif|bmp)$/i.test(f.name));
     if (!imgs.length) {
-      setNote($('#convert-note'), '이미지 파일만 넣을 수 있습니다.', true);
+      setNote(convertNote, 'note.imagesOnlyConvert', null, true);
       return;
     }
     imgs.slice(0, 40).forEach((f) => {
@@ -571,7 +797,10 @@
         size: f.size,
         type: f.type,
         result: null,
-        previewUrl: URL.createObjectURL(f)
+        previewUrl: URL.createObjectURL(f),
+        busy: false,
+        errorKey: null,
+        errorVars: null
       };
       convert.files.push(entry);
       $('#convert-list').appendChild(makeImgRow(entry));
@@ -587,34 +816,31 @@
     const quality = clamp(parseInt($('#convert-quality').value, 10) || 88, 40, 100) / 100;
     const width = Math.max(0, parseInt($('#convert-width').value, 10) || 0);
     const t0 = performance.now();
-    $('#convert-time').hidden = true;
+    convert.ms = null;
+    renderTimeBadge('#convert-time', null);
     $('#convert-zip').disabled = true;
-    setNote($('#convert-note'), '변환 중…');
+    setNote(convertNote, 'note.converting');
 
     await pool(entries, 2, async (entry) => {
       if (convert.token !== token) return;
-      entry.el.li.classList.add('is-busy');
-      entry.el.meta.innerHTML = '';
-      entry.el.meta.appendChild(el('span', 'f-tag', '처리 중'));
-      entry.el.side.innerHTML = '';
+      entry.busy = true;
+      entry.errorKey = null;
+      entry.errorVars = null;
+      renderShrinkRow(entry, () => removeConvert(entry));
       try {
         if (!entry.bitmap) {
           try {
             entry.bitmap = await decodeImage(entry.file);
           } catch (e) {
-            throw new Error(/heic|heif/i.test(entry.name)
-              ? 'HEIC 사진은 브라우저가 열 수 없습니다. 아이폰 사진 앱에서 JPG로 변환한 뒤 다시 시도하세요.'
-              : '이미지를 열 수 없습니다. 다른 형식으로 저장한 뒤 다시 시도하세요.');
+            throw i18nError(/heic|heif/i.test(entry.name) ? 'err.heic' : 'err.imgOpenFallback');
           }
         }
         const bmp = entry.bitmap;
         const srcW = bmp.width, srcH = bmp.height;
-        let w = srcW, h = srcH, note = null;
+        let w = srcW, h = srcH;
         if (width > 0 && width < srcW) {
           w = width;
           h = Math.max(1, Math.round(srcH * width / srcW));
-        } else if (width > srcW) {
-          note = '원본보다 크게 늘리지 않음';
         }
         const blob = await encodeCanvas(bmp, w, h, fmt, quality);
         if (convert.token !== token) return;
@@ -629,30 +855,26 @@
           converted: (extOf(entry.name) || '').toLowerCase() === ext
             ? null
             : (extOf(entry.name) || '?').toUpperCase() + '→' + ext.toUpperCase(),
-          note,
+          convertedKey: null,
           fileName: baseName(entry.name) + '.' + ext
         };
         entry.result.url = URL.createObjectURL(blob);
-        entry.error = null;
+        entry.busy = false;
       } catch (err) {
-        entry.error = (err && err.message) ? err.message : '변환하지 못했습니다';
+        entry.busy = false;
+        setEntryError(entry, err, 'err.genericConvert');
       }
       if (convert.token !== token) return;
       renderShrinkRow(entry, () => removeConvert(entry));
-      const done = convert.files.filter((e) => e.result).length;
-      $('#convert-count').textContent = String(done);
-      const totalOut = convert.files.reduce((a, e) => a + (e.result ? e.result.blob.size : 0), 0);
-      $('#convert-sum').textContent = done ? fmtBytes(totalOut) + ' · ' + done + '장 변환' : '이미지를 넣으면 바로 변환합니다.';
-      $('#convert-zip').disabled = done === 0;
+      updateConvertSummary();
     });
 
     if (convert.token !== token) return;
     convert.done = token;
-    const badge = $('#convert-time');
-    badge.textContent = timeLabel(performance.now() - t0);
-    badge.hidden = false;
-    const fails = entries.filter((e) => e.error).length;
-    setNote($('#convert-note'), fails ? fails + '개 파일을 변환하지 못했습니다.' : '완료했습니다. 받기를 눌러 저장하세요.', fails > 0);
+    convert.ms = performance.now() - t0;
+    renderTimeBadge('#convert-time', convert.ms);
+    const fails = entries.filter((e) => e.errorKey).length;
+    setNote(convertNote, fails ? 'note.convertFail' : 'note.doneDownload', fails ? { n: fails } : null, fails > 0);
   }
 
   wireDrop($('#convert-drop'), $('#convert-input'), addConvertFiles);
@@ -679,45 +901,44 @@
     });
     convert.files = [];
     $('#convert-list').innerHTML = '';
-    $('#convert-count').textContent = '0';
-    $('#convert-sum').textContent = '이미지를 넣으면 바로 변환합니다.';
-    $('#convert-time').hidden = true;
-    $('#convert-zip').disabled = true;
-    setNote($('#convert-note'), '');
+    convert.ms = null;
+    renderTimeBadge('#convert-time', null);
+    setNote(convertNote, null);
+    updateConvertSummary();
   });
   $('#convert-zip').addEventListener('click', async () => {
     const done = convert.files.filter((e) => e.result);
     if (!done.length) return;
     const btn = $('#convert-zip');
-    const old = btn.textContent;
     btn.disabled = true;
-    btn.textContent = '묶는 중…';
+    btn.textContent = t('note.zipBuilding');
     try {
       const zip = new JSZip();
       const used = {};
       done.forEach((e) => zip.file(uniqueName(e.result.fileName, used), e.result.blob));
-      download(await zip.generateAsync({ type: 'blob' }), '변환한이미지_' + done.length + '장.zip');
-      setNote($('#convert-note'), 'ZIP 파일을 만들었습니다.');
+      download(await zip.generateAsync({ type: 'blob' }), t('file.convertZip', { n: done.length }));
+      setNote(convertNote, 'note.zipDone');
     } catch (err) {
-      setNote($('#convert-note'), 'ZIP을 만들지 못했습니다: ' + err.message, true);
+      setNote(convertNote, 'note.zipFail', { msg: err.message }, true);
     }
-    btn.textContent = old;
+    btn.textContent = t('convert.zip');
     btn.disabled = false;
   });
 
   /* ---------- 03 PDF ---------- */
   const PDF = () => window.PDFLib;
 
-  function pdfError(err) {
+  function pdfErrorInfo(err) {
     const msg = String((err && err.message) || err);
-    if (/encrypt/i.test(msg)) return '암호가 걸린 PDF는 열 수 없습니다. 잠금을 푼 뒤 다시 시도하세요.';
-    if (/no pdf header|invalid pdf|FailedToParse/i.test(msg)) return 'PDF 파일이 아니거나 손상된 파일입니다.';
-    return 'PDF를 처리하지 못했습니다: ' + msg;
+    if (/encrypt/i.test(msg)) return { key: 'pdf.errEncrypted' };
+    if (/no pdf header|invalid pdf|FailedToParse/i.test(msg)) return { key: 'pdf.errNotPdf' };
+    return { key: 'pdf.errGeneric', vars: { msg: msg } };
   }
 
   /* --- 합치기 --- */
-  const merge = { files: [] };
+  const merge = { files: [], result: null };
   const mergeList = $('#merge-list');
+  const mergeNote = $('#merge-note');
 
   function renderMergeList() {
     mergeList.innerHTML = '';
@@ -728,14 +949,14 @@
       main.appendChild(el('span', 'f-name', entry.file.name));
       const meta = el('div', 'f-meta');
       meta.appendChild(el('span', '', fmtBytes(entry.file.size)));
-      const tag = el('span', 'f-tag', entry.pages ? entry.pages + '쪽' : '읽는 중');
+      const tag = el('span', 'f-tag', entry.pages ? pagesLabel(entry.pages) : t('tag.reading'));
       meta.appendChild(tag);
-      if (entry.error) {
-        const e = el('span', 'f-err', entry.error);
+      if (entry.errorKey) {
+        const e = el('span', 'f-err', t(entry.errorKey, entry.errorVars));
         meta.appendChild(e);
         li.classList.add('is-fail');
         tag.className = 'f-tag warn';
-        tag.textContent = '오류';
+        tag.textContent = t('tag.error');
       } else if (entry.pages) {
         tag.className = 'f-tag ok';
       }
@@ -743,27 +964,27 @@
       const side = el('div', 'f-side');
       const up = el('button', 'f-ico-btn', '↑');
       up.type = 'button';
-      up.title = '위로';
+      up.title = t('btn.up');
       up.disabled = idx === 0;
       up.addEventListener('click', () => {
-        const t = merge.files[idx - 1];
+        const tmp = merge.files[idx - 1];
         merge.files[idx - 1] = merge.files[idx];
-        merge.files[idx] = t;
+        merge.files[idx] = tmp;
         renderMergeList();
       });
       const down = el('button', 'f-ico-btn', '↓');
       down.type = 'button';
-      down.title = '아래로';
+      down.title = t('btn.down');
       down.disabled = idx === merge.files.length - 1;
       down.addEventListener('click', () => {
-        const t = merge.files[idx + 1];
+        const tmp = merge.files[idx + 1];
         merge.files[idx + 1] = merge.files[idx];
-        merge.files[idx] = t;
+        merge.files[idx] = tmp;
         renderMergeList();
       });
       const rm = el('button', 'f-ico-btn', '✕');
       rm.type = 'button';
-      rm.title = '빼기';
+      rm.title = t('btn.remove');
       rm.addEventListener('click', () => {
         merge.files.splice(idx, 1);
         renderMergeList();
@@ -776,18 +997,44 @@
       li.appendChild(side);
       mergeList.appendChild(li);
     });
-    const ok = merge.files.filter((e) => e.pages && !e.error).length;
+    const ok = merge.files.filter((e) => e.pages && !e.errorKey).length;
     $('#merge-run').disabled = ok < 1;
+  }
+
+  function renderMergeResult() {
+    const list = $('#merge-result');
+    const label = $('#merge-result-label');
+    list.innerHTML = '';
+    if (!merge.result) { label.hidden = true; return; }
+    label.hidden = false;
+    const r = merge.result;
+    const li = el('li', 'f-row');
+    li.appendChild(el('span', 'f-thumb', 'PDF'));
+    const main = el('div', 'f-main');
+    main.appendChild(el('span', 'f-name', r.name));
+    const meta = el('div', 'f-meta');
+    meta.appendChild(el('b', '', pagesLabel(r.pages)));
+    meta.appendChild(el('span', 'f-tag ok', t('tag.mergeDone')));
+    meta.appendChild(el('span', '', fmtBytes(r.blob.size)));
+    main.appendChild(meta);
+    li.appendChild(main);
+    const side = el('div', 'f-side');
+    const a = el('a', 'f-dl', t('row.download'));
+    a.href = r.url;
+    a.download = r.name;
+    side.appendChild(a);
+    li.appendChild(side);
+    list.appendChild(li);
   }
 
   async function addMergeFiles(fileList) {
     const files = Array.prototype.slice.call(fileList).filter((f) => /pdf$/i.test(f.name) || f.type === 'application/pdf');
     if (!files.length) {
-      setNote($('#merge-note'), 'PDF 파일만 넣을 수 있습니다.', true);
+      setNote(mergeNote, 'note.pdfOnly', null, true);
       return;
     }
     for (const f of files.slice(0, 20)) {
-      const entry = { file: f, pages: 0, error: null };
+      const entry = { file: f, pages: 0, errorKey: null, errorVars: null };
       merge.files.push(entry);
       renderMergeList();
       try {
@@ -795,27 +1042,29 @@
         const doc = await PDF().PDFDocument.load(bytes, { updateMetadata: false });
         entry.pages = doc.getPageCount();
       } catch (err) {
-        entry.error = pdfError(err);
+        const info = pdfErrorInfo(err);
+        entry.errorKey = info.key;
+        entry.errorVars = info.vars || null;
       }
       renderMergeList();
     }
-    setNote($('#merge-note'), merge.files.length + '개 파일 · 합치기를 누르면 한 파일이 됩니다.');
+    setNote(mergeNote, 'note.mergeCount', { n: merge.files.length });
   }
 
   wireDrop($('#merge-drop'), $('#merge-input'), addMergeFiles);
   $('#merge-clear').addEventListener('click', () => {
     merge.files = [];
+    merge.result = null;
     renderMergeList();
-    $('#merge-result').innerHTML = '';
-    $('#merge-result-label').hidden = true;
-    setNote($('#merge-note'), '');
+    renderMergeResult();
+    setNote(mergeNote, null);
   });
   $('#merge-run').addEventListener('click', async () => {
-    const list = merge.files.filter((e) => e.pages && !e.error);
+    const list = merge.files.filter((e) => e.pages && !e.errorKey);
     if (!list.length) return;
     const btn = $('#merge-run');
     btn.disabled = true;
-    setNote($('#merge-note'), '합치는 중…');
+    setNote(mergeNote, 'note.merging');
     const t0 = performance.now();
     try {
       const out = await PDF().PDFDocument.create();
@@ -829,36 +1078,22 @@
       }
       const data = await out.save();
       const blob = new Blob([data], { type: 'application/pdf' });
-      const name = '합친파일_' + total + '쪽.pdf';
+      const name = t('file.merge', { n: total });
       download(blob, name);
-      $('#merge-result').innerHTML = '';
-      $('#merge-result-label').hidden = false;
-      const li = el('li', 'f-row');
-      li.appendChild(el('span', 'f-thumb', 'PDF'));
-      const main = el('div', 'f-main');
-      main.appendChild(el('span', 'f-name', name));
-      const meta = el('div', 'f-meta');
-      meta.appendChild(el('b', '', total + '쪽'));
-      meta.appendChild(el('span', 'f-tag ok', '합치기 완료'));
-      meta.appendChild(el('span', '', fmtBytes(blob.size)));
-      main.appendChild(meta);
-      li.appendChild(main);
-      const side = el('div', 'f-side');
-      const a = el('a', 'f-dl', '받기');
-      a.href = URL.createObjectURL(blob);
-      a.download = name;
-      side.appendChild(a);
-      li.appendChild(side);
-      $('#merge-result').appendChild(li);
-      setNote($('#merge-note'), total + '쪽을 하나로 합쳤습니다 (' + timeLabel(performance.now() - t0) + ').');
+      if (merge.result && merge.result.url) URL.revokeObjectURL(merge.result.url);
+      merge.result = { name: name, blob: blob, pages: total, url: URL.createObjectURL(blob) };
+      renderMergeResult();
+      setNote(mergeNote, 'note.mergeDone', { pages: pagesLabel(total), time: timeLabel(performance.now() - t0) });
     } catch (err) {
-      setNote($('#merge-note'), pdfError(err), true);
+      const info = pdfErrorInfo(err);
+      setNote(mergeNote, info.key, info.vars, true);
     }
     btn.disabled = false;
   });
 
   /* --- 나누기 --- */
-  const split = { file: null, doc: null, pages: 0 };
+  const split = { file: null, doc: null, pages: 0, rows: [] };
+  const splitNote = $('#split-note');
 
   function parseRange(str, n) {
     const out = [];
@@ -871,7 +1106,7 @@
         let a = m[1] ? parseInt(m[1], 10) : 1;
         let b = m[2] ? parseInt(m[2], 10) : n;
         if (isNaN(a) || isNaN(b)) return;
-        if (a > b) { const t = a; a = b; b = t; }
+        if (a > b) { const tmp = a; a = b; b = tmp; }
         for (let p = a; p <= b; p++) {
           if (p >= 1 && p <= n && !seen[p]) { seen[p] = 1; out.push(p); }
         }
@@ -883,25 +1118,72 @@
     return out;
   }
 
+  function renderSplitInfo() {
+    const info = $('#split-info');
+    if (!split.file || !split.pages) { info.textContent = ''; return; }
+    info.textContent = t('split.info', {
+      name: split.file.name,
+      pages: pagesLabel(split.pages),
+      size: fmtBytes(split.file.size)
+    });
+  }
+
+  function splitRowVars(row) {
+    if (row.labelKey === 'tag.extracted' || row.labelKey === 'split.fileRow') {
+      return { pages: pagesLabel(row.n) };
+    }
+    if (row.labelKey === 'tag.partFiles') {
+      return { partsLabel: partsLabel(row.parts), pages: pagesLabel(row.pages) };
+    }
+    return row.vars || null;
+  }
+
+  function renderSplitList() {
+    const list = $('#split-list');
+    list.innerHTML = '';
+    split.rows.forEach((row) => {
+      const li = el('li', 'f-row');
+      li.appendChild(el('span', 'f-thumb', 'PDF'));
+      const main = el('div', 'f-main');
+      main.appendChild(el('span', 'f-name', row.name));
+      const meta = el('div', 'f-meta');
+      meta.appendChild(el('span', 'f-tag ok', t(row.labelKey, splitRowVars(row))));
+      meta.appendChild(el('span', '', fmtBytes(row.blob.size)));
+      main.appendChild(meta);
+      li.appendChild(main);
+      const side = el('div', 'f-side');
+      if (!row.url) row.url = URL.createObjectURL(row.blob);
+      const a = el('a', 'f-dl', t('row.download'));
+      a.href = row.url;
+      a.download = row.name;
+      side.appendChild(a);
+      li.appendChild(side);
+      list.appendChild(li);
+    });
+  }
+
   async function loadSplitFile(file) {
     split.file = file;
     split.doc = null;
     split.pages = 0;
+    split.rows = [];
     $('#split-body').hidden = true;
-    $('#split-list').innerHTML = '';
-    setNote($('#split-note'), '');
+    renderSplitList();
+    renderSplitInfo();
+    setNote(splitNote, null);
     try {
       const bytes = new Uint8Array(await file.arrayBuffer());
       const doc = await PDF().PDFDocument.load(bytes, { updateMetadata: false });
       split.doc = doc;
       split.pages = doc.getPageCount();
-      $('#split-info').textContent = '「' + file.name + '」 · 전체 ' + split.pages + '쪽 · ' + fmtBytes(file.size);
+      renderSplitInfo();
       $('#split-range').value = split.pages >= 2 ? '1-2' : '1';
       $('#split-every').value = '1';
       $('#split-body').hidden = false;
-      setNote($('#split-note'), '');
+      setNote(splitNote, null);
     } catch (err) {
-      setNote($('#split-note'), pdfError(err), true);
+      const info = pdfErrorInfo(err);
+      setNote(splitNote, info.key, info.vars, true);
     }
   }
 
@@ -909,7 +1191,7 @@
     const f = Array.prototype.slice.call(files)[0];
     if (!f) return;
     if (!/pdf$/i.test(f.name) && f.type !== 'application/pdf') {
-      setNote($('#split-note'), 'PDF 파일만 넣을 수 있습니다.', true);
+      setNote(splitNote, 'note.pdfOnly', null, true);
       return;
     }
     await loadSplitFile(f);
@@ -923,30 +1205,13 @@
     split.file = null;
     split.doc = null;
     split.pages = 0;
+    split.rows = [];
     $('#split-body').hidden = true;
     $('#split-input').value = '';
-    $('#split-list').innerHTML = '';
-    setNote($('#split-note'), '');
+    renderSplitList();
+    renderSplitInfo();
+    setNote(splitNote, null);
   });
-
-  function splitRow(name, blob, label) {
-    const li = el('li', 'f-row');
-    li.appendChild(el('span', 'f-thumb', 'PDF'));
-    const main = el('div', 'f-main');
-    main.appendChild(el('span', 'f-name', name));
-    const meta = el('div', 'f-meta');
-    meta.appendChild(el('span', 'f-tag ok', label));
-    meta.appendChild(el('span', '', fmtBytes(blob.size)));
-    main.appendChild(meta);
-    li.appendChild(main);
-    const side = el('div', 'f-side');
-    const a = el('a', 'f-dl', '받기');
-    a.href = URL.createObjectURL(blob);
-    a.download = name;
-    side.appendChild(a);
-    li.appendChild(side);
-    return li;
-  }
 
   $('#split-run').addEventListener('click', async () => {
     if (!split.doc) return;
@@ -956,12 +1221,12 @@
     const t0 = performance.now();
     const btn = $('#split-run');
     btn.disabled = true;
-    setNote($('#split-note'), '나누는 중…');
+    setNote(splitNote, 'note.splitting');
     try {
       if (mode === 'range') {
         const pages = parseRange($('#split-range').value, n);
         if (!pages.length) {
-          setNote($('#split-note'), '쪽 범위를 확인하세요. 예: 1-3,5 (전체 ' + n + '쪽)', true);
+          setNote(splitNote, 'note.splitRangeInvalid', { pages: pagesLabel(n) }, true);
           btn.disabled = false;
           return;
         }
@@ -973,9 +1238,9 @@
         const ranges = pages.length > 1 ? pages[0] + '-' + pages[pages.length - 1] : String(pages[0]);
         const name = base + '_p' + ranges + '.pdf';
         download(blob, name);
-        $('#split-list').innerHTML = '';
-        $('#split-list').appendChild(splitRow(name, blob, pages.length + '쪽 추출'));
-        setNote($('#split-note'), pages.length + '쪽을 뽑았습니다 (' + timeLabel(performance.now() - t0) + ').');
+        split.rows = [{ name: name, blob: blob, labelKey: 'tag.extracted', n: pages.length, url: null }];
+        renderSplitList();
+        setNote(splitNote, 'note.splitExtracted', { pages: pagesLabel(pages.length), time: timeLabel(performance.now() - t0) });
       } else {
         const step = clamp(parseInt($('#split-every').value, 10) || 1, 1, 500);
         const parts = [];
@@ -987,31 +1252,32 @@
           copied.forEach((p) => out.addPage(p));
           const data = await out.save();
           parts.push({
-            name: base + '_' + (idx[0] + 1) + '-' + (idx[idx.length - 1] + 1) + '쪽.pdf',
+            name: t('file.splitPart', { base: base, first: idx[0] + 1, last: idx[idx.length - 1] + 1 }),
             blob: new Blob([data], { type: 'application/pdf' }),
             pages: idx.length
           });
         }
-        $('#split-list').innerHTML = '';
         if (parts.length === 1) {
           download(parts[0].blob, parts[0].name);
-          $('#split-list').appendChild(splitRow(parts[0].name, parts[0].blob, parts[0].pages + '쪽'));
+          split.rows = [{ name: parts[0].name, blob: parts[0].blob, labelKey: 'split.fileRow', n: parts[0].pages, url: null }];
+          renderSplitList();
         } else {
           const zip = new JSZip();
           const used = {};
           parts.forEach((p) => zip.file(uniqueName(p.name, used), p.blob));
           const zblob = await zip.generateAsync({ type: 'blob' });
-          const zipName = base + '_' + step + '쪽씩_' + parts.length + '개.zip';
+          const zipName = t('file.splitZip', { base: base, step: step, parts: parts.length });
           download(zblob, zipName);
-          $('#split-list').innerHTML = '';
           const totalPages = parts.reduce((a, p) => a + p.pages, 0);
-          $('#split-list').appendChild(splitRow(zipName, zblob, parts.length + '개 파일 · ' + totalPages + '쪽'));
-          parts.forEach((p) => $('#split-list').appendChild(splitRow(p.name, p.blob, p.pages + '쪽')));
+          split.rows = [{ name: zipName, blob: zblob, labelKey: 'tag.partFiles', parts: parts.length, pages: totalPages, url: null }]
+            .concat(parts.map((p) => ({ name: p.name, blob: p.blob, labelKey: 'split.fileRow', n: p.pages, url: null })));
+          renderSplitList();
         }
-        setNote($('#split-note'), parts.length + '개 파일로 나눴습니다 (' + timeLabel(performance.now() - t0) + ').');
+        setNote(splitNote, 'note.splitParts', { files: partsLabel(parts.length), time: timeLabel(performance.now() - t0) });
       }
     } catch (err) {
-      setNote($('#split-note'), pdfError(err), true);
+      const info = pdfErrorInfo(err);
+      setNote(splitNote, info.key, info.vars, true);
     }
     btn.disabled = false;
   });
@@ -1028,11 +1294,38 @@
     }
   });
 
+  /* ---------- 언어 전환 시 동적 UI 다시 그리기 ---------- */
+  function refreshDynamic() {
+    shrink.files.forEach((e) => renderShrinkRow(e));
+    convert.files.forEach((e) => renderShrinkRow(e, () => removeConvert(e)));
+    renderMergeList();
+    renderMergeResult();
+    renderSplitInfo();
+    renderSplitList();
+    renderShrinkFine();
+    updateShrinkSummary();
+    updateConvertSummary();
+    renderTimeBadge('#shrink-time', shrink.ms);
+    renderTimeBadge('#convert-time', convert.ms);
+    [shrinkNote, convertNote, mergeNote, splitNote].forEach(renderNote);
+  }
+
+  /* ---------- KR / EN 토글 ---------- */
+  $$('.lang-btn[data-lang-set]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = btn.getAttribute('data-lang-set') === 'ko' ? 'ko' : 'en';
+      if (next === LANG) return;
+      applyLang(next, { persist: true });
+      syncUrlLanguage(next);
+    });
+  });
+
   /* ---------- 테스트/디버그용 상태 (읽기 전용) ---------- */
   window.__FILEDIET = {
-    version: '2026-12-15',
+    version: '2026-12-20',
     getState() {
       return {
+        lang: LANG,
         shrink: shrink.files.map((e) => ({
           name: e.name, size: e.size, done: !!e.result,
           out: e.result ? e.result.blob.size : null,
@@ -1041,7 +1334,7 @@
           ext: e.result ? e.result.ext : null,
           missed: e.result ? e.result.missed : false,
           fileName: e.result ? e.result.fileName : null,
-          error: e.error || null
+          error: e.errorKey ? t(e.errorKey, e.errorVars) : null
         })),
         convert: convert.files.map((e) => ({
           name: e.name, done: !!e.result,
@@ -1049,9 +1342,9 @@
           w: e.result ? e.result.w : null, h: e.result ? e.result.h : null,
           ext: e.result ? e.result.ext : null,
           fileName: e.result ? e.result.fileName : null,
-          error: e.error || null
+          error: e.errorKey ? t(e.errorKey, e.errorVars) : null
         })),
-        merge: merge.files.map((e) => ({ name: e.file.name, pages: e.pages, error: e.error })),
+        merge: merge.files.map((e) => ({ name: e.file.name, pages: e.pages, error: e.errorKey ? t(e.errorKey, e.errorVars) : null })),
         split: { name: split.file ? split.file.name : null, pages: split.pages },
         run: {
           shrinkStarted: shrink.token, shrinkDone: shrink.done,
@@ -1061,5 +1354,8 @@
     }
   };
 
-  updateShrinkSummary();
+  /* ---------- 시작: 언어 결정 (URL > 저장값 > 브라우저 언어) ---------- */
+  const detected = detectLang();
+  if (detected.source === 'url') saveLang(detected.lang);
+  applyLang(detected.lang, { persist: false });
 })();

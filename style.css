@@ -60,7 +60,22 @@ kbd{font-family:inherit;font-size:.9em;font-weight:700;background:#fff;border:1p
 .head-badge{
   font-size:12px;font-weight:700;color:var(--brand);background:var(--brand-soft);
   border:1px solid #cfe4df;padding:5px 10px;border-radius:999px;white-space:nowrap;
+  flex:0 0 auto;
 }
+/* language switch (KR / EN) */
+.lang-switch{
+  display:inline-flex;align-items:center;gap:2px;padding:3px;flex:0 0 auto;
+  border:1px solid #d5dbe1;border-radius:999px;background:#fff;
+}
+.lang-btn{
+  font:inherit;font-weight:800;font-size:12px;line-height:1;letter-spacing:.02em;
+  color:var(--ink-3);background:transparent;border:0;border-radius:999px;
+  padding:5px 8px;min-width:32px;cursor:pointer;text-align:center;text-decoration:none;
+}
+.lang-btn:hover{color:var(--brand)}
+.lang-btn[aria-pressed="true"]{background:var(--brand);color:#fff}
+.lang-btn[aria-current="page"]{background:var(--brand);color:#fff}
+.lang-sep{color:#c3ccd3;font-size:11px;font-weight:600;line-height:1}
 
 /* hero */
 .hero{padding:60px 0 26px;position:relative;overflow:hidden}
@@ -137,6 +152,11 @@ kbd{font-family:inherit;font-size:.9em;font-weight:700;background:#fff;border:1p
 /* ad units */
 .ad-wrap{margin:18px auto 6px;min-height:92px;overflow:hidden;position:relative}
 .ad-wrap::before{content:"광고";display:block;font-size:10px;font-weight:700;color:var(--ink-3);letter-spacing:.12em;margin-bottom:5px}
+html[lang="en"] .ad-wrap::before{content:"AD"}
+html[lang="en"] body{letter-spacing:0;word-break:normal}
+html[lang="en"] .hero h1{letter-spacing:-.035em}
+html[lang="en"] .sec-head h2,html[lang="en"] .card-h3{letter-spacing:-.02em}
+html[lang="en"] .input-suffix input{padding-right:64px}
 .ad-wrap .adsbygoogle{display:block;width:100%;min-height:92px;max-width:100%}
 
 /* section heads */
@@ -355,6 +375,10 @@ input[type=range]{flex:1;accent-color:var(--brand);height:28px}
 }
 @media (max-width:640px){
   .wrap{width:min(1120px,100% - 26px)}
+  .head-in{gap:10px}
+  .brand-text{font-size:15px}
+  .head-badge{font-size:11px;padding:4px 8px}
+  .lang-btn{padding:5px 6px;min-width:28px}
   .form-card,.result-card{padding:20px}
   .field-row{grid-template-columns:1fr}
   .seg-5{grid-template-columns:repeat(3,1fr)}

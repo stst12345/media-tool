@@ -10,8 +10,12 @@
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="naver-site-verification" content="2537a7cd0764a9526de662a5857aba3e76c65d10" />
 <link rel="canonical" href="https://file.1yeol.com/">
+<link rel="alternate" hreflang="ko" href="https://file.1yeol.com/">
+<link rel="alternate" hreflang="en" href="https://file.1yeol.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://file.1yeol.com/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="파일다이어트">
 <meta property="og:title" content="사진·PDF, 서버에 안 보내고 줄입니다 — 파일다이어트">
 <meta property="og:description" content="사진 용량 줄이기·포맷 변환·PDF 합치기·쪽 나누기를 브라우저 안에서만 처리합니다. 파일은 어디로도 전송되지 않습니다.">
@@ -24,7 +28,7 @@
 <meta name="twitter:description" content="100KB·200KB·500KB 목표 용량에 맞춰 사진을 줄이고, PNG·JPG·WebP 변환과 PDF 합치기를 브라우저 안에서 끝냅니다.">
 <meta name="twitter:image" content="https://file.1yeol.com/og-image.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e4a43'/%3E%3Cpath d='M32 14v26m0 0 9-9m-9 9-9-9' fill='none' stroke='%23f4c15d' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M18 46h28' stroke='%23f4c15d' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=20261215">
+<link rel="stylesheet" href="style.css?v=20261220">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3132562341790872" crossorigin="anonymous"></script>
 <script type="application/ld+json">
 {
@@ -101,24 +105,29 @@
 </script>
 </head>
 <body id="top">
-<a class="skip-link" href="#main">본문으로 바로가기</a>
+<a class="skip-link" href="#main" data-i18n="a11y.skip">본문으로 바로가기</a>
 
 <header class="site-head">
   <div class="wrap head-in">
-    <a class="brand" href="#top" aria-label="파일다이어트 홈">
+    <a class="brand" href="#top" aria-label="파일다이어트 홈" data-i18n-attr="aria-label:brand.home">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5"/><path d="M5 19h14"/></svg>
       </span>
-      <span class="brand-text">파일다이어트</span>
+      <span class="brand-text" data-i18n="brand">파일다이어트</span>
     </a>
-    <nav class="head-nav" aria-label="주요 메뉴">
-      <a href="#shrink">사진 줄이기</a>
-      <a href="#convert">포맷 변환</a>
-      <a href="#pdf">PDF 합치기·나누기</a>
-      <a href="#how">왜 안전한가</a>
-      <a href="#faq">FAQ</a>
+    <nav class="head-nav" aria-label="주요 메뉴" data-i18n-attr="aria-label:nav.label">
+      <a href="#shrink" data-i18n="nav.shrink">사진 줄이기</a>
+      <a href="#convert" data-i18n="nav.convert">포맷 변환</a>
+      <a href="#pdf" data-i18n="nav.pdf">PDF 합치기·나누기</a>
+      <a href="#how" data-i18n="nav.how">왜 안전한가</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
     </nav>
-    <span class="head-badge" title="파일 전송 없음">서버 전송 0</span>
+    <span class="head-badge" title="파일 전송 없음" data-i18n="badge.text" data-i18n-attr="title:badge.title">서버 전송 0</span>
+    <div class="lang-switch" role="group" aria-label="언어" data-i18n-attr="aria-label:lang.label">
+      <button type="button" class="lang-btn" data-lang-set="ko" aria-pressed="true" aria-label="한국어로 보기" data-i18n-attr="aria-label:lang.koAria">KR</button>
+      <span class="lang-sep" aria-hidden="true">/</span>
+      <button type="button" class="lang-btn" data-lang-set="en" aria-pressed="false" aria-label="영어로 보기" data-i18n-attr="aria-label:lang.enAria">EN</button>
+    </div>
   </div>
 </header>
 
@@ -128,21 +137,21 @@
   <section class="hero">
     <div class="wrap hero-in">
       <div class="hero-copy">
-        <p class="eyebrow">올리기 전에 한 번 깎으세요</p>
-        <h1>사진·PDF,<br><span class="hl"><em>서버로 안 보내고</em></span> 줄입니다</h1>
-        <p class="hero-lead">
+        <p class="eyebrow" data-i18n="hero.eyebrow">올리기 전에 한 번 깎으세요</p>
+        <h1 data-i18n="hero.h1">사진·PDF,<br><span class="hl"><em>서버로 안 보내고</em></span> 줄입니다</h1>
+        <p class="hero-lead" data-i18n="hero.lead">
           용량 줄이기 · 포맷 변환 · PDF 합치기·나누기까지.
           파일은 내 컴퓨터를 떠나지 않습니다.
           <strong>브라우저 안에서 1초 만에</strong> 끝나고, 업로드도 저장도 없습니다.
         </p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="#shrink">사진 줄이러 가기</a>
-          <a class="btn btn-ghost" href="#pdf">PDF 합치기·나누기</a>
+          <a class="btn btn-primary" href="#shrink" data-i18n="hero.ctaShrink">사진 줄이러 가기</a>
+          <a class="btn btn-ghost" href="#pdf" data-i18n="hero.ctaPdf">PDF 합치기·나누기</a>
         </div>
         <ul class="hero-facts">
-          <li><span>0 B</span>서버로 간 파일</li>
-          <li><span>3가지</span>사진·변환·PDF</li>
-          <li><span>0원</span>회원가입·이용료</li>
+          <li data-i18n="hero.fact1"><span>0 B</span>서버로 간 파일</li>
+          <li data-i18n="hero.fact2"><span>3가지</span>사진·변환·PDF</li>
+          <li data-i18n="hero.fact3"><span>0원</span>회원가입·이용료</li>
         </ul>
       </div>
 
@@ -150,17 +159,17 @@
         <div class="monitor">
           <div class="monitor-head">
             <span class="mon-dot"></span>
-            <span>전송 모니터</span>
-            <span class="mon-live">실시간</span>
+            <span data-i18n="hero.monHead">전송 모니터</span>
+            <span class="mon-live" data-i18n="hero.monLive">실시간</span>
           </div>
-          <p class="mon-zero">0<small>개</small></p>
-          <p class="mon-cap">서버로 올라간 파일</p>
+          <p class="mon-zero" data-i18n="hero.monZero">0<small>개</small></p>
+          <p class="mon-cap" data-i18n="hero.monCap">서버로 올라간 파일</p>
           <div class="mon-rows">
-            <div class="mon-row"><span>원본 사진</span><b>내 브라우저</b></div>
-            <div class="mon-row"><span>압축·변환</span><b>내 브라우저</b></div>
-            <div class="mon-row"><span>결과 저장</span><b>내 폴더로</b></div>
+            <div class="mon-row"><span data-i18n="hero.monRow1a">원본 사진</span><b data-i18n="hero.monRow1b">내 브라우저</b></div>
+            <div class="mon-row"><span data-i18n="hero.monRow2a">압축·변환</span><b data-i18n="hero.monRow2b">내 브라우저</b></div>
+            <div class="mon-row"><span data-i18n="hero.monRow3a">결과 저장</span><b data-i18n="hero.monRow3b">내 폴더로</b></div>
           </div>
-          <p class="mon-note">업로드 <b>0 B</b> · 회원가입 <b>없음</b></p>
+          <p class="mon-note" data-i18n="hero.monNote">업로드 <b>0 B</b> · 회원가입 <b>없음</b></p>
         </div>
         <div class="mini-files">
           <div class="mini-file">
@@ -174,7 +183,7 @@
             <span class="mf-ico">PNG</span>
             <span class="mf-size">2.1MB</span>
             <span class="mf-arrow">→</span>
-            <span class="mf-out">웹P 96KB</span>
+            <span class="mf-out" data-i18n="hero.mfOutWebp">웹P 96KB</span>
           </div>
         </div>
       </div>
@@ -182,7 +191,7 @@
   </section>
 
   <div class="wrap">
-    <aside class="ad-wrap" aria-label="광고">
+    <aside class="ad-wrap" aria-label="광고" data-i18n-attr="aria-label:ad.label">
       <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3132562341790872"
            data-ad-slot="1132751591" data-ad-format="auto" data-full-width-responsive="true"></ins>
       <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
@@ -195,8 +204,8 @@
       <div class="sec-head">
         <span class="sec-num">01</span>
         <div>
-          <h2>사진 용량 줄이기 <span class="h2-sub">목표 KB 맞춤</span></h2>
-          <p>100KB·200KB·500KB처럼 <strong>목표 용량</strong>을 고르면, 해상도를 최대한 지키면서 품질을 자동으로 조정합니다. 여러 장을 한 번에 줄이고 ZIP으로 받을 수 있습니다.</p>
+          <h2 data-i18n="s1.title">사진 용량 줄이기 <span class="h2-sub">목표 KB 맞춤</span></h2>
+          <p data-i18n="s1.lead">100KB·200KB·500KB처럼 <strong>목표 용량</strong>을 고르면, 해상도를 최대한 지키면서 품질을 자동으로 조정합니다. 여러 장을 한 번에 줄이고 ZIP으로 받을 수 있습니다.</p>
         </div>
       </div>
 
@@ -207,86 +216,86 @@
             <span class="drop-ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v2.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V16"/></svg>
             </span>
-            <span class="drop-title">사진을 여기로 끌어다 놓으세요</span>
-            <span class="drop-sub">또는 눌러서 고르기 · JPG · PNG · WebP · 여러 장 동시 선택</span>
+            <span class="drop-title" data-i18n="drop.shrink.title">사진을 여기로 끌어다 놓으세요</span>
+            <span class="drop-sub" data-i18n="drop.shrink.sub">또는 눌러서 고르기 · JPG · PNG · WebP · 여러 장 동시 선택</span>
           </label>
 
           <fieldset class="field">
-            <legend>목표 용량 <span class="opt">압축 모드</span></legend>
-            <div class="seg seg-5" role="radiogroup" aria-label="목표 용량">
-              <label><input type="radio" name="shrink-mode" value="target" checked><span>목표 KB</span></label>
-              <label><input type="radio" name="shrink-mode" value="quality"><span>품질 직접</span></label>
+            <legend data-i18n="s1.modeLegend">목표 용량 <span class="opt">압축 모드</span></legend>
+            <div class="seg seg-5" role="radiogroup" aria-label="목표 용량" data-i18n-attr="aria-label:s1.modeAria">
+              <label><input type="radio" name="shrink-mode" value="target" checked><span data-i18n="s1.modeTarget">목표 KB</span></label>
+              <label><input type="radio" name="shrink-mode" value="quality"><span data-i18n="s1.modeQuality">품질 직접</span></label>
             </div>
           </fieldset>
 
           <div id="shrink-target-box">
             <div class="field">
-              <div class="chips" aria-label="목표 용량 빠른 선택">
+              <div class="chips" aria-label="목표 용량 빠른 선택" data-i18n-attr="aria-label:s1.chipsAria">
                 <button type="button" class="chip" data-target="100">100KB</button>
                 <button type="button" class="chip is-on" data-target="200">200KB</button>
                 <button type="button" class="chip" data-target="500">500KB</button>
                 <button type="button" class="chip" data-target="1000">1MB</button>
-                <button type="button" class="chip" data-target="custom">직접</button>
+                <button type="button" class="chip" data-target="custom" data-i18n="s1.chipCustom">직접</button>
               </div>
               <div class="input-suffix" style="margin-top:10px">
-                <input type="number" id="shrink-target" value="200" min="10" max="20000" step="10" inputmode="numeric" aria-label="목표 용량 KB">
+                <input type="number" id="shrink-target" value="200" min="10" max="20000" step="10" inputmode="numeric" aria-label="목표 용량 KB" data-i18n-attr="aria-label:s1.targetAria">
                 <span>KB</span>
               </div>
-              <p class="hint">목표보다 작아지는 가장 좋은 품질을 찾습니다. 결과에는 실제 용량과 해상도가 표시됩니다.</p>
+              <p class="hint" data-i18n="s1.targetHint">목표보다 작아지는 가장 좋은 품질을 찾습니다. 결과에는 실제 용량과 해상도가 표시됩니다.</p>
             </div>
           </div>
 
           <div id="shrink-quality-box" hidden>
             <div class="field">
-              <label for="shrink-quality">압축 품질</label>
+              <label for="shrink-quality" data-i18n="s1.qualityLabel">압축 품질</label>
               <div class="range-row">
                 <input type="range" id="shrink-quality" min="20" max="100" step="1" value="78">
                 <output id="shrink-quality-out" for="shrink-quality">78%</output>
               </div>
-              <p class="hint">낮출수록 용량이 줄고 흐려집니다. 사진은 70~85%, 배경 이미지는 60% 안팎이면 충분합니다.</p>
+              <p class="hint" data-i18n="s1.qualityHint">낮출수록 용량이 줄고 흐려집니다. 사진은 70~85%, 배경 이미지는 60% 안팎이면 충분합니다.</p>
             </div>
           </div>
 
           <div class="field-row">
             <div class="field">
-              <label for="shrink-format">출력 형식</label>
+              <label for="shrink-format" data-i18n="s1.formatLabel">출력 형식</label>
               <select id="shrink-format">
-                <option value="auto" selected>원본 유지 (권장)</option>
-                <option value="image/jpeg">JPG (사진·블로그용)</option>
-                <option value="image/webp">WebP (가장 작음)</option>
-                <option value="image/png">PNG (투명 배경 필요)</option>
+                <option value="auto" selected data-i18n="s1.optAuto">원본 유지 (권장)</option>
+                <option value="image/jpeg" data-i18n="s1.optJpg">JPG (사진·블로그용)</option>
+                <option value="image/webp" data-i18n="s1.optWebp">WebP (가장 작음)</option>
+                <option value="image/png" data-i18n="s1.optPng">PNG (투명 배경 필요)</option>
               </select>
-              <p class="hint">PNG를 JPG로 바꾸면 투명 배경은 흰색이 됩니다.</p>
+              <p class="hint" data-i18n="s1.formatHint">PNG를 JPG로 바꾸면 투명 배경은 흰색이 됩니다.</p>
             </div>
             <div class="field">
-              <label for="shrink-width">가로 최대 크기 <span class="opt">선택</span></label>
+              <label for="shrink-width" data-i18n="s1.widthLabel">가로 최대 크기 <span class="opt">선택</span></label>
               <div class="input-suffix">
                 <input type="number" id="shrink-width" value="0" min="0" max="12000" step="10" inputmode="numeric">
                 <span>px</span>
               </div>
-              <p class="hint">0이면 원본 크기를 그대로 씁니다. 블로그는 1200px이면 충분합니다.</p>
+              <p class="hint" data-i18n="s1.widthHint">0이면 원본 크기를 그대로 씁니다. 블로그는 1200px이면 충분합니다.</p>
             </div>
           </div>
 
           <div class="form-actions">
-            <button type="button" class="btn btn-primary btn-sm" id="shrink-run">압축 시작</button>
-            <button type="button" class="btn btn-text btn-sm" id="shrink-clear">목록 지우기</button>
+            <button type="button" class="btn btn-primary btn-sm" id="shrink-run" data-i18n="s1.run">압축 시작</button>
+            <button type="button" class="btn btn-text btn-sm" id="shrink-clear" data-i18n="s1.clear">목록 지우기</button>
             <span class="action-note" id="shrink-note" role="status" aria-live="polite"></span>
           </div>
         </div>
 
         <div class="card result-card">
           <div class="result-top">
-            <p class="result-label">줄어든 결과</p>
-            <p class="big-amount"><span id="shrink-saved">–</span><small id="shrink-saved-unit">% 절감</small></p>
-            <p class="result-sub" id="shrink-sum">사진을 넣으면 바로 압축합니다.</p>
+            <p class="result-label" data-i18n="shrink.resultLabel">줄어든 결과</p>
+            <p class="big-amount"><span id="shrink-saved">–</span><small id="shrink-saved-unit" data-i18n="shrink.savedUnit">% 절감</small></p>
+            <p class="result-sub" id="shrink-sum" data-i18n="shrink.sumIdle">사진을 넣으면 바로 압축합니다.</p>
           </div>
           <div class="result-actions">
-            <button type="button" class="btn btn-primary btn-sm" id="shrink-zip" disabled>ZIP으로 모두 받기</button>
+            <button type="button" class="btn btn-primary btn-sm" id="shrink-zip" disabled data-i18n="shrink.zip">ZIP으로 모두 받기</button>
             <span class="time-badge" id="shrink-time" hidden></span>
           </div>
           <ul class="file-list" id="shrink-list" aria-live="polite"></ul>
-          <p class="fine" id="shrink-fine">파일은 이 브라우저 안에서만 처리되고 어디에도 저장되지 않습니다. 창을 닫으면 결과도 사라지니, 받을 파일은 바로 내려받으세요.</p>
+          <p class="fine" id="shrink-fine" data-i18n="shrink.fine">파일은 이 브라우저 안에서만 처리되고 어디에도 저장되지 않습니다. 창을 닫으면 결과도 사라지니, 받을 파일은 바로 내려받으세요.</p>
         </div>
       </div>
     </div>
@@ -298,8 +307,8 @@
       <div class="sec-head">
         <span class="sec-num">02</span>
         <div>
-          <h2>이미지 포맷 변환 <span class="h2-sub">PNG ↔ JPG ↔ WebP</span></h2>
-          <p>접수처가 JPG만 받거나, 투명 배경이 필요하거나, 가로 픽셀을 규격에 맞춰야 할 때. 형식과 가로 크기를 정하면 여러 장을 한 번에 바꿔 ZIP으로 묶어 드립니다.</p>
+          <h2 data-i18n="s2.title">이미지 포맷 변환 <span class="h2-sub">PNG ↔ JPG ↔ WebP</span></h2>
+          <p data-i18n="s2.lead">접수처가 JPG만 받거나, 투명 배경이 필요하거나, 가로 픽셀을 규격에 맞춰야 할 때. 형식과 가로 크기를 정하면 여러 장을 한 번에 바꿔 ZIP으로 묶어 드립니다.</p>
         </div>
       </div>
 
@@ -310,63 +319,63 @@
             <span class="drop-ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h11l-3-3m3 3-3 3"/><path d="M20 16H9l3-3m-3 3 3 3"/></svg>
             </span>
-            <span class="drop-title">변환할 이미지를 놓으세요</span>
-            <span class="drop-sub">또는 눌러서 고르기 · JPG · PNG · WebP · 여러 장 동시 선택</span>
+            <span class="drop-title" data-i18n="drop.convert.title">변환할 이미지를 놓으세요</span>
+            <span class="drop-sub" data-i18n="drop.convert.sub">또는 눌러서 고르기 · JPG · PNG · WebP · 여러 장 동시 선택</span>
           </label>
 
           <fieldset class="field">
-            <legend>바꿀 형식</legend>
-            <div class="seg seg-3" role="radiogroup" aria-label="바꿀 형식">
+            <legend data-i18n="s2.legend">바꿀 형식</legend>
+            <div class="seg seg-3" role="radiogroup" aria-label="바꿀 형식" data-i18n-attr="aria-label:s2.legendAria">
               <label><input type="radio" name="convert-format" value="image/jpeg" checked><span>JPG</span></label>
               <label><input type="radio" name="convert-format" value="image/png"><span>PNG</span></label>
               <label><input type="radio" name="convert-format" value="image/webp"><span>WebP</span></label>
             </div>
-            <p class="hint">JPG는 사진, PNG는 글자·도장·투명 배경, WebP는 같은 화질에 가장 작습니다.</p>
+            <p class="hint" data-i18n="s2.formatHint">JPG는 사진, PNG는 글자·도장·투명 배경, WebP는 같은 화질에 가장 작습니다.</p>
           </fieldset>
 
           <div class="field-row">
             <div class="field">
-              <label for="convert-width">가로 크기 <span class="opt">0 = 원본</span></label>
+              <label for="convert-width" data-i18n="s2.widthLabel">가로 크기 <span class="opt">0 = 원본</span></label>
               <div class="input-suffix">
                 <input type="number" id="convert-width" value="0" min="0" max="12000" step="1" inputmode="numeric">
                 <span>px</span>
               </div>
-              <div class="chips" aria-label="자주 쓰는 가로 크기">
-                <button type="button" class="chip" data-width="413">413 (여권형)</button>
-                <button type="button" class="chip" data-width="354">354 (반명함)</button>
-                <button type="button" class="chip" data-width="1200">1200 (블로그)</button>
-                <button type="button" class="chip" data-width="0">원본</button>
+              <div class="chips" aria-label="자주 쓰는 가로 크기" data-i18n-attr="aria-label:s2.chipsAria">
+                <button type="button" class="chip" data-width="413" data-i18n="s2.chip413">413 (여권형)</button>
+                <button type="button" class="chip" data-width="354" data-i18n="s2.chip354">354 (반명함)</button>
+                <button type="button" class="chip" data-width="1200" data-i18n="s2.chip1200">1200 (블로그)</button>
+                <button type="button" class="chip" data-width="0" data-i18n="s2.chipOrig">원본</button>
               </div>
             </div>
             <div class="field">
-              <label for="convert-quality">JPG·WebP 품질</label>
+              <label for="convert-quality" data-i18n="s2.qualityLabel">JPG·WebP 품질</label>
               <div class="range-row">
                 <input type="range" id="convert-quality" min="40" max="100" step="1" value="88">
                 <output id="convert-quality-out" for="convert-quality">88%</output>
               </div>
-              <p class="hint">PNG로 바꿀 때는 품질 값이 쓰이지 않습니다.</p>
+              <p class="hint" data-i18n="s2.qualityHint">PNG로 바꿀 때는 품질 값이 쓰이지 않습니다.</p>
             </div>
           </div>
 
           <div class="form-actions">
-            <button type="button" class="btn btn-primary btn-sm" id="convert-run">변환 시작</button>
-            <button type="button" class="btn btn-text btn-sm" id="convert-clear">목록 지우기</button>
+            <button type="button" class="btn btn-primary btn-sm" id="convert-run" data-i18n="s2.run">변환 시작</button>
+            <button type="button" class="btn btn-text btn-sm" id="convert-clear" data-i18n="s2.clear">목록 지우기</button>
             <span class="action-note" id="convert-note" role="status" aria-live="polite"></span>
           </div>
         </div>
 
         <div class="card result-card">
           <div class="result-top">
-            <p class="result-label">변환 결과</p>
-            <p class="big-amount"><span id="convert-count">0</span><small>장</small></p>
-            <p class="result-sub" id="convert-sum">이미지를 넣으면 바로 변환합니다.</p>
+            <p class="result-label" data-i18n="convert.resultLabel">변환 결과</p>
+            <p class="big-amount"><span id="convert-count">0</span><small id="convert-count-unit" data-i18n="convert.countUnit">장</small></p>
+            <p class="result-sub" id="convert-sum" data-i18n="convert.sumIdle">이미지를 넣으면 바로 변환합니다.</p>
           </div>
           <div class="result-actions">
-            <button type="button" class="btn btn-primary btn-sm" id="convert-zip" disabled>ZIP으로 모두 받기</button>
+            <button type="button" class="btn btn-primary btn-sm" id="convert-zip" disabled data-i18n="convert.zip">ZIP으로 모두 받기</button>
             <span class="time-badge" id="convert-time" hidden></span>
           </div>
           <ul class="file-list" id="convert-list" aria-live="polite"></ul>
-          <p class="fine">투명 배경 PNG를 JPG로 바꾸면 배경이 흰색으로 채워집니다. 결과는 브라우저 메모리에만 있고 서버에는 남지 않습니다.</p>
+          <p class="fine" data-i18n="convert.fine">투명 배경 PNG를 JPG로 바꾸면 배경이 흰색으로 채워집니다. 결과는 브라우저 메모리에만 있고 서버에는 남지 않습니다.</p>
         </div>
       </div>
     </div>
@@ -378,86 +387,86 @@
       <div class="sec-head">
         <span class="sec-num">03</span>
         <div>
-          <h2>PDF 합치기 · 쪽 나누기</h2>
-          <p>스캔 서류 여러 장을 한 파일로 묶거나, 필요한 쪽만 뽑아 제출하세요. PDF를 서버에 올리지 않고 브라우저에서 다시 씁니다.</p>
+          <h2 data-i18n="s3.title">PDF 합치기 · 쪽 나누기</h2>
+          <p data-i18n="s3.lead">스캔 서류 여러 장을 한 파일로 묶거나, 필요한 쪽만 뽑아 제출하세요. PDF를 서버에 올리지 않고 브라우저에서 다시 씁니다.</p>
         </div>
       </div>
 
       <div class="pdf-grid">
         <!-- 합치기 -->
         <div class="card form-card">
-          <h3 class="card-h3">PDF 합치기 <span class="h3-sub">순서 바꿔 한 파일로</span></h3>
+          <h3 class="card-h3" data-i18n="merge.title">PDF 합치기 <span class="h3-sub">순서 바꿔 한 파일로</span></h3>
           <label class="drop drop-sm" id="merge-drop" for="merge-input">
             <input type="file" id="merge-input" accept="application/pdf,.pdf" multiple>
             <span class="drop-ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h6l4 4v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v4h4"/><path d="M9.5 13h5M12 10.5v5" stroke-width="1.6"/></svg>
             </span>
-            <span class="drop-title">PDF를 두 개 이상 놓으세요</span>
-            <span class="drop-sub">또는 눌러서 고르기 · 여러 파일 동시 선택</span>
+            <span class="drop-title" data-i18n="drop.merge.title">PDF를 두 개 이상 놓으세요</span>
+            <span class="drop-sub" data-i18n="drop.merge.sub">또는 눌러서 고르기 · 여러 파일 동시 선택</span>
           </label>
           <ul class="file-list" id="merge-list" aria-live="polite"></ul>
-          <p class="result-mini" id="merge-result-label" hidden>합친 결과 — 바로 내려받으세요</p>
+          <p class="result-mini" id="merge-result-label" hidden data-i18n="merge.resultLabel">합친 결과 — 바로 내려받으세요</p>
           <ul class="file-list" id="merge-result" aria-live="polite"></ul>
           <div class="form-actions">
-            <button type="button" class="btn btn-primary btn-sm" id="merge-run" disabled>PDF 합치기</button>
-            <button type="button" class="btn btn-text btn-sm" id="merge-clear">목록 지우기</button>
+            <button type="button" class="btn btn-primary btn-sm" id="merge-run" disabled data-i18n="merge.run">PDF 합치기</button>
+            <button type="button" class="btn btn-text btn-sm" id="merge-clear" data-i18n="merge.clear">목록 지우기</button>
             <span class="action-note" id="merge-note" role="status" aria-live="polite"></span>
           </div>
         </div>
 
         <!-- 나누기 -->
         <div class="card form-card">
-          <h3 class="card-h3">PDF 쪽 나누기 <span class="h3-sub">범위 추출 · N쪽마다</span></h3>
+          <h3 class="card-h3" data-i18n="split.title">PDF 쪽 나누기 <span class="h3-sub">범위 추출 · N쪽마다</span></h3>
           <label class="drop drop-sm" id="split-drop" for="split-input">
             <input type="file" id="split-input" accept="application/pdf,.pdf">
             <span class="drop-ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8l-5-5H9z" fill="none"/><path d="M13 3v6h5"/><path d="M12 11v7m0 0 3-3m-3 3-3-3"/></svg>
             </span>
-            <span class="drop-title">나눌 PDF 한 개를 놓으세요</span>
-            <span class="drop-sub">또는 눌러서 고르기</span>
+            <span class="drop-title" data-i18n="drop.split.title">나눌 PDF 한 개를 놓으세요</span>
+            <span class="drop-sub" data-i18n="drop.split.sub">또는 눌러서 고르기</span>
           </label>
 
           <div id="split-body" hidden>
             <p class="split-info" id="split-info"></p>
 
             <fieldset class="field">
-              <legend>나누는 방법</legend>
-              <div class="seg seg-2" role="radiogroup" aria-label="나누는 방법">
-                <label><input type="radio" name="split-mode" value="range" checked><span>쪽 범위만 뽑기</span></label>
-                <label><input type="radio" name="split-mode" value="every"><span>N쪽마다 나누기</span></label>
+              <legend data-i18n="split.legend">나누는 방법</legend>
+              <div class="seg seg-2" role="radiogroup" aria-label="나누는 방법" data-i18n-attr="aria-label:split.modeAria">
+                <label><input type="radio" name="split-mode" value="range" checked><span data-i18n="split.modeRange">쪽 범위만 뽑기</span></label>
+                <label><input type="radio" name="split-mode" value="every"><span data-i18n="split.modeEvery">N쪽마다 나누기</span></label>
               </div>
             </fieldset>
 
             <div class="field" id="split-range-box">
-              <label for="split-range">뽑을 쪽 범위</label>
-              <input type="text" id="split-range" value="1-2" inputmode="text" placeholder="예: 1-3,5">
-              <p class="hint">쉼표로 여러 범위, 붙임표로 구간을 씁니다. `3-`는 3쪽부터 끝까지, `-2`는 처음부터 2쪽까지입니다.</p>
+              <label for="split-range" data-i18n="split.rangeLabel">뽑을 쪽 범위</label>
+              <input type="text" id="split-range" value="1-2" inputmode="text" placeholder="예: 1-3,5" data-i18n-attr="placeholder:split.rangePlaceholder">
+              <p class="hint" data-i18n="split.rangeHint">쉼표로 여러 범위, 붙임표로 구간을 씁니다. <code>3-</code>는 3쪽부터 끝까지, <code>-2</code>는 처음부터 2쪽까지입니다.</p>
             </div>
 
             <div class="field" id="split-every-box" hidden>
-              <label for="split-every">몇 쪽씩 묶을까요</label>
+              <label for="split-every" data-i18n="split.everyLabel">몇 쪽씩 묶을까요</label>
               <div class="input-suffix">
                 <input type="number" id="split-every" value="1" min="1" max="500" step="1" inputmode="numeric">
-                <span>쪽</span>
+                <span data-i18n="split.everyUnit">쪽</span>
               </div>
-              <p class="hint">1로 두면 쪽마다 따로 저장하고 ZIP으로 묶습니다.</p>
+              <p class="hint" data-i18n="split.everyHint">1로 두면 쪽마다 따로 저장하고 ZIP으로 묶습니다.</p>
             </div>
 
             <div class="form-actions">
-              <button type="button" class="btn btn-primary btn-sm" id="split-run">나누기</button>
-              <button type="button" class="btn btn-text btn-sm" id="split-clear">다른 PDF 고르기</button>
+              <button type="button" class="btn btn-primary btn-sm" id="split-run" data-i18n="split.run">나누기</button>
+              <button type="button" class="btn btn-text btn-sm" id="split-clear" data-i18n="split.clear">다른 PDF 고르기</button>
               <span class="action-note" id="split-note" role="status" aria-live="polite"></span>
             </div>
           </div>
           <ul class="file-list" id="split-list" aria-live="polite"></ul>
-          <p class="fine">쪽 나누기는 선택한 쪽을 새 PDF로 다시 만들어 냅니다. 원본 PDF는 이 브라우저 안에서만 읽고, 원본 파일은 그대로 남습니다.</p>
+          <p class="fine" data-i18n="split.fine">쪽 나누기는 선택한 쪽을 새 PDF로 다시 만들어 냅니다. 원본 PDF는 이 브라우저 안에서만 읽고, 원본 파일은 그대로 남습니다.</p>
         </div>
       </div>
     </div>
   </section>
 
   <div class="wrap">
-    <aside class="ad-wrap" aria-label="광고">
+    <aside class="ad-wrap" aria-label="광고" data-i18n-attr="aria-label:ad.label">
       <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3132562341790872"
            data-ad-slot="1132751591" data-ad-format="auto" data-full-width-responsive="true"></ins>
       <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
@@ -470,8 +479,8 @@
       <div class="sec-head">
         <span class="sec-num">04</span>
         <div>
-          <h2>그래서, 파일이 어디로 가나요? <span class="h2-sub">가지 않습니다</span></h2>
-          <p>사진과 PDF에는 얼굴, 주민등록번호, 계약 내용이 담겨 있습니다. 그래서 이 도구는 파일을 어디에도 보내지 않는 방식으로 만들었습니다.</p>
+          <h2 data-i18n="s4.title">그래서, 파일이 어디로 가나요? <span class="h2-sub">가지 않습니다</span></h2>
+          <p data-i18n="s4.lead">사진과 PDF에는 얼굴, 주민등록번호, 계약 내용이 담겨 있습니다. 그래서 이 도구는 파일을 어디에도 보내지 않는 방식으로 만들었습니다.</p>
         </div>
       </div>
       <div class="how-grid">
@@ -479,26 +488,26 @@
           <span class="how-ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
           </span>
-          <h3>처리는 내 브라우저가 합니다</h3>
-          <p>압축과 변환은 브라우저에 이미 들어 있는 <strong>Canvas</strong> 기능이, PDF 작업은 이 페이지에 함께 실려 오는 라이브러리가 담당합니다. 내 컴퓨터의 CPU가 일합니다.</p>
+          <h3 data-i18n="how1.h">처리는 내 브라우저가 합니다</h3>
+          <p data-i18n="how1.p">압축과 변환은 브라우저에 이미 들어 있는 <strong>Canvas</strong> 기능이, PDF 작업은 이 페이지에 함께 실려 오는 라이브러리가 담당합니다. 내 컴퓨터의 CPU가 일합니다.</p>
         </article>
         <article class="how-card">
           <span class="how-ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.3 3.1 7.6 7.5 9 4.4-1.4 7.5-4.7 7.5-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
           </span>
-          <h3>업로드 요청이 생기지 않습니다</h3>
-          <p>파일을 읽고 쓰는 동안 서버로 보내는 요청이 하나도 만들어지지 않습니다. 개발자 도구의 <strong>Network</strong> 탭을 열어 두고 써 보면 파일이 오가는 통신이 없는 것을 직접 볼 수 있습니다.</p>
+          <h3 data-i18n="how2.h">업로드 요청이 생기지 않습니다</h3>
+          <p data-i18n="how2.p">파일을 읽고 쓰는 동안 서버로 보내는 요청이 하나도 만들어지지 않습니다. 개발자 도구의 <strong>Network</strong> 탭을 열어 두고 써 보면 파일이 오가는 통신이 없는 것을 직접 볼 수 있습니다.</p>
         </article>
         <article class="how-card">
           <span class="how-ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4h-4"/></svg>
           </span>
-          <h3>남는 것도 없습니다</h3>
-          <p>올린 파일도 결과도 서버에 저장되지 않고, 새로고침하면 브라우저 메모리에서 사라집니다. 오프라인 상태에서도 페이지를 열어 두었다면 그대로 쓸 수 있습니다.</p>
+          <h3 data-i18n="how3.h">남는 것도 없습니다</h3>
+          <p data-i18n="how3.p">올린 파일도 결과도 서버에 저장되지 않고, 새로고침하면 브라우저 메모리에서 사라집니다. 오프라인 상태에서도 페이지를 열어 두었다면 그대로 쓸 수 있습니다.</p>
         </article>
       </div>
       <div class="how-strip">
-        <p><strong>확인 방법</strong> — 페이지에서 <kbd>F12</kbd>(맥은 <kbd>⌥⌘I</kbd>)를 눌러 개발자 도구를 열고 <em>Network</em> 탭에서 <em>Fetch/XHR</em>을 골라 두세요. 사진을 넣고 압축해도 목록에 파일 업로드 요청이 하나도 생기지 않습니다.</p>
+        <p data-i18n="how.strip"><strong>확인 방법</strong> — 페이지에서 <kbd>F12</kbd>(맥은 <kbd>⌥⌘I</kbd>)를 눌러 개발자 도구를 열고 <em>Network</em> 탭에서 <em>Fetch/XHR</em>을 골라 두세요. 사진을 넣고 압축해도 목록에 파일 업로드 요청이 하나도 생기지 않습니다.</p>
       </div>
     </div>
   </section>
@@ -509,27 +518,27 @@
       <div class="sec-head">
         <span class="sec-num">05</span>
         <div>
-          <h2>어디에 올리느냐에 따라 맞추는 숫자</h2>
-          <p>접수처마다 요구하는 형식과 용량이 다릅니다. 아래 숫자를 목표로 잡으면 반려당하는 일이 줄어듭니다.</p>
+          <h2 data-i18n="s5.title">어디에 올리느냐에 따라 맞추는 숫자</h2>
+          <p data-i18n="s5.lead">접수처마다 요구하는 형식과 용량이 다릅니다. 아래 숫자를 목표로 잡으면 반려당하는 일이 줄어듭니다.</p>
         </div>
       </div>
       <div class="tip-table-wrap">
         <table class="tip-table">
-          <caption>제출처별 자주 쓰는 사진·PDF 기준 (접수 화면 안내가 항상 우선입니다)</caption>
+          <caption data-i18n="tips.caption">제출처별 자주 쓰는 사진·PDF 기준 (접수 화면 안내가 항상 우선입니다)</caption>
           <thead>
-            <tr><th scope="col">올리는 곳</th><th scope="col">형식</th><th scope="col">크기·해상도</th><th scope="col">용량</th></tr>
+            <tr><th scope="col" data-i18n="tips.th.where">올리는 곳</th><th scope="col" data-i18n="tips.th.format">형식</th><th scope="col" data-i18n="tips.th.size">크기·해상도</th><th scope="col" data-i18n="tips.th.limit">용량</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">블로그 본문 사진</th><td>JPG · WebP</td><td>가로 1000~1200px</td><td>100~200KB</td></tr>
-            <tr><th scope="row">블로그 대표 이미지</th><td>JPG</td><td>1200×630px</td><td>200~300KB</td></tr>
-            <tr><th scope="row">큐넷 원서 사진</th><td>JPG</td><td>반명함 3×4cm (354×472px)</td><td>200KB 이하</td></tr>
-            <tr><th scope="row">운전면허 온라인 신청</th><td>JPG</td><td>350×450px 안팎</td><td>250KB 이하</td></tr>
-            <tr><th scope="row">여권 온라인 재발급</th><td>JPG</td><td>413×531px</td><td>500KB 이하</td></tr>
-            <tr><th scope="row">정부24 민원 첨부</th><td>PDF · JPG</td><td>민원별로 다름</td><td>민원별 (2~10MB)</td></tr>
+            <tr><th scope="row" data-i18n="tips.r1.where">블로그 본문 사진</th><td>JPG · WebP</td><td data-i18n="tips.r1.size">가로 1000~1200px</td><td data-i18n="tips.r1.limit">100~200KB</td></tr>
+            <tr><th scope="row" data-i18n="tips.r2.where">블로그 대표 이미지</th><td>JPG</td><td>1200×630px</td><td>200~300KB</td></tr>
+            <tr><th scope="row" data-i18n="tips.r3.where">큐넷 원서 사진</th><td>JPG</td><td data-i18n="tips.r3.size">반명함 3×4cm (354×472px)</td><td data-i18n="tips.r3.limit">200KB 이하</td></tr>
+            <tr><th scope="row" data-i18n="tips.r4.where">운전면허 온라인 신청</th><td>JPG</td><td data-i18n="tips.r4.size">350×450px 안팎</td><td data-i18n="tips.r4.limit">250KB 이하</td></tr>
+            <tr><th scope="row" data-i18n="tips.r5.where">여권 온라인 재발급</th><td>JPG</td><td>413×531px</td><td data-i18n="tips.r5.limit">500KB 이하</td></tr>
+            <tr><th scope="row" data-i18n="tips.r6.where">정부24 민원 첨부</th><td>PDF · JPG</td><td data-i18n="tips.r6.size">민원별로 다름</td><td data-i18n="tips.r6.limit">민원별 (2~10MB)</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="fine">표의 숫자는 각 기관·플랫폼의 안내와 실무 관행을 정리한 참고값입니다. 규격이 적힌 공고나 접수 화면이 있으면 그 숫자를 먼저 따르세요.</p>
+      <p class="fine" data-i18n="tips.fine">표의 숫자는 각 기관·플랫폼의 안내와 실무 관행을 정리한 참고값입니다. 규격이 적힌 공고나 접수 화면이 있으면 그 숫자를 먼저 따르세요.</p>
     </div>
   </section>
 
@@ -539,49 +548,49 @@
       <div class="sec-head">
         <span class="sec-num">06</span>
         <div>
-          <h2>자주 묻는 질문</h2>
-          <p>올리기 전에 막히는 부분만 모았습니다.</p>
+          <h2 data-i18n="s6.title">자주 묻는 질문</h2>
+          <p data-i18n="s6.lead">올리기 전에 막히는 부분만 모았습니다.</p>
         </div>
       </div>
       <div class="faq-list">
         <details class="faq-item" open>
-          <summary>파일이 정말로 서버로 전송되지 않나요?<span class="faq-icon" aria-hidden="true"></span></summary>
-          <div class="faq-body"><p>네. 사진 압축·포맷 변환·PDF 합치기는 모두 브라우저에 내장된 기능(Canvas와 JavaScript 라이브러리)으로 <strong>이 기기 안에서</strong> 처리됩니다. 선택한 파일은 페이지를 읽는 서버로도, 다른 어떤 서버로도 업로드되지 않습니다. 브라우저 개발자 도구의 Network 탭을 열어 두고 도구를 써 보면 파일이 오가는 요청이 하나도 생기지 않는 것을 직접 확인할 수 있고, 새로고침하면 올린 파일과 결과가 모두 사라집니다.</p></div>
+          <summary><span data-i18n="faq.q1">파일이 정말로 서버로 전송되지 않나요?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p data-i18n="faq.a1">네. 사진 압축·포맷 변환·PDF 합치기는 모두 브라우저에 내장된 기능(Canvas와 JavaScript 라이브러리)으로 <strong>이 기기 안에서</strong> 처리됩니다. 선택한 파일은 페이지를 읽는 서버로도, 다른 어떤 서버로도 업로드되지 않습니다. 브라우저 개발자 도구의 Network 탭을 열어 두고 도구를 써 보면 파일이 오가는 요청이 하나도 생기지 않는 것을 직접 확인할 수 있고, 새로고침하면 올린 파일과 결과가 모두 사라집니다.</p></div>
         </details>
         <details class="faq-item">
-          <summary>블로그에 올릴 사진은 몇 KB가 적당한가요?<span class="faq-icon" aria-hidden="true"></span></summary>
-          <div class="faq-body"><p>티스토리·블로그스팟·워드프레스 본문 사진은 <strong>가로 1000~1200px에 100~200KB</strong>면 충분합니다. 휴대폰 원본(3~8MB)을 그대로 올리면 모바일 방문자에게 느리고, 구글도 페이지 경험 평가에서 이미지 최적화를 봅니다. 목표 용량 200KB와 가로 1200px을 함께 지정하면 본문에 넣어도 글자가 뭉개지지 않습니다. 썸네일·대표 이미지는 1200×630px, 200~300KB 정도가 무난합니다.</p></div>
+          <summary><span data-i18n="faq.q2">블로그에 올릴 사진은 몇 KB가 적당한가요?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p data-i18n="faq.a2">티스토리·블로그스팟·워드프레스 본문 사진은 <strong>가로 1000~1200px에 100~200KB</strong>면 충분합니다. 휴대폰 원본(3~8MB)을 그대로 올리면 모바일 방문자에게 느리고, 구글도 페이지 경험 평가에서 이미지 최적화를 봅니다. 목표 용량 200KB와 가로 1200px을 함께 지정하면 본문에 넣어도 글자가 뭉개지지 않습니다. 썸네일·대표 이미지는 1200×630px, 200~300KB 정도가 무난합니다.</p></div>
         </details>
         <details class="faq-item">
-          <summary>관공서·정부24 민원 첨부파일은 몇 MB까지 올릴 수 있나요?<span class="faq-icon" aria-hidden="true"></span></summary>
-          <div class="faq-body"><p>정부24는 <strong>민원 종류마다 첨부 기준이 달라서</strong> 모든 민원에 같은 숫자가 없습니다. 전입신고처럼 2MB로 엄격한 민원도 있고 10MB까지 받는 민원도 있으니, 신청 화면의 첨부 칸 옆에 적힌 숫자가 기준입니다. 공식 안내에 숫자가 있는 예로는 국민연금공단 모바일 민원 증빙자료가 파일 하나 10MB, 10개까지, 합계 100MB이고, 한국장학재단 개인정보 제공 동의서는 파일 하나 10MB 이하입니다. 제한이 '파일당'인지 '전체 합계'인지도 함께 확인하세요.</p></div>
+          <summary><span data-i18n="faq.q3">관공서·정부24 민원 첨부파일은 몇 MB까지 올릴 수 있나요?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p data-i18n="faq.a3">정부24는 <strong>민원 종류마다 첨부 기준이 달라서</strong> 모든 민원에 같은 숫자가 없습니다. 전입신고처럼 2MB로 엄격한 민원도 있고 10MB까지 받는 민원도 있으니, 신청 화면의 첨부 칸 옆에 적힌 숫자가 기준입니다. 공식 안내에 숫자가 있는 예로는 국민연금공단 모바일 민원 증빙자료가 파일 하나 10MB, 10개까지, 합계 100MB이고, 한국장학재단 개인정보 제공 동의서는 파일 하나 10MB 이하입니다. 제한이 '파일당'인지 '전체 합계'인지도 함께 확인하세요.</p></div>
         </details>
         <details class="faq-item">
-          <summary>이력서·원서 사진 규격과 용량은 어떻게 맞추나요?<span class="faq-icon" aria-hidden="true"></span></summary>
-          <div class="faq-body"><p>채용 공고나 접수 화면에 적힌 규격이 항상 먼저입니다. 숫자가 없을 때 흔히 쓰는 값은 <strong>반명함 3×4cm(300dpi에서 354×472px)</strong>와 <strong>여권형 3.5×4.5cm(413×531px)</strong>입니다. 접수처별로 자주 걸리는 용량 제한은 큐넷 200KB 이하, 운전면허 온라인 신청 250KB 이하, 여권 온라인 재발급 JPG/JPEG 500KB 이하입니다. 사진 규격이 있으면 위 <strong>02 포맷 변환</strong>에서 가로 픽셀을 413으로 맞추고 JPG로 저장한 뒤, <strong>01 사진 용량 줄이기</strong>에서 목표 200KB를 골라 한 번 더 줄이면 됩니다.</p></div>
+          <summary><span data-i18n="faq.q4">이력서·원서 사진 규격과 용량은 어떻게 맞추나요?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p data-i18n="faq.a4">채용 공고나 접수 화면에 적힌 규격이 항상 먼저입니다. 숫자가 없을 때 흔히 쓰는 값은 <strong>반명함 3×4cm(300dpi에서 354×472px)</strong>와 <strong>여권형 3.5×4.5cm(413×531px)</strong>입니다. 접수처별로 자주 걸리는 용량 제한은 큐넷 200KB 이하, 운전면허 온라인 신청 250KB 이하, 여권 온라인 재발급 JPG/JPEG 500KB 이하입니다. 사진 규격이 있으면 위 <strong>02 포맷 변환</strong>에서 가로 픽셀을 413으로 맞추고 JPG로 저장한 뒤, <strong>01 사진 용량 줄이기</strong>에서 목표 200KB를 골라 한 번 더 줄이면 됩니다.</p></div>
         </details>
         <details class="faq-item">
-          <summary>압축했더니 사진이 흐려졌어요. 어떻게 줄이는 게 좋나요?<span class="faq-icon" aria-hidden="true"></span></summary>
-          <div class="faq-body"><p>용량은 <strong>해상도(픽셀 수)</strong>와 <strong>압축 품질</strong> 두 가지로 정해집니다. 화면에 보여 줄 사진이라면 해상도를 먼저 줄이는 편이 흐림이 적습니다. 이 도구의 목표 용량 모드는 해상도를 최대한 유지한 채 품질을 조정하고, 그것만으로 목표에 닿지 않을 때만 해상도를 낮추며 결과에 <strong>'가로 OOpx로 축소'</strong>라고 표시합니다. 사람 얼굴이나 글자가 많은 사진은 품질 75 이상을 권하고, 배경 사진은 품질을 더 낮춰도 티가 적습니다.</p></div>
+          <summary><span data-i18n="faq.q5">압축했더니 사진이 흐려졌어요. 어떻게 줄이는 게 좋나요?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p data-i18n="faq.a5">용량은 <strong>해상도(픽셀 수)</strong>와 <strong>압축 품질</strong> 두 가지로 정해집니다. 화면에 보여 줄 사진이라면 해상도를 먼저 줄이는 편이 흐림이 적습니다. 이 도구의 목표 용량 모드는 해상도를 최대한 유지한 채 품질을 조정하고, 그것만으로 목표에 닿지 않을 때만 해상도를 낮추며 결과에 <strong>'가로 OOpx로 축소'</strong>라고 표시합니다. 사람 얼굴이나 글자가 많은 사진은 품질 75 이상을 권하고, 배경 사진은 품질을 더 낮춰도 티가 적습니다.</p></div>
         </details>
         <details class="faq-item">
-          <summary>PDF 합치기는 파일 순서를 어떻게 바꾸나요?<span class="faq-icon" aria-hidden="true"></span></summary>
-          <div class="faq-body"><p>PDF를 여러 개 고르면 아래 목록에 고른 순서대로 들어갑니다. 각 줄의 <strong>↑ ↓</strong> 버튼으로 순서를 바꾸면 합쳐질 쪽 순서도 그대로 바뀌고, <strong>✕</strong>로 목록에서 뺄 수 있습니다. 합치기 전에 각 파일의 쪽 수가 목록에 표시되므로 순서와 분량을 확인한 뒤 <strong>'PDF 합치기'</strong>를 누르세요. 결과 파일은 <code>합친파일.pdf</code>로 바로 내려받습니다.</p></div>
+          <summary><span data-i18n="faq.q6">PDF 합치기는 파일 순서를 어떻게 바꾸나요?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p data-i18n="faq.a6">PDF를 여러 개 고르면 아래 목록에 고른 순서대로 들어갑니다. 각 줄의 <strong>↑ ↓</strong> 버튼으로 순서를 바꾸면 합쳐질 쪽 순서도 그대로 바뀌고, <strong>✕</strong>로 목록에서 뺄 수 있습니다. 합치기 전에 각 파일의 쪽 수가 목록에 표시되므로 순서와 분량을 확인한 뒤 <strong>'PDF 합치기'</strong>를 누르세요. 결과 파일은 <code>합친파일.pdf</code>로 바로 내려받습니다.</p></div>
         </details>
         <details class="faq-item">
-          <summary>PDF에서 특정 쪽만 뽑거나 나눌 때 범위는 어떻게 쓰나요?<span class="faq-icon" aria-hidden="true"></span></summary>
-          <div class="faq-body"><p><code>1-3,5</code> 처럼 쉼표와 붙임표로 씁니다. 이 예는 1쪽부터 3쪽까지와 5쪽, 모두 4쪽을 뽑습니다. <code>3-</code>처럼 뒤를 비우면 3쪽부터 마지막 쪽까지, <code>-2</code>는 처음부터 2쪽까지입니다. <strong>'3쪽마다 나누기'</strong>를 고르면 1~3쪽, 4~6쪽처럼 잘라 파일마다 따로 저장하고 ZIP으로 묶어 드립니다.</p></div>
+          <summary><span data-i18n="faq.q7">PDF에서 특정 쪽만 뽑거나 나눌 때 범위는 어떻게 쓰나요?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p data-i18n="faq.a7"><code>1-3,5</code> 처럼 쉼표와 붙임표로 씁니다. 이 예는 1쪽부터 3쪽까지와 5쪽, 모두 4쪽을 뽑습니다. <code>3-</code>처럼 뒤를 비우면 3쪽부터 마지막 쪽까지, <code>-2</code>는 처음부터 2쪽까지입니다. <strong>'3쪽마다 나누기'</strong>를 고르면 1~3쪽, 4~6쪽처럼 잘라 파일마다 따로 저장하고 ZIP으로 묶어 드립니다.</p></div>
         </details>
         <details class="faq-item">
-          <summary>PDF 합치기로 파일 용량도 줄어드나요?<span class="faq-icon" aria-hidden="true"></span></summary>
-          <div class="faq-body"><p>아니요. 이 페이지의 PDF 기능은 <strong>합치기와 쪽 나누기</strong>이고, 안에 들어 있는 사진을 다시 압축하지는 않습니다. 쪽을 덜어 내면 그만큼 줄지만, 합치면 두 파일 용량의 합에 가까워집니다. 스캔한 PDF가 커서 줄여야 한다면 스캔 원본 사진을 이 페이지에서 먼저 줄인 뒤 PDF로 다시 묶는 편이 효과적입니다.</p></div>
+          <summary><span data-i18n="faq.q8">PDF 합치기로 파일 용량도 줄어드나요?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p data-i18n="faq.a8">아니요. 이 페이지의 PDF 기능은 <strong>합치기와 쪽 나누기</strong>이고, 안에 들어 있는 사진을 다시 압축하지는 않습니다. 쪽을 덜어 내면 그만큼 줄지만, 합치면 두 파일 용량의 합에 가까워집니다. 스캔한 PDF가 커서 줄여야 한다면 스캔 원본 사진을 이 페이지에서 먼저 줄인 뒤 PDF로 다시 묶는 편이 효과적입니다.</p></div>
         </details>
       </div>
     </div>
   </section>
 
   <div class="wrap">
-    <aside class="ad-wrap" aria-label="광고">
+    <aside class="ad-wrap" aria-label="광고" data-i18n-attr="aria-label:ad.label">
       <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3132562341790872"
            data-ad-slot="1132751591" data-ad-format="auto" data-full-width-responsive="true"></ins>
       <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
@@ -596,21 +605,22 @@
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5"/><path d="M5 19h14"/></svg>
       </span>
-      파일다이어트
+      <span data-i18n="brand">파일다이어트</span>
     </div>
-    <p class="foot-note">사진·PDF 도구입니다. 모든 처리는 이용자의 브라우저에서 이루어지며 파일은 서버로 전송·저장되지 않습니다. 결과의 화질·용량은 원본과 설정에 따라 달라지므로, 중요한 제출 전에는 내려받은 파일을 한 번 열어 확인하세요.</p>
+    <p class="foot-note" data-i18n="footer.note">사진·PDF 도구입니다. 모든 처리는 이용자의 브라우저에서 이루어지며 파일은 서버로 전송·저장되지 않습니다. 결과의 화질·용량은 원본과 설정에 따라 달라지므로, 중요한 제출 전에는 내려받은 파일을 한 번 열어 확인하세요.</p>
     <ul class="foot-sources">
-      <li>이미지 처리 <span>브라우저 Canvas API</span></li>
-      <li>PDF 처리 <span>pdf-lib (MIT)</span></li>
-      <li>ZIP 묶기 <span>JSZip (MIT)</span></li>
+      <li data-i18n="footer.src1">이미지 처리 <span>브라우저 Canvas API</span></li>
+      <li data-i18n="footer.src2">PDF 처리 <span>pdf-lib (MIT)</span></li>
+      <li data-i18n="footer.src3">ZIP 묶기 <span>JSZip (MIT)</span></li>
     </ul>
-    <p class="foot-copy">© 2026 파일다이어트 · 파일은 이 브라우저 안에서만 처리됩니다.</p>
-    <p class="foot-legal"><a href="privacy.html">개인정보처리방침</a></p>
+    <p class="foot-copy" data-i18n="footer.copy">© 2026 파일다이어트 · 파일은 이 브라우저 안에서만 처리됩니다.</p>
+    <p class="foot-legal"><a href="privacy.html" data-i18n="footer.privacy">개인정보처리방침</a></p>
   </div>
 </footer>
 
-<script src="vendor/pdf-lib.min.js?v=20261215" defer></script>
-<script src="vendor/jszip.min.js?v=20261215" defer></script>
-<script src="app.js?v=20261215" defer></script>
+<script src="vendor/pdf-lib.min.js?v=20261220" defer></script>
+<script src="vendor/jszip.min.js?v=20261220" defer></script>
+<script src="i18n.js?v=20261220" defer></script>
+<script src="app.js?v=20261220" defer></script>
 </body>
 </html>

@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en" data-lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e4a43">
+<title>Compress Photos, Convert PNG/JPG/WebP &amp; Merge PDFs | FileDiet (No Upload)</title>
+<meta name="description" content="Shrink JPG, PNG and WebP photos to a target size (100KB, 200KB, 500KB), convert between PNG, JPG and WebP, resize, and merge or split PDFs on one page. Files are never uploaded — everything runs in your browser in about a second. Free, no sign-up.">
+<meta name="keywords" content="compress image, reduce photo size, photo KB compressor, reduce picture size, PNG to JPG, convert to WebP, resize image, merge PDF, split PDF, extract PDF pages, offline image tool, no upload">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="naver-site-verification" content="2537a7cd0764a9526de662a5857aba3e76c65d10">
+<link rel="canonical" href="https://file.1yeol.com/en/">
+<link rel="alternate" hreflang="ko" href="https://file.1yeol.com/">
+<link rel="alternate" hreflang="en" href="https://file.1yeol.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://file.1yeol.com/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:site_name" content="FileDiet">
+<meta property="og:title" content="Photos &amp; PDFs, shrunk without uploading — FileDiet">
+<meta property="og:description" content="Compress photos, convert formats, merge and split PDFs — all inside your browser. Your files are never sent anywhere.">
+<meta property="og:url" content="https://file.1yeol.com/en/">
+<meta property="og:image" content="https://file.1yeol.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Compress, convert &amp; merge photos and PDFs (no upload)">
+<meta name="twitter:description" content="Shrink photos to a 100KB, 200KB or 500KB target, convert PNG, JPG and WebP, and merge PDFs — all inside your browser.">
+<meta name="twitter:image" content="https://file.1yeol.com/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e4a43'/%3E%3Cpath d='M32 14v26m0 0 9-9m-9 9-9-9' fill='none' stroke='%23f4c15d' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M18 46h28' stroke='%23f4c15d' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css?v=20261220">
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3132562341790872" crossorigin="anonymous"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://file.1yeol.com/en/#app",
+      "name": "FileDiet — Compress Photos, Convert Formats & Merge PDFs",
+      "url": "https://file.1yeol.com/en/",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "en",
+      "browserRequirements": "A modern browser with JavaScript and Canvas support (Chrome, Edge, Safari, Firefox)",
+      "description": "A free web tool that compresses JPG, PNG and WebP photos to a target size (100KB, 200KB, 500KB, 1MB), converts between PNG, JPG and WebP, resizes width, and merges or splits PDFs — all inside your browser. Files are never sent to a server.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Compress photos to a target size (100KB, 200KB, 500KB, 1MB or a quality slider)",
+        "Compress many photos at once and download them all as a ZIP",
+        "Convert PNG ↔ JPG ↔ WebP and resize width in pixels",
+        "Merge multiple PDFs and reorder pages",
+        "Extract PDF page ranges or split every N pages into a ZIP",
+        "Browser-local processing with no file uploads"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://file.1yeol.com/en/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are my files really never sent to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Photo compression, format conversion and PDF tools all run on this device using features built into your browser (Canvas and JavaScript libraries). Selected files are not uploaded to the server that serves this page or to any other server. Open the Network tab in your browser's developer tools while using the tool and you will see no requests carrying your files — and once you reload, the files and results are gone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many KB should a photo for my blog be?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For post images on blogs and sites like Tistory, Blogspot or WordPress, 1000–1200px wide at 100–200KB is plenty. Uploading a full phone photo (3–8MB) slows down mobile visitors, and Google considers image optimization in its page experience signals. Set both a 200KB target and a 1200px width to keep text sharp in the post. For thumbnails and cover images, 1200×630px at 200–300KB is a good fit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many MB can I attach to a government application?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Korea's Government24 sets different attachment limits for each type of application, so there is no single number for all petitions. Some are strict at 2MB (such as moving-in registration) while others accept 10MB, so check the number next to the attachment field on the application screen. Where official guidance states numbers, examples include the National Pension Service mobile petition documents at 10MB per file, up to 10 files and 100MB in total, and the Korea Student Aid Foundation consent form at 10MB or less per file. Also check whether the limit applies per file or to the total."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I match the photo size for an ID or application photo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Always follow the specification on the job posting or application page first. When no number is given, common values are a 3×4cm ID photo (354×472px at 300dpi) and a 3.5×4.5cm passport-style photo (413×531px). Frequently enforced size limits include 200KB for Q-Net applications, 250KB for online driver's license applications, and 500KB (JPG/JPEG) for online passport renewal. If you have a photo spec, set the width to 413px and save as JPG in 02 Convert image format above, then pick a 200KB target in 01 Shrink photo size to reduce it once more."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "My photo looked blurry after compressing — what's the best way to shrink it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "File size is determined by resolution (pixel count) and compression quality. For images shown on screen, reducing resolution first causes less visible blur. This tool's target-size mode adjusts quality while keeping resolution as high as it can, and only reduces resolution when quality alone cannot reach the target; the result then shows 'scaled down to OOpx wide'. For faces or images with lots of text, use a quality of 75 or higher; background images usually look fine at much lower quality."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I change the order of PDFs when merging?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When you choose several PDFs, they appear in the list in the order you chose them. Use the ↑ ↓ buttons on each row to change the order — the merged pages follow it — and ✕ to remove a file. Each file's page count is shown in the list, so check the order and length, then press 'Merge PDFs'. The result downloads right away (for example merged_5p.pdf)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I write page ranges to extract or split PDF pages?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use commas and dashes like 1-3,5. This example extracts pages 1 to 3 and page 5 — four pages in total. Leaving the end empty as in 3- means page 3 to the last page, and -2 means the first two pages. If you choose 'Split every N pages', the PDF is cut into 1–3, 4–6 and so on, saved as separate files in a ZIP."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does merging PDFs reduce the file size?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The PDF tools on this page merge and split pages; they do not recompress the images inside. Removing pages reduces the size proportionally, but merging comes close to the sum of the two files. If a scanned PDF is too large, shrink the original scan images on this page first and then merge them into a PDF again — that works better."
+          }
+        }
+      ]
+    }
+  ]
+}</script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="FileDiet home" data-i18n-attr="aria-label:brand.home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5"></path><path d="M5 19h14"></path></svg>
+      </span>
+      <span class="brand-text" data-i18n="brand">FileDiet</span>
+    </a>
+    <nav class="head-nav" aria-label="Main menu" data-i18n-attr="aria-label:nav.label">
+      <a href="#shrink" data-i18n="nav.shrink">Shrink Photos</a>
+      <a href="#convert" data-i18n="nav.convert">Convert Format</a>
+      <a href="#pdf" data-i18n="nav.pdf">Merge &amp; Split PDF</a>
+      <a href="#how" data-i18n="nav.how">Why It's Safe</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+    </nav>
+    <span class="head-badge" title="No file is uploaded" data-i18n="badge.text" data-i18n-attr="title:badge.title">No upload</span>
+    <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label">
+      <button type="button" class="lang-btn" data-lang-set="ko" aria-pressed="false" aria-label="View in Korean" data-i18n-attr="aria-label:lang.koAria">KR</button>
+      <span class="lang-sep" aria-hidden="true">/</span>
+      <button type="button" class="lang-btn" data-lang-set="en" aria-pressed="true" aria-label="View in English" data-i18n-attr="aria-label:lang.enAria">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="hero.eyebrow">Lighten it before you upload</p>
+        <h1 data-i18n="hero.h1">Shrink photos &amp; PDFs<br><span class="hl"><em>without uploading</em></span> them</h1>
+        <p class="hero-lead" data-i18n="hero.lead">Resize, convert formats, merge or split PDFs. Your files never leave your computer. <strong>Done in your browser in about a second</strong> — no uploads, no storage.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#shrink" data-i18n="hero.ctaShrink">Shrink a photo</a>
+          <a class="btn btn-ghost" href="#pdf" data-i18n="hero.ctaPdf">Merge or split PDFs</a>
+        </div>
+        <ul class="hero-facts">
+          <li data-i18n="hero.fact1"><span>0 B</span>sent to a server</li>
+          <li data-i18n="hero.fact2"><span>3 tools</span>photos · convert · PDF</li>
+          <li data-i18n="hero.fact3"><span>Free</span>no sign-up, no fees</li>
+        </ul>
+      </div>
+
+      <div class="hero-card" aria-hidden="true">
+        <div class="monitor">
+          <div class="monitor-head">
+            <span class="mon-dot"></span>
+            <span data-i18n="hero.monHead">Upload monitor</span>
+            <span class="mon-live" data-i18n="hero.monLive">Live</span>
+          </div>
+          <p class="mon-zero" data-i18n="hero.monZero">0<small>files</small></p>
+          <p class="mon-cap" data-i18n="hero.monCap">files sent to a server</p>
+          <div class="mon-rows">
+            <div class="mon-row"><span data-i18n="hero.monRow1a">Your photo</span><b data-i18n="hero.monRow1b">This browser</b></div>
+            <div class="mon-row"><span data-i18n="hero.monRow2a">Compress &amp; convert</span><b data-i18n="hero.monRow2b">This browser</b></div>
+            <div class="mon-row"><span data-i18n="hero.monRow3a">Save result</span><b data-i18n="hero.monRow3b">To your folder</b></div>
+          </div>
+          <p class="mon-note" data-i18n="hero.monNote">Upload <b>0 B</b> · Sign-up <b>none</b></p>
+        </div>
+        <div class="mini-files">
+          <div class="mini-file">
+            <span class="mf-ico">JPG</span>
+            <span class="mf-size">4.8MB</span>
+            <span class="mf-arrow">→</span>
+            <span class="mf-out">182KB</span>
+          </div>
+          <div class="mini-bar"><i></i></div>
+          <div class="mini-file">
+            <span class="mf-ico">PNG</span>
+            <span class="mf-size">2.1MB</span>
+            <span class="mf-arrow">→</span>
+            <span class="mf-out" data-i18n="hero.mfOutWebp">WebP 96KB</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <aside class="ad-wrap" aria-label="Advertisement" data-i18n-attr="aria-label:ad.label">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3132562341790872" data-ad-slot="1132751591" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </aside>
+  </div>
+
+  
+  <section id="shrink" class="tool">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <div>
+          <h2 data-i18n="s1.title">Shrink photo size <span class="h2-sub">Hit a target KB</span></h2>
+          <p data-i18n="s1.lead">Pick a <strong>target size</strong> like 100KB, 200KB or 500KB and quality is adjusted automatically while resolution stays as high as possible. Shrink several photos at once and download them as a ZIP.</p>
+        </div>
+      </div>
+
+      <div class="tool-grid">
+        <div class="card form-card">
+          <label class="drop" id="shrink-drop" for="shrink-input">
+            <input type="file" id="shrink-input" accept="image/jpeg,image/png,image/webp,image/avif,image/gif,image/bmp" multiple="">
+            <span class="drop-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0 4 4m-4-4L8 8"></path><path d="M4 16v2.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V16"></path></svg>
+            </span>
+            <span class="drop-title" data-i18n="drop.shrink.title">Drag photos here</span>
+            <span class="drop-sub" data-i18n="drop.shrink.sub">or click to choose · JPG · PNG · WebP · multiple files</span>
+          </label>
+
+          <fieldset class="field">
+            <legend data-i18n="s1.modeLegend">Target size <span class="opt">Compression mode</span></legend>
+            <div class="seg seg-5" role="radiogroup" aria-label="Target size" data-i18n-attr="aria-label:s1.modeAria">
+              <label><input type="radio" name="shrink-mode" value="target" checked=""><span data-i18n="s1.modeTarget">Target KB</span></label>
+              <label><input type="radio" name="shrink-mode" value="quality"><span data-i18n="s1.modeQuality">Custom quality</span></label>
+            </div>
+          </fieldset>
+
+          <div id="shrink-target-box">
+            <div class="field">
+              <div class="chips" aria-label="Quick target size" data-i18n-attr="aria-label:s1.chipsAria">
+                <button type="button" class="chip" data-target="100">100KB</button>
+                <button type="button" class="chip is-on" data-target="200">200KB</button>
+                <button type="button" class="chip" data-target="500">500KB</button>
+                <button type="button" class="chip" data-target="1000">1MB</button>
+                <button type="button" class="chip" data-target="custom" data-i18n="s1.chipCustom">Custom</button>
+              </div>
+              <div class="input-suffix" style="margin-top:10px">
+                <input type="number" id="shrink-target" value="200" min="10" max="20000" step="10" inputmode="numeric" aria-label="Target size in KB" data-i18n-attr="aria-label:s1.targetAria">
+                <span>KB</span>
+              </div>
+              <p class="hint" data-i18n="s1.targetHint">Finds the best quality that stays under the target. Each result shows its actual size and resolution.</p>
+            </div>
+          </div>
+
+          <div id="shrink-quality-box" hidden="">
+            <div class="field">
+              <label for="shrink-quality" data-i18n="s1.qualityLabel">Compression quality</label>
+              <div class="range-row">
+                <input type="range" id="shrink-quality" min="20" max="100" step="1" value="78">
+                <output id="shrink-quality-out" for="shrink-quality">78%</output>
+              </div>
+              <p class="hint" data-i18n="s1.qualityHint">Lower values reduce the size but soften the image. 70–85% works for photos, around 60% for background images.</p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="shrink-format" data-i18n="s1.formatLabel">Output format</label>
+              <select id="shrink-format">
+                <option value="auto" selected="" data-i18n="s1.optAuto">Keep original (recommended)</option>
+                <option value="image/jpeg" data-i18n="s1.optJpg">JPG (photos &amp; blogs)</option>
+                <option value="image/webp" data-i18n="s1.optWebp">WebP (smallest)</option>
+                <option value="image/png" data-i18n="s1.optPng">PNG (needs transparency)</option>
+              </select>
+              <p class="hint" data-i18n="s1.formatHint">When PNG is converted to JPG, transparent areas turn white.</p>
+            </div>
+            <div class="field">
+              <label for="shrink-width" data-i18n="s1.widthLabel">Max width <span class="opt">optional</span></label>
+              <div class="input-suffix">
+                <input type="number" id="shrink-width" value="0" min="0" max="12000" step="10" inputmode="numeric">
+                <span>px</span>
+              </div>
+              <p class="hint" data-i18n="s1.widthHint">0 keeps the original size. 1200px is plenty for a blog.</p>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="shrink-run" data-i18n="s1.run">Compress</button>
+            <button type="button" class="btn btn-text btn-sm" id="shrink-clear" data-i18n="s1.clear">Clear list</button>
+            <span class="action-note" id="shrink-note" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="card result-card">
+          <div class="result-top">
+            <p class="result-label" data-i18n="shrink.resultLabel">Result</p>
+            <p class="big-amount"><span id="shrink-saved">–</span><small id="shrink-saved-unit" data-i18n="shrink.savedUnit">% saved</small></p>
+            <p class="result-sub" id="shrink-sum" data-i18n="shrink.sumIdle">Photos are compressed as soon as you add them.</p>
+          </div>
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="shrink-zip" disabled="" data-i18n="shrink.zip">Download all as ZIP</button>
+            <span class="time-badge" id="shrink-time" hidden=""></span>
+          </div>
+          <ul class="file-list" id="shrink-list" aria-live="polite"></ul>
+          <p class="fine" id="shrink-fine" data-i18n="shrink.fine">Files are processed only in this browser and are never stored anywhere. Results disappear when you close the tab, so download what you need right away.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="convert" class="tool alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <div>
+          <h2 data-i18n="s2.title">Convert image format <span class="h2-sub">PNG ↔ JPG ↔ WebP</span></h2>
+          <p data-i18n="s2.lead">For when a form only accepts JPG, you need transparency, or a width must match a spec. Choose a format and width, then convert several images at once — bundled into a ZIP.</p>
+        </div>
+      </div>
+
+      <div class="tool-grid">
+        <div class="card form-card">
+          <label class="drop" id="convert-drop" for="convert-input">
+            <input type="file" id="convert-input" accept="image/jpeg,image/png,image/webp,image/avif,image/gif,image/bmp" multiple="">
+            <span class="drop-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h11l-3-3m3 3-3 3"></path><path d="M20 16H9l3-3m-3 3 3 3"></path></svg>
+            </span>
+            <span class="drop-title" data-i18n="drop.convert.title">Drop images to convert</span>
+            <span class="drop-sub" data-i18n="drop.convert.sub">or click to choose · JPG · PNG · WebP · multiple files</span>
+          </label>
+
+          <fieldset class="field">
+            <legend data-i18n="s2.legend">Format</legend>
+            <div class="seg seg-3" role="radiogroup" aria-label="Output format" data-i18n-attr="aria-label:s2.legendAria">
+              <label><input type="radio" name="convert-format" value="image/jpeg" checked=""><span>JPG</span></label>
+              <label><input type="radio" name="convert-format" value="image/png"><span>PNG</span></label>
+              <label><input type="radio" name="convert-format" value="image/webp"><span>WebP</span></label>
+            </div>
+            <p class="hint" data-i18n="s2.formatHint">JPG for photos, PNG for text, stamps and transparency, WebP for the smallest size at the same quality.</p>
+          </fieldset>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="convert-width" data-i18n="s2.widthLabel">Width <span class="opt">0 = original</span></label>
+              <div class="input-suffix">
+                <input type="number" id="convert-width" value="0" min="0" max="12000" step="1" inputmode="numeric">
+                <span>px</span>
+              </div>
+              <div class="chips" aria-label="Common widths" data-i18n-attr="aria-label:s2.chipsAria">
+                <button type="button" class="chip" data-width="413" data-i18n="s2.chip413">413 (passport)</button>
+                <button type="button" class="chip" data-width="354" data-i18n="s2.chip354">354 (ID photo)</button>
+                <button type="button" class="chip" data-width="1200" data-i18n="s2.chip1200">1200 (blog)</button>
+                <button type="button" class="chip" data-width="0" data-i18n="s2.chipOrig">Original</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="convert-quality" data-i18n="s2.qualityLabel">JPG·WebP quality</label>
+              <div class="range-row">
+                <input type="range" id="convert-quality" min="40" max="100" step="1" value="88">
+                <output id="convert-quality-out" for="convert-quality">88%</output>
+              </div>
+              <p class="hint" data-i18n="s2.qualityHint">Quality is ignored when converting to PNG.</p>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="convert-run" data-i18n="s2.run">Convert</button>
+            <button type="button" class="btn btn-text btn-sm" id="convert-clear" data-i18n="s2.clear">Clear list</button>
+            <span class="action-note" id="convert-note" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="card result-card">
+          <div class="result-top">
+            <p class="result-label" data-i18n="convert.resultLabel">Result</p>
+            <p class="big-amount"><span id="convert-count">0</span><small id="convert-count-unit" data-i18n="convert.countUnit">files</small></p>
+            <p class="result-sub" id="convert-sum" data-i18n="convert.sumIdle">Images are converted as soon as you add them.</p>
+          </div>
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="convert-zip" disabled="" data-i18n="convert.zip">Download all as ZIP</button>
+            <span class="time-badge" id="convert-time" hidden=""></span>
+          </div>
+          <ul class="file-list" id="convert-list" aria-live="polite"></ul>
+          <p class="fine" data-i18n="convert.fine">Converting a transparent PNG to JPG fills the background with white. Results exist only in browser memory and are never kept on a server.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="pdf" class="tool">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <div>
+          <h2 data-i18n="s3.title">Merge &amp; split PDFs</h2>
+          <p data-i18n="s3.lead">Combine several scanned documents into one file, or pull out just the pages you need. PDFs are rebuilt in your browser without uploading them.</p>
+        </div>
+      </div>
+
+      <div class="pdf-grid">
+        
+        <div class="card form-card">
+          <h3 class="card-h3" data-i18n="merge.title">Merge PDFs <span class="h3-sub">reorder into one file</span></h3>
+          <label class="drop drop-sm" id="merge-drop" for="merge-input">
+            <input type="file" id="merge-input" accept="application/pdf,.pdf" multiple="">
+            <span class="drop-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h6l4 4v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M14 3v4h4"></path><path d="M9.5 13h5M12 10.5v5" stroke-width="1.6"></path></svg>
+            </span>
+            <span class="drop-title" data-i18n="drop.merge.title">Drop two or more PDFs</span>
+            <span class="drop-sub" data-i18n="drop.merge.sub">or click to choose · multiple files</span>
+          </label>
+          <ul class="file-list" id="merge-list" aria-live="polite"></ul>
+          <p class="result-mini" id="merge-result-label" hidden="" data-i18n="merge.resultLabel">Merged file — ready to download</p>
+          <ul class="file-list" id="merge-result" aria-live="polite"></ul>
+          <div class="form-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="merge-run" disabled="" data-i18n="merge.run">Merge PDFs</button>
+            <button type="button" class="btn btn-text btn-sm" id="merge-clear" data-i18n="merge.clear">Clear list</button>
+            <span class="action-note" id="merge-note" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+
+        
+        <div class="card form-card">
+          <h3 class="card-h3" data-i18n="split.title">Split PDF pages <span class="h3-sub">extract ranges · every N pages</span></h3>
+          <label class="drop drop-sm" id="split-drop" for="split-input">
+            <input type="file" id="split-input" accept="application/pdf,.pdf">
+            <span class="drop-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8l-5-5H9z" fill="none"></path><path d="M13 3v6h5"></path><path d="M12 11v7m0 0 3-3m-3 3-3-3"></path></svg>
+            </span>
+            <span class="drop-title" data-i18n="drop.split.title">Drop one PDF to split</span>
+            <span class="drop-sub" data-i18n="drop.split.sub">or click to choose</span>
+          </label>
+
+          <div id="split-body" hidden="">
+            <p class="split-info" id="split-info"></p>
+
+            <fieldset class="field">
+              <legend data-i18n="split.legend">Split mode</legend>
+              <div class="seg seg-2" role="radiogroup" aria-label="Split mode" data-i18n-attr="aria-label:split.modeAria">
+                <label><input type="radio" name="split-mode" value="range" checked=""><span data-i18n="split.modeRange">Extract page range</span></label>
+                <label><input type="radio" name="split-mode" value="every"><span data-i18n="split.modeEvery">Split every N pages</span></label>
+              </div>
+            </fieldset>
+
+            <div class="field" id="split-range-box">
+              <label for="split-range" data-i18n="split.rangeLabel">Page range</label>
+              <input type="text" id="split-range" value="1-2" inputmode="text" placeholder="e.g. 1-3,5" data-i18n-attr="placeholder:split.rangePlaceholder">
+              <p class="hint" data-i18n="split.rangeHint">Separate ranges with commas and use a dash for a span. <code>3-</code> means page 3 to the end; <code>-2</code> means pages 1 to 2.</p>
+            </div>
+
+            <div class="field" id="split-every-box" hidden="">
+              <label for="split-every" data-i18n="split.everyLabel">Pages per file</label>
+              <div class="input-suffix">
+                <input type="number" id="split-every" value="1" min="1" max="500" step="1" inputmode="numeric">
+                <span data-i18n="split.everyUnit">pages</span>
+              </div>
+              <p class="hint" data-i18n="split.everyHint">1 saves every page separately in a ZIP.</p>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="split-run" data-i18n="split.run">Split</button>
+              <button type="button" class="btn btn-text btn-sm" id="split-clear" data-i18n="split.clear">Choose another PDF</button>
+              <span class="action-note" id="split-note" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+          <ul class="file-list" id="split-list" aria-live="polite"></ul>
+          <p class="fine" data-i18n="split.fine">Splitting rebuilds the selected pages as a new PDF. The original PDF is only read inside this browser and stays untouched.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <aside class="ad-wrap" aria-label="Advertisement" data-i18n-attr="aria-label:ad.label">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3132562341790872" data-ad-slot="1132751591" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </aside>
+  </div>
+
+  
+  <section id="how" class="section alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">04</span>
+        <div>
+          <h2 data-i18n="s4.title">So where do my files go? <span class="h2-sub">Nowhere</span></h2>
+          <p data-i18n="s4.lead">Photos and PDFs contain faces, ID numbers and contract details. That is why this tool is built so your files are never sent anywhere.</p>
+        </div>
+      </div>
+      <div class="how-grid">
+        <article class="how-card">
+          <span class="how-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
+          </span>
+          <h3 data-i18n="how1.h">Your browser does the work</h3>
+          <p data-i18n="how1.p">Compression and conversion use the browser's built-in <strong>Canvas</strong> features, and PDF work is handled by a library that ships with this page. Your own computer's CPU does the job.</p>
+        </article>
+        <article class="how-card">
+          <span class="how-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.3 3.1 7.6 7.5 9 4.4-1.4 7.5-4.7 7.5-9V6z"></path><path d="m9 12 2.2 2.2L15.5 10"></path></svg>
+          </span>
+          <h3 data-i18n="how2.h">No upload requests are made</h3>
+          <p data-i18n="how2.p">While files are read and written, not a single request is sent to a server. Open the <strong>Network</strong> tab in developer tools and try it — you will see no traffic carrying your files.</p>
+        </article>
+        <article class="how-card">
+          <span class="how-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"></path><path d="M20 4v4h-4"></path></svg>
+          </span>
+          <h3 data-i18n="how3.h">Nothing is left behind</h3>
+          <p data-i18n="how3.p">Neither the files you add nor the results are stored on a server; they vanish from browser memory when you reload. If the page is already open, it even works offline.</p>
+        </article>
+      </div>
+      <div class="how-strip">
+        <p data-i18n="how.strip"><strong>How to check</strong> — Press <kbd>F12</kbd> (<kbd>⌥⌘I</kbd> on Mac) to open developer tools, then pick <em>Fetch/XHR</em> in the <em>Network</em> tab. Add and compress a photo — no upload request ever appears in the list.</p>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="tips" class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">05</span>
+        <div>
+          <h2 data-i18n="s5.title">Recommended sizes by destination</h2>
+          <p data-i18n="s5.lead">Every portal has its own format and size rules. Aim for the numbers below to avoid rejections.</p>
+        </div>
+      </div>
+      <div class="tip-table-wrap">
+        <table class="tip-table">
+          <caption data-i18n="tips.caption">Common photo and PDF guidelines by destination (always follow the instructions on the application page first)</caption>
+          <thead>
+            <tr><th scope="col" data-i18n="tips.th.where">Where</th><th scope="col" data-i18n="tips.th.format">Format</th><th scope="col" data-i18n="tips.th.size">Size · resolution</th><th scope="col" data-i18n="tips.th.limit">File size</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row" data-i18n="tips.r1.where">Blog post image</th><td>JPG · WebP</td><td data-i18n="tips.r1.size">1000–1200px wide</td><td data-i18n="tips.r1.limit">100–200KB</td></tr>
+            <tr><th scope="row" data-i18n="tips.r2.where">Blog cover image</th><td>JPG</td><td>1200×630px</td><td>200~300KB</td></tr>
+            <tr><th scope="row" data-i18n="tips.r3.where">Q-Net application photo</th><td>JPG</td><td data-i18n="tips.r3.size">3×4cm ID photo (354×472px)</td><td data-i18n="tips.r3.limit">≤ 200KB</td></tr>
+            <tr><th scope="row" data-i18n="tips.r4.where">Driver's license online application</th><td>JPG</td><td data-i18n="tips.r4.size">around 350×450px</td><td data-i18n="tips.r4.limit">≤ 250KB</td></tr>
+            <tr><th scope="row" data-i18n="tips.r5.where">Passport online renewal</th><td>JPG</td><td>413×531px</td><td data-i18n="tips.r5.limit">≤ 500KB</td></tr>
+            <tr><th scope="row" data-i18n="tips.r6.where">Government24 petition attachment</th><td>PDF · JPG</td><td data-i18n="tips.r6.size">Varies by petition</td><td data-i18n="tips.r6.limit">Per petition (2–10MB)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine" data-i18n="tips.fine">Numbers in the table are reference values collected from official guidance and common practice. If a notice or application page gives a specification, follow that first.</p>
+    </div>
+  </section>
+
+  
+  <section id="faq" class="section alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">06</span>
+        <div>
+          <h2 data-i18n="s6.title">Frequently asked questions</h2>
+          <p data-i18n="s6.lead">Quick answers to the questions that come up most.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open="">
+          <summary><span data-i18n="faq.q1">Are my files really never sent to a server?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p data-i18n="faq.a1">Yes. Photo compression, format conversion and PDF tools all run <strong>on this device</strong> using features built into your browser (Canvas and JavaScript libraries). Selected files are not uploaded to the server that serves this page or to any other server. Open the Network tab in your browser's developer tools while using the tool and you will see no requests carrying your files — and once you reload, the files and results are gone.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span data-i18n="faq.q2">How many KB should a photo for my blog be?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p data-i18n="faq.a2">For post images on blogs and sites like Tistory, Blogspot or WordPress, <strong>1000–1200px wide at 100–200KB</strong> is plenty. Uploading a full phone photo (3–8MB) slows down mobile visitors, and Google considers image optimization in its page experience signals. Set both a 200KB target and a 1200px width to keep text sharp in the post. For thumbnails and cover images, 1200×630px at 200–300KB is a good fit.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span data-i18n="faq.q3">How many MB can I attach to a government application?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p data-i18n="faq.a3">Korea's Government24 sets <strong>different attachment limits for each type of application</strong>, so there is no single number for all petitions. Some are strict at 2MB (such as moving-in registration) while others accept 10MB, so check the number next to the attachment field on the application screen. Where official guidance states numbers, examples include the National Pension Service mobile petition documents at 10MB per file, up to 10 files and 100MB in total, and the Korea Student Aid Foundation consent form at 10MB or less per file. Also check whether the limit applies per file or to the total.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span data-i18n="faq.q4">How do I match the photo size for an ID or application photo?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p data-i18n="faq.a4">Always follow the specification on the job posting or application page first. When no number is given, common values are <strong>a 3×4cm ID photo (354×472px at 300dpi)</strong> and <strong>a 3.5×4.5cm passport-style photo (413×531px)</strong>. Frequently enforced size limits include 200KB for Q-Net applications, 250KB for online driver's license applications, and 500KB (JPG/JPEG) for online passport renewal. If you have a photo spec, set the width to 413px and save as JPG in <strong>02 Convert image format</strong> above, then pick a 200KB target in <strong>01 Shrink photo size</strong> to reduce it once more.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span data-i18n="faq.q5">My photo looked blurry after compressing — what's the best way to shrink it?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p data-i18n="faq.a5">File size is determined by <strong>resolution (pixel count)</strong> and <strong>compression quality</strong>. For images shown on screen, reducing resolution first causes less visible blur. This tool's target-size mode adjusts quality while keeping resolution as high as it can, and only reduces resolution when quality alone cannot reach the target; the result then shows <strong>'scaled down to OOpx wide'</strong>. For faces or images with lots of text, use a quality of 75 or higher; background images usually look fine at much lower quality.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span data-i18n="faq.q6">How do I change the order of PDFs when merging?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p data-i18n="faq.a6">When you choose several PDFs, they appear in the list in the order you chose them. Use the <strong>↑ ↓</strong> buttons on each row to change the order — the merged pages follow it — and <strong>✕</strong> to remove a file. Each file's page count is shown in the list, so check the order and length, then press <strong>'Merge PDFs'</strong>. The result downloads right away (for example <code>merged_5p.pdf</code>).</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span data-i18n="faq.q7">How do I write page ranges to extract or split PDF pages?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p data-i18n="faq.a7">Use commas and dashes like <code>1-3,5</code>. This example extracts pages 1 to 3 and page 5 — four pages in total. Leaving the end empty as in <code>3-</code> means page 3 to the last page, and <code>-2</code> means the first two pages. If you choose <strong>'Split every N pages'</strong>, the PDF is cut into 1–3, 4–6 and so on, saved as separate files in a ZIP.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span data-i18n="faq.q8">Does merging PDFs reduce the file size?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p data-i18n="faq.a8">No. The PDF tools on this page <strong>merge and split pages</strong>; they do not recompress the images inside. Removing pages reduces the size proportionally, but merging comes close to the sum of the two files. If a scanned PDF is too large, shrink the original scan images on this page first and then merge them into a PDF again — that works better.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <aside class="ad-wrap" aria-label="Advertisement" data-i18n-attr="aria-label:ad.label">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3132562341790872" data-ad-slot="1132751591" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </aside>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5"></path><path d="M5 19h14"></path></svg>
+      </span>
+      <span data-i18n="brand">FileDiet</span>
+    </div>
+    <p class="foot-note" data-i18n="footer.note">A photo and PDF toolkit. Everything runs in your browser and files are never sent to or stored on a server. Quality and size vary with the original and your settings, so open the downloaded file once before an important submission.</p>
+    <ul class="foot-sources">
+      <li data-i18n="footer.src1">Image processing <span>Browser Canvas API</span></li>
+      <li data-i18n="footer.src2">PDF processing <span>pdf-lib (MIT)</span></li>
+      <li data-i18n="footer.src3">ZIP packaging <span>JSZip (MIT)</span></li>
+    </ul>
+    <p class="foot-copy" data-i18n="footer.copy">© 2026 FileDiet · All files are processed only in your browser.</p>
+    <p class="foot-legal"><a href="/en/privacy.html" data-i18n="footer.privacy">Privacy Policy</a></p>
+  </div>
+</footer>
+
+<script src="/vendor/pdf-lib.min.js?v=20261220" defer=""></script>
+<script src="/vendor/jszip.min.js?v=20261220" defer=""></script>
+<script src="/i18n.js?v=20261220" defer=""></script>
+<script src="/app.js?v=20261220" defer=""></script>
+
+
+</body></html>
