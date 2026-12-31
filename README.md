@@ -94,3 +94,11 @@ LD_LIBRARY_PATH=/workspace/.libs/usr/lib/x86_64-linux-gnu python3 tests/test_sit
 ---
 
 배포: Cloudflare Pages · GitHub `stst12345/media-tool` `main` 푸시 시 자동 배포(빌드 명령 없음, 정적 파일 그대로)
+
+## 라이브 검증 (2026-12-31)
+
+```bash
+LD_LIBRARY_PATH=/workspace/.libs/usr/lib/x86_64-linux-gnu python3 tests/live_check.py
+```
+
+배포 후 `https://file.1yeol.com`의 16개 경로를 실제로 열어 HTTP 200, JSON-LD 문법, 애드센스 3슬롯, 글자수·맞춤법·QR·사진 압축 동작, 콘솔 오류 0까지 확인하고 실서버 스크린샷을 남깁니다. (전부 통과)

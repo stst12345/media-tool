@@ -1616,6 +1616,17 @@
     renderQr();
   }
 
+  /* ---------- 옛 링크 호환: ?lang=en · 해시 도구 링크 ---------- */
+  (function redirectOldLang() {
+    let q;
+    try { q = new URLSearchParams(location.search).get('lang'); } catch (e) { return; }
+    if (q !== 'en' && q !== 'ko') return;
+    if (q === LANG) return;
+    const path = location.pathname.replace(/^\/en(?=\/|$)/, '') || '/';
+    const next = (q === 'en' ? '/en' : '') + (path === '/' ? '/' : path);
+    location.replace(next + location.hash);
+  })();
+
   /* ---------- 옛 해시 링크를 새 주소로 (예: /#shrink → /image-compress/) ---------- */
   (function redirectOldHash() {
     const map = { '#shrink': '/image-compress/', '#convert': '/webp/', '#pdf': '/pdf-merge/',
