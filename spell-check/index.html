@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e4a43">
+<title>맞춤법 검사기 - 띄어쓰기·되/돼·안/않 무료 규칙 점검 (200가지 패턴)</title>
+<meta name="description" content="되/돼, 안/않, 웬/왠, 로서/로써, -ㄹ게, 외래어, 의존 명사 띄어쓰기처럼 자주 틀리는 200가지 패턴을 규칙 사전으로 찾아 원클릭으로 고칩니다. 문맥을 판단하지 않는 기본 규칙 기반 점검이고, 입력한 글은 서버로 전송되지 않아 안전합니다. 회원가입 없이 무료입니다.">
+<meta name="keywords" content="맞춤법 검사기, 띄어쓰기 검사, 되 돼 구분, 안 않 구분, 웬 왠, 로서 로써, 외래어 표기, 자소서 맞춤법, 무료 맞춤법">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="naver-site-verification" content="2537a7cd0764a9526de662a5857aba3e76c65d10" />
+<link rel="canonical" href="https://file.1yeol.com/spell-check/">
+<link rel="alternate" hreflang="ko" href="https://file.1yeol.com/spell-check/">
+<link rel="alternate" hreflang="en" href="https://file.1yeol.com/en/spell-check/">
+<link rel="alternate" hreflang="x-default" href="https://file.1yeol.com/spell-check/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="파일다이어트">
+<meta property="og:title" content="맞춤법 검사기 - 띄어쓰기·되/돼·안/않 무료 규칙 점검 (200가지 패턴)">
+<meta property="og:description" content="되/돼, 안/않, 웬/왠, 로서/로써, -ㄹ게, 외래어, 의존 명사 띄어쓰기처럼 자주 틀리는 200가지 패턴을 규칙 사전으로 찾아 원클릭으로 고칩니다. 문맥을 판단하지 않는 기본 규칙 기반 점검이고, 입력한 글은 서버로 전송되지 않아 안전합니다. 회원가입 없이 무료입니다.">
+<meta property="og:url" content="https://file.1yeol.com/spell-check/">
+<meta property="og:image" content="https://file.1yeol.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="맞춤법 검사기 - 띄어쓰기·되/돼·안/않 무료 규칙 점검 (200가지 패턴)">
+<meta name="twitter:description" content="되/돼, 안/않, 웬/왠, 로서/로써, -ㄹ게, 외래어, 의존 명사 띄어쓰기처럼 자주 틀리는 200가지 패턴을 규칙 사전으로 찾아 원클릭으로 고칩니다. 문맥을 판단하지 않는 기본 규칙 기반 점검이고, 입력한 글은 서버로 전송되지 않아 안전합니다. 회원가입 없이 무료입니다.">
+<meta name="twitter:image" content="https://file.1yeol.com/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e4a43'/%3E%3Cpath d='M32 14v26m0 0 9-9m-9 9-9-9' fill='none' stroke='%23f4c15d' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M18 46h28' stroke='%23f4c15d' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css?v=20261231">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3132562341790872" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "WebApplication",
+        "SoftwareApplication"
+      ],
+      "@id": "https://file.1yeol.com/spell-check/#app",
+      "name": "맞춤법·띄어쓰기 점검 — 규칙 기반 무료 검사기",
+      "url": "https://file.1yeol.com/spell-check/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko",
+      "browserRequirements": "JavaScript와 Canvas를 지원하는 최신 브라우저 (Chrome, Edge, Safari, Firefox)",
+      "description": "되/돼, 안/않, 웬/왠, 로서/로써, 외래어, 의존 명사 띄어쓰기 등 200가지 규칙으로 한국어 맞춤법과 띄어쓰기를 찾아 원클릭으로 고치는 무료 브라우저 도구입니다.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "featureList": [
+        "200가지 규칙 기반 맞춤법·띄어쓰기 점검",
+        "되/돼, 안/않, 웬/왠, 로서/로써 구분",
+        "외래어 표기와 의존 명사 띄어쓰기",
+        "항목별 적용과 원클릭 전체 교정",
+        "규칙과 이유를 함께 표시",
+        "서버 전송 없는 브라우저 로컬 점검"
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "파일다이어트",
+        "url": "https://file.1yeol.com/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "전문 맞춤법 검사기와 무엇이 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이 도구는 200가지 규칙 사전으로 흔한 패턴만 찾습니다. 문맥·동음이의어를 판단하지 않으므로, 중요한 문서는 사람이 한 번 더 읽어 보세요. 화면에도 이 한계를 적어 두었습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "되/돼는 어떻게 구분하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "‘되어’로 바꿔 말이 되면 ‘돼’입니다. ‘됐어요’는 ‘되어어요→되었어요’의 준말이고, ‘되요’가 아니라 ‘돼요’가 맞습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "안/않은 어떻게 구분하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "‘아니’가 들어가면 ‘안’(안 해요, 안 돼요), ‘아니하’가 들어가면 ‘않’(하지 않아요)입니다. ‘않되요’는 틀린 표기입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "제안이 틀린 경우도 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "있습니다. 규칙 기반이라 ‘바램→바람’처럼 문맥에 따라 원래 표기가 맞을 수 있습니다. 적용 전에 항목을 확인하고, 필요 없는 항목은 넘기세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 글이 저장되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 점검은 브라우저 안에서만 이루어지고 서버에 저장되지 않습니다. 새로고침하면 입력한 글도 사라집니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://file.1yeol.com/#howto-이렇게 쓰면 됩니다 — 맞춤법·띄어쓰기 점검 — 규칙 기반 무료 검사기",
+      "name": "이렇게 쓰면 됩니다 — 맞춤법·띄어쓰기 점검 — 규칙 기반 무료 검사기",
+      "inLanguage": "ko",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "글을 넣습니다",
+          "text": "붙여넣거나 입력하면 즉시 점검합니다."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "항목을 확인합니다",
+          "text": "찾은 표기와 제안, 이유를 함께 보여 줍니다."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "적용합니다",
+          "text": "항목별로 적용하거나 ‘원클릭 전체 교정’으로 한 번에 고칩니다."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://file.1yeol.com/spell-check/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://file.1yeol.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "맞춤법·띄어쓰기 점검 — 규칙 기반 무료 검사기",
+          "item": "https://file.1yeol.com/spell-check/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body id="top" data-page="spell-check">
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="/" aria-label="파일다이어트 홈">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5"/><path d="M5 19h14"/></svg></span>
+      <span class="brand-text">파일다이어트</span>
+    </a>
+    <nav class="head-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/image-compress/">사진 압축</a>
+      <a href="/webp/">WebP 변환</a>
+      <a href="/pdf-merge/">PDF 합치기</a>
+      <a href="/char-count/">글자수 세기</a>
+      <a href="/spell-check/" class="is-here">맞춤법 점검</a>
+      <a href="/qr/">QR 생성</a>
+    </nav>
+    <span class="head-badge" title="파일 전송 없음">서버 전송 0</span>
+    <div class="lang-switch" role="group" aria-label="언어">
+      <a class="lang-btn" href="/spell-check/" aria-pressed="true" aria-current="page">KR</a><span class="lang-sep" aria-hidden="true">/</span><a class="lang-btn" href="/en/spell-check/" hreflang="en">EN</a>
+    </div>
+    <nav class="mob-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a><a href="/image-compress/">사진 압축</a><a href="/webp/">WebP 변환</a><a href="/pdf-merge/">PDF 합치기</a><a href="/char-count/">글자수 세기</a><a href="/spell-check/" class="is-here">맞춤법 점검</a><a href="/qr/">QR 생성</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="현재 위치"><a href="/">홈</a><span aria-hidden="true">›</span><span aria-current="page">맞춤법·띄어쓰기 점검</span></nav>
+      <div class="hero-main">
+      <div class="hero-copy">
+        <p class="eyebrow">올리기 전에 한 번 깎으세요</p>
+        <h1>맞춤법·띄어쓰기 점검<br><span class="hl"><em>규칙 사전</em></span>으로 원클릭 교정</h1>
+        <p class="hero-lead">되/돼, 안/않, 웬/왠처럼 헷갈리는 표기를 규칙으로 찾아 줍니다. 항목별로 확인해 적용하거나, 한 번에 모두 고칠 수 있습니다.</p>
+        <div class="hero-cta"><a class="btn btn-primary" href="#tool">도구 바로 쓰기</a><a class="btn btn-ghost" href="#compare">한눈에 비교</a></div>
+        <ul class="hero-facts"><li><span>0 B</span>서버로 간 파일</li><li><span>0원</span>회원가입·이용료</li><li><span>즉시</span>브라우저에서 처리</li></ul>
+      </div>
+            <div class="tldr">
+        <p class="tldr-label">3초 요약</p>
+        <p>맞춤법·띄어쓰기 점검은 되/돼, 안/않, 웬/왠, 로서/로써, -ㄹ게, 외래어 표기, 의존 명사 띄어쓰기 등 자주 틀리는 200가지 패턴을 규칙 사전으로 찾아 원클릭으로 고치는 도구입니다. 문맥을 판단하는 전문 검사기가 아니라 기본 규칙 기반 점검이므로, 적용 전에 항목을 한 번 확인하세요. 입력한 글은 서버로 전송되지 않습니다.</p>
+      </div>
+      </div>
+      
+    </div>
+  </section>
+  <div class="wrap">
+    <aside class="ad-wrap" aria-label="광고">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3132562341790872"
+           data-ad-slot="1132751591" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </aside>
+  </div>
+
+  <section id="tool" class="tool">
+    <div class="wrap">
+            <div class="sec-head">
+        <span class="sec-num">05</span>
+        <div>
+          <h2>맞춤법·띄어쓰기 점검 <span class="h2-sub">규칙 기반 · 원클릭 교정</span></h2>
+          <p>되·돼, 안·않, 웬·왠, 로써·로서, 께·게, 외래어, 조사 띄어쓰기처럼 자주 틀리는 패턴을 규칙 사전으로 찾아 줍니다. 글을 넣으면 입력하는 즉시 점검하고, 원클릭으로 한 번에 고칩니다.</p>
+        </div>
+      </div>
+      <div class="tool-grid">
+        <div class="card form-card">
+          <div class="field">
+            <label for="sc-text">세어 볼 글</label>
+            <textarea id="sc-text" class="text-area" rows="12" placeholder="맞춤법과 띄어쓰기를 점검할 글을 붙여넣거나 입력하세요. 입력한 글은 서버로 전송되지 않고 브라우저에서만 점검됩니다." spellcheck="false"></textarea>
+          </div>
+          <p class="caveat" id="sc-caveat">기본 규칙 기반 점검입니다 — 사전 규칙으로 흔한 패턴만 찾으며 문맥·의미까지 판단하는 전문 맞춤법 검사기가 아닙니다. 고친 결과가 틀릴 수 있으니 중요한 문서는 한 번 더 확인하세요.</p>
+          <div class="form-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="sc-fixall">원클릭 전체 교정</button>
+            <button type="button" class="btn btn-text btn-sm" id="sc-copy">복사</button>
+            <button type="button" class="btn btn-text btn-sm" id="sc-clear">지우기</button>
+            <span class="action-note" id="sc-note" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="card result-card">
+          <div class="result-top">
+            <p class="result-label">찾은 항목</p>
+            <p class="big-amount"><span id="sc-count">0</span><small>건</small></p>
+            <p class="result-sub" id="sc-sum">글을 넣으면 입력하는 즉시 점검합니다.</p>
+          </div>
+          <ul class="hit-list" id="sc-list" aria-live="polite"></ul>
+          <p class="fine">입력한 글은 서버로 전송·저장되지 않습니다. 규칙 기반이라 동음이의어나 문맥에 따라 제안이 맞지 않을 수 있으니, 항목을 확인한 뒤 적용하세요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <aside class="ad-wrap" aria-label="광고">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3132562341790872"
+           data-ad-slot="1132751591" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </aside>
+  </div>
+
+  <section id="compare" class="section alt">
+    <div class="wrap">
+            <div class="sec-head">
+        <span class="sec-num">INFO</span>
+        <div>
+          <h2>한눈에 비교</h2>
+          <p>숫자와 기준을 먼저 확인하고 도구를 쓰면 결과가 흔들리지 않습니다.</p>
+        </div>
+      </div>
+      <div class="tip-table-wrap">
+        <table class="tip-table">
+          <caption>자주 틀리는 표기 — 규칙 사전이 잡는 예</caption>
+          <thead>
+            <tr><th scope="col">헷갈리는 말</th><th scope="col">틀린 표기</th><th scope="col">맞는 표기</th><th scope="col">구분법</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">되 / 돼</th><td>됬어요, 되요</td><td>됐어요, 돼요</td><td>‘되어’로 바꿔 말이 되면 ‘돼’</td></tr>
+<tr><th scope="row">안 / 않</th><td>않되요, 않해요</td><td>안 돼요, 안 해요</td><td>‘아니’가 들어가면 ‘안’, ‘아니하’면 ‘않’</td></tr>
+<tr><th scope="row">웬 / 왠</th><td>왠만하면, 웬지</td><td>웬만하면, 왠지</td><td>‘왜인지’의 준말만 ‘왠지’</td></tr>
+<tr><th scope="row">로서 / 로써</th><td>학생으로써, 수단으로서</td><td>학생으로서, 수단으로써</td><td>자격은 ‘로서’, 수단은 ‘로써’</td></tr>
+<tr><th scope="row">-ㄹ게</th><td>할께요, 갈께</td><td>할게요, 갈게</td><td>소리 나는 대로 ‘-ㄹ게’</td></tr>
+<tr><th scope="row">외래어</th><td>컨텐츠, 메세지, 타겟</td><td>콘텐츠, 메시지, 타깃</td><td>외래어 표기법 기준</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">규칙 기반이라 문맥·동음이의어는 판단하지 않습니다. 제안이 맞지 않으면 적용하지 않고 넘기면 됩니다.</p>
+      <div class="steps-box">
+        <h3>이렇게 쓰면 됩니다</h3>
+        <ol class="steps"><li><b>1.</b> 붙여넣거나 입력하면 즉시 점검합니다.</li><li><b>2.</b> 찾은 표기와 제안, 이유를 함께 보여 줍니다.</li><li><b>3.</b> 항목별로 적용하거나 ‘원클릭 전체 교정’으로 한 번에 고칩니다.</li></ol>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <aside class="ad-wrap" aria-label="광고">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3132562341790872"
+           data-ad-slot="1132751591" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </aside>
+  </div>
+
+  <section id="how" class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">SAFE</span>
+        <div>
+          <h2>그래서, 파일이 어디로 가나요? <span class="h2-sub">가지 않습니다</span></h2>
+          <p>사진과 PDF, 자소서에는 얼굴·주민등록번호·계약 내용이 담겨 있습니다. 그래서 이 사이트는 파일과 글을 어디에도 보내지 않는 방식으로 만들었습니다.</p>
+        </div>
+      </div>
+      <div class="how-grid">
+        <article class="how-card">
+          <span class="how-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.3 3.1 7.6 7.5 9 4.4-1.4 7.5-4.7 7.5-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
+          </span>
+          <h3>처리는 내 브라우저가 합니다</h3>
+          <p>압축·변환은 브라우저에 이미 들어 있는 <strong>Canvas</strong>, PDF는 이 페이지에 함께 실려 오는 라이브러리가 담당합니다. 내 컴퓨터의 CPU가 일합니다.</p>
+        </article>
+        <article class="how-card">
+          <span class="how-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.3 3.1 7.6 7.5 9 4.4-1.4 7.5-4.7 7.5-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
+          </span>
+          <h3>업로드 요청이 생기지 않습니다</h3>
+          <p>파일을 읽고 쓰는 동안 서버로 보내는 요청이 하나도 만들어지지 않습니다. 개발자 도구의 <strong>Network</strong> 탭에서 직접 확인할 수 있습니다.</p>
+        </article>
+        <article class="how-card">
+          <span class="how-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.3 3.1 7.6 7.5 9 4.4-1.4 7.5-4.7 7.5-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
+          </span>
+          <h3>남는 것도 없습니다</h3>
+          <p>올린 파일도 결과도 서버에 저장되지 않고, 새로고침하면 브라우저 메모리에서 사라집니다.</p>
+        </article>
+      </div>
+      <div class="how-strip">
+        <p><strong>확인 방법</strong> — 페이지에서 <kbd>F12</kbd>(맥은 <kbd>⌥⌘I</kbd>)를 눌러 개발자 도구를 열고 <em>Network</em> 탭에서 <em>Fetch/XHR</em>을 골라 두세요. 파일을 넣고 처리해도 업로드 요청이 하나도 생기지 않습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+      <div class="related-box">
+        <h3>다른 도구</h3>
+        <div class="related-links"><a href="/image-compress/">사진 용량 줄이기</a><a href="/webp/">WebP 변환</a><a href="/pdf-merge/">PDF 합치기·나누기</a><a href="/char-count/">글자수 세기</a><a href="/qr/">QR코드 생성</a><a href="https://text.1yeol.com/" target="_blank" rel="noopener">글자수·바이트 세기 (text.1yeol.com)</a><a href="https://qr.1yeol.com/" target="_blank" rel="noopener">만료 없는 QR 생성기 (qr.1yeol.com)</a><a href="https://hub.1yeol.com/" target="_blank" rel="noopener">모두의 도구함 (hub.1yeol.com)</a></div>
+        <p class="fine">이 밖에 글자수·바이트만 빠르게 세고 싶다면 <a href="https://text.1yeol.com/">text.1yeol.com</a>, QR만 만들고 싶다면 <a href="https://qr.1yeol.com/">qr.1yeol.com</a>에서 같은 방식(브라우저 로컬)으로 쓸 수 있습니다. 도구가 30가지 넘게 모인 목록은 <a href="https://hub.1yeol.com/">hub.1yeol.com</a>에 있습니다.</p>
+      </div>
+  </div>
+  <section id="faq" class="section alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">FAQ</span>
+        <div>
+          <h2>자주 묻는 질문</h2>
+          <p>실제로 가장 많이 나오는 질문만 모았습니다.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary><span>전문 맞춤법 검사기와 무엇이 다른가요?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>이 도구는 200가지 규칙 사전으로 흔한 패턴만 찾습니다. 문맥·동음이의어를 판단하지 않으므로, 중요한 문서는 사람이 한 번 더 읽어 보세요. 화면에도 이 한계를 적어 두었습니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span>되/돼는 어떻게 구분하나요?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>‘되어’로 바꿔 말이 되면 ‘돼’입니다. ‘됐어요’는 ‘되어어요→되었어요’의 준말이고, ‘되요’가 아니라 ‘돼요’가 맞습니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span>안/않은 어떻게 구분하나요?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>‘아니’가 들어가면 ‘안’(안 해요, 안 돼요), ‘아니하’가 들어가면 ‘않’(하지 않아요)입니다. ‘않되요’는 틀린 표기입니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span>제안이 틀린 경우도 있나요?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>있습니다. 규칙 기반이라 ‘바램→바람’처럼 문맥에 따라 원래 표기가 맞을 수 있습니다. 적용 전에 항목을 확인하고, 필요 없는 항목은 넘기세요.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span>입력한 글이 저장되나요?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>아니요. 점검은 브라우저 안에서만 이루어지고 서버에 저장되지 않습니다. 새로고침하면 입력한 글도 사라집니다.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5"/><path d="M5 19h14"/></svg></span>
+      <span>파일다이어트</span>
+    </div>
+    <p class="foot-note">사진·PDF·글자·QR 도구입니다. 모든 처리는 이용자의 브라우저에서 이루어지며 파일과 입력 내용은 서버로 전송·저장되지 않습니다. 결과의 화질·용량은 원본과 설정에 따라 달라지므로, 중요한 제출 전에는 내려받은 파일을 한 번 열어 확인하세요.</p>
+    <ul class="foot-sources">
+      <li>이미지 처리 <span>브라우저 Canvas API</span></li><li>PDF 처리 <span>pdf-lib (MIT)</span></li><li>ZIP 묶기 <span>JSZip (MIT)</span></li><li>QR 생성 <span>qrcode (MIT)</span></li>
+    </ul>
+    <p class="foot-more">함께 쓰면 좋은 곳 — <a href="https://text.1yeol.com/" target="_blank" rel="noopener">글자수·바이트 세기 text.1yeol.com</a> · <a href="https://qr.1yeol.com/" target="_blank" rel="noopener">만료 없는 QR qr.1yeol.com</a> · <a href="https://hub.1yeol.com/" target="_blank" rel="noopener">모두의 도구함 hub.1yeol.com</a></p>
+    <p class="foot-copy">© 2026 파일다이어트 · 파일과 글은 이 브라우저 안에서만 처리됩니다.</p>
+    <p class="foot-legal"><a href="/privacy">개인정보처리방침</a> · <a href="/">홈</a></p>
+  </div>
+</footer>
+
+<script src="/vendor/pdf-lib.min.js?v=20261231" defer></script>
+<script src="/vendor/jszip.min.js?v=20261231" defer></script>
+<script src="/vendor/qrcode.min.js?v=20261231" defer></script>
+<script src="/i18n.js?v=20261231" defer></script>
+<script src="/spell-rules.js?v=20261231" defer></script>
+<script src="/app.js?v=20261231" defer></script>
+</body>
+</html>

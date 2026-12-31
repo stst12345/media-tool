@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e4a43">
+<title>Compress photos to 100KB, 200KB or 500KB — JPG, PNG, WebP | FileDiet</title>
+<meta name="description" content="Shrink photos to a 100KB, 200KB or 500KB target while keeping resolution. Each file shows its before and after size, and nothing is uploaded.">
+<meta name="keywords" content="compress image, reduce photo size, photo to 200kb, compress jpg, compress png, resize image, webp compression, no upload">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="naver-site-verification" content="2537a7cd0764a9526de662a5857aba3e76c65d10" />
+<link rel="canonical" href="https://file.1yeol.com/en/image-compress/">
+<link rel="alternate" hreflang="ko" href="https://file.1yeol.com/image-compress/">
+<link rel="alternate" hreflang="en" href="https://file.1yeol.com/en/image-compress/">
+<link rel="alternate" hreflang="x-default" href="https://file.1yeol.com/image-compress/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:site_name" content="FileDiet">
+<meta property="og:title" content="Compress photos to 100KB, 200KB or 500KB — JPG, PNG, WebP | FileDiet">
+<meta property="og:description" content="Shrink photos to a 100KB, 200KB or 500KB target while keeping resolution. Each file shows its before and after size, and nothing is uploaded.">
+<meta property="og:url" content="https://file.1yeol.com/en/image-compress/">
+<meta property="og:image" content="https://file.1yeol.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Compress photos to 100KB, 200KB or 500KB — JPG, PNG, WebP | FileDiet">
+<meta name="twitter:description" content="Shrink photos to a 100KB, 200KB or 500KB target while keeping resolution. Each file shows its before and after size, and nothing is uploaded.">
+<meta name="twitter:image" content="https://file.1yeol.com/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e4a43'/%3E%3Cpath d='M32 14v26m0 0 9-9m-9 9-9-9' fill='none' stroke='%23f4c15d' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M18 46h28' stroke='%23f4c15d' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css?v=20261231">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3132562341790872" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "WebApplication",
+        "SoftwareApplication"
+      ],
+      "@id": "https://file.1yeol.com/en/image-compress/#app",
+      "name": "Compress photos to a target size",
+      "url": "https://file.1yeol.com/en/image-compress/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "en",
+      "browserRequirements": "A modern browser with JavaScript and Canvas (Chrome, Edge, Safari, Firefox)",
+      "description": "Compress JPG, PNG and WebP photos to 100KB, 200KB or 500KB, compare before and after sizes, and download everything as a ZIP — a free browser tool with no uploads.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Compression to a target size (100KB, 200KB, 500KB, 1MB)",
+        "Batch compression with ZIP download",
+        "Manual quality and width control",
+        "Before and after size, resolution and saving ratio",
+        "Automatic WebP comparison for PNG targets",
+        "Browser-local processing with no uploads"
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "FileDiet",
+        "url": "https://file.1yeol.com/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What if the result cannot reach the target?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When the target is very small the tool lowers quality first and then resolution. A 'Near target' and 'Scaled to OOpx wide' tag tells you it happened — raise the target a little or set the width yourself."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does compressing make photos blurry?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Reducing resolution first is gentler; lowering only quality can smear text and faces. For faces and text keep quality at 75 or above, then open the result and adjust if needed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did my PNG become WebP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Shrinking a PNG to a small target usually destroys resolution, so the tool compares a WebP version that keeps transparency and picks the better one. Choose PNG as the output format to force PNG."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the result be larger than the original?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Re-saving an already small file can grow it, so in that case the original is kept and tagged 'Original kept'."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I compress many photos at once?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Up to 40 files at a time, processed two at a time. Downloading as a ZIP renames duplicates so nothing is overwritten."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my iPhone HEIC file fail?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Browsers usually cannot decode HEIC. Convert it to JPG in the Photos app or set the camera to Most Compatible and try again."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://file.1yeol.com/en/#howto-How to use it — Compress photos to a target size",
+      "name": "How to use it — Compress photos to a target size",
+      "inLanguage": "en",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Add photos",
+          "text": "Drop them in or click to choose. Several at once is fine."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Pick a target",
+          "text": "Choose 100KB, 200KB or 500KB, or type your own, and set width and format if needed."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Check the results",
+          "text": "Each file shows original → result size, the saving and the pixel size."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Download",
+          "text": "Save files one by one or all as a ZIP. Closing the tab discards them."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://file.1yeol.com/en/image-compress/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://file.1yeol.com/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Compress photos to a target size",
+          "item": "https://file.1yeol.com/en/image-compress/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body id="top" data-page="image-compress">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="/en/" aria-label="FileDiet home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5"/><path d="M5 19h14"/></svg></span>
+      <span class="brand-text">FileDiet</span>
+    </a>
+    <nav class="head-nav" aria-label="Main menu">
+      <a href="/en/">Home</a>
+      <a href="/en/image-compress/" class="is-here">Compress</a>
+      <a href="/en/webp/">WebP</a>
+      <a href="/en/pdf-merge/">PDF</a>
+      <a href="/en/char-count/">Char count</a>
+      <a href="/en/spell-check/">Spell check</a>
+      <a href="/en/qr/">QR</a>
+    </nav>
+    <span class="head-badge" title="No file is uploaded">No upload</span>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <a class="lang-btn" href="/en/image-compress/" hreflang="ko">KR</a><span class="lang-sep" aria-hidden="true">/</span><a class="lang-btn" href="/en/image-compress/" aria-pressed="true" aria-current="page">EN</a>
+    </div>
+    <nav class="mob-nav" aria-label="Main menu">
+      <a href="/en/">Home</a><a href="/en/image-compress/" class="is-here">Compress</a><a href="/en/webp/">WebP</a><a href="/en/pdf-merge/">PDF</a><a href="/en/char-count/">Char count</a><a href="/en/spell-check/">Spell check</a><a href="/en/qr/">QR</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">Home</a><span aria-hidden="true">›</span><span aria-current="page">Compress photos</span></nav>
+      <div class="hero-main">
+      <div class="hero-copy">
+        <p class="eyebrow">Lighten it before you upload</p>
+        <h1>Compress photos<br><span class="hl"><em>to a target size</em></span></h1>
+        <p class="hero-lead">Pick 100KB, 200KB or 500KB and the tool adjusts quality automatically while keeping resolution. Batch several photos and download them as a ZIP.</p>
+        <div class="hero-cta"><a class="btn btn-primary" href="#tool">Open the tool</a><a class="btn btn-ghost" href="#compare">Compare at a glance</a></div>
+        <ul class="hero-facts"><li><span>0 B</span>uploaded</li><li><span>Free</span>no sign-up</li><li><span>Instant</span>runs in your browser</li></ul>
+      </div>
+            <div class="tldr">
+        <p class="tldr-label">Quick answer</p>
+        <p>Compress photos shrinks JPG, PNG and WebP images to a target size such as 100KB, 200KB or 500KB. It keeps resolution first and only scales down when needed, showing the before and after size and pixel dimensions of every file. Files stay in your browser and are never uploaded.</p>
+      </div>
+      </div>
+      
+    </div>
+  </section>
+  <div class="wrap">
+    <aside class="ad-wrap" aria-label="AD">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3132562341790872"
+           data-ad-slot="1132751591" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </aside>
+  </div>
+
+  <section id="tool" class="tool">
+    <div class="wrap">
+            <div class="sec-head">
+        <span class="sec-num">01</span>
+        <div>
+          <h2>Shrink photo size <span class="h2-sub">Hit a target KB</span></h2>
+          <p>Pick a <strong>target size</strong> like 100KB, 200KB or 500KB and quality is adjusted automatically while resolution stays as high as possible. Shrink several photos at once and download them as a ZIP.</p>
+        </div>
+      </div>
+      <div class="tool-grid">
+        <div class="card form-card">
+          <label class="drop" id="shrink-drop" for="shrink-input">
+            <input type="file" id="shrink-input" accept="image/jpeg,image/png,image/webp,image/avif,image/gif,image/bmp" multiple>
+            <span class="drop-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v2.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V16"/></svg>
+            </span>
+            <span class="drop-title">Drag photos here</span>
+            <span class="drop-sub">or click to choose · JPG · PNG · WebP · multiple files</span>
+          </label>
+
+          <fieldset class="field">
+            <legend>Target size <span class="opt">Compression mode</span></legend>
+            <div class="seg seg-2" role="radiogroup" aria-label="Target size">
+              <label><input type="radio" name="shrink-mode" value="target" checked><span>Target KB</span></label>
+              <label><input type="radio" name="shrink-mode" value="quality"><span>Custom quality</span></label>
+            </div>
+          </fieldset>
+
+          <div id="shrink-target-box">
+            <div class="field">
+              <div class="chips" aria-label="Quick target size"><button type="button" class="chip" data-target="100">100KB</button><button type="button" class="chip is-on" data-target="200">200KB</button><button type="button" class="chip" data-target="500">500KB</button><button type="button" class="chip" data-target="1000">1MB</button><button type="button" class="chip" data-target="custom">Custom</button></div>
+              <div class="input-suffix" style="margin-top:10px">
+                <input type="number" id="shrink-target" value="200" min="10" max="20000" step="10" inputmode="numeric" aria-label="Target size in KB">
+                <span>KB</span>
+              </div>
+              <p class="hint">Finds the best quality that stays under the target. Each result shows its actual size and resolution.</p>
+            </div>
+          </div>
+
+          <div id="shrink-quality-box" hidden>
+            <div class="field">
+              <label for="shrink-quality">Compression quality</label>
+              <div class="range-row">
+                <input type="range" id="shrink-quality" min="20" max="100" step="1" value="78">
+                <output id="shrink-quality-out" for="shrink-quality">78%</output>
+              </div>
+              <p class="hint">Lower values reduce the size but soften the image. 70–85% works for photos, around 60% for background images.</p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="shrink-format">Output format</label>
+              <select id="shrink-format">
+                <option value="auto" selected>Keep original (recommended)</option>
+                <option value="image/jpeg">JPG (photos & blogs)</option>
+                <option value="image/webp">WebP (smallest)</option>
+                <option value="image/png">PNG (needs transparency)</option>
+              </select>
+              <p class="hint">When PNG is converted to JPG, transparent areas turn white.</p>
+            </div>
+            <div class="field">
+              <label for="shrink-width">Max width <span class="opt">optional</span></label>
+              <div class="input-suffix">
+                <input type="number" id="shrink-width" value="0" min="0" max="12000" step="10" inputmode="numeric">
+                <span>px</span>
+              </div>
+              <p class="hint">0 keeps the original size. 1200px is plenty for a blog.</p>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="shrink-run">Compress</button>
+            <button type="button" class="btn btn-text btn-sm" id="shrink-clear">Clear list</button>
+            <span class="action-note" id="shrink-note" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="card result-card">
+          <div class="result-top">
+            <p class="result-label">Result</p>
+            <p class="big-amount"><span id="shrink-saved">–</span><small id="shrink-saved-unit">% saved</small></p>
+            <p class="result-sub" id="shrink-sum">Photos are compressed as soon as you add them.</p>
+          </div>
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="shrink-zip" disabled>Download all as ZIP</button>
+            <span class="time-badge" id="shrink-time" hidden></span>
+          </div>
+          <ul class="file-list" id="shrink-list" aria-live="polite"></ul>
+          <p class="fine" id="shrink-fine">Files are processed only in this browser and are never stored anywhere. Results disappear when you close the tab, so download what you need right away.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <aside class="ad-wrap" aria-label="AD">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3132562341790872"
+           data-ad-slot="1132751591" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </aside>
+  </div>
+
+  <section id="compare" class="section alt">
+    <div class="wrap">
+            <div class="sec-head">
+        <span class="sec-num">INFO</span>
+        <div>
+          <h2>At a glance</h2>
+          <p>Check the numbers first, then use the tool.</p>
+        </div>
+      </div>
+      <div class="tip-table-wrap">
+        <table class="tip-table">
+          <caption>Typical targets by destination (follow the portal's own notice first)</caption>
+          <thead>
+            <tr><th scope="col">Where</th><th scope="col">Target size</th><th scope="col">Width</th><th scope="col">Format</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Blog post image</th><td>100–200KB</td><td>1000–1200px</td><td>JPG · WebP</td></tr>
+<tr><th scope="row">Blog cover image</th><td>200–300KB</td><td>1200×630px</td><td>JPG</td></tr>
+<tr><th scope="row">Job application photo</th><td>under 200KB</td><td>354×472px</td><td>JPG</td></tr>
+<tr><th scope="row">Passport renewal (Korea)</th><td>under 500KB</td><td>413×531px</td><td>JPG</td></tr>
+<tr><th scope="row">Driver's licence (Korea)</th><td>under 250KB</td><td>around 350×450px</td><td>JPG</td></tr>
+<tr><th scope="row">Government attachment</th><td>2–10MB per petition</td><td>varies</td><td>PDF · JPG</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">These numbers are reference values from official notices and common practice. When a form states a limit, that limit wins.</p>
+      <div class="steps-box">
+        <h3>How to use it</h3>
+        <ol class="steps"><li><b>1.</b> Drop them in or click to choose. Several at once is fine.</li><li><b>2.</b> Choose 100KB, 200KB or 500KB, or type your own, and set width and format if needed.</li><li><b>3.</b> Each file shows original → result size, the saving and the pixel size.</li><li><b>4.</b> Save files one by one or all as a ZIP. Closing the tab discards them.</li></ol>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <aside class="ad-wrap" aria-label="AD">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3132562341790872"
+           data-ad-slot="1132751591" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </aside>
+  </div>
+
+  <section id="how" class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">SAFE</span>
+        <div>
+          <h2>So where do my files go? <span class="h2-sub">Nowhere</span></h2>
+          <p>Photos, PDFs and cover letters carry faces, ID numbers and contract details. That is why this site is built so that no file or text is ever sent anywhere.</p>
+        </div>
+      </div>
+      <div class="how-grid">
+        <article class="how-card">
+          <span class="how-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.3 3.1 7.6 7.5 9 4.4-1.4 7.5-4.7 7.5-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
+          </span>
+          <h3>Your browser does the work</h3>
+          <p>Compression and conversion use the browser's built-in <strong>Canvas</strong>; PDF work uses a library that ships with this page. Your own CPU does the job.</p>
+        </article>
+        <article class="how-card">
+          <span class="how-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.3 3.1 7.6 7.5 9 4.4-1.4 7.5-4.7 7.5-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
+          </span>
+          <h3>No upload requests are made</h3>
+          <p>While files are read and written, not one request leaves for a server. You can confirm it in the <strong>Network</strong> tab of your dev tools.</p>
+        </article>
+        <article class="how-card">
+          <span class="how-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.3 3.1 7.6 7.5 9 4.4-1.4 7.5-4.7 7.5-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
+          </span>
+          <h3>Nothing is left behind</h3>
+          <p>Neither files nor results are stored on a server; a refresh clears them from browser memory.</p>
+        </article>
+      </div>
+      <div class="how-strip">
+        <p><strong>How to check</strong> — Press <kbd>F12</kbd> (<kbd>⌥⌘I</kbd> on Mac), open the developer tools and pick <em>Fetch/XHR</em> in <em>Network</em>. Add a file and process it; no upload request appears.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+      <div class="related-box">
+        <h3>Other tools</h3>
+        <div class="related-links"><a href="/en/webp/">Convert to WebP</a><a href="/en/pdf-merge/">Merge & split PDFs</a><a href="/en/char-count/">Character counter</a><a href="/en/spell-check/">Spelling & spacing check</a><a href="/en/qr/">QR code generator</a><a href="https://text.1yeol.com/en/" target="_blank" rel="noopener">text.1yeol.com</a><a href="https://qr.1yeol.com/en/" target="_blank" rel="noopener">qr.1yeol.com</a><a href="https://hub.1yeol.com/en/" target="_blank" rel="noopener">hub.1yeol.com</a></div>
+        <p class="fine">For character and byte counts alone, <a href="https://text.1yeol.com/en/">text.1yeol.com</a> does the same thing, and <a href="https://qr.1yeol.com/en/">qr.1yeol.com</a> is the dedicated QR generator — both run fully in your browser. See <a href="https://hub.1yeol.com/en/">hub.1yeol.com</a> for the full list of tools.</p>
+      </div>
+  </div>
+  <section id="faq" class="section alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">FAQ</span>
+        <div>
+          <h2>Frequently asked questions</h2>
+          <p>The questions that come up most.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary><span>What if the result cannot reach the target?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>When the target is very small the tool lowers quality first and then resolution. A 'Near target' and 'Scaled to OOpx wide' tag tells you it happened — raise the target a little or set the width yourself.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span>Does compressing make photos blurry?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>Reducing resolution first is gentler; lowering only quality can smear text and faces. For faces and text keep quality at 75 or above, then open the result and adjust if needed.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span>Why did my PNG become WebP?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>Shrinking a PNG to a small target usually destroys resolution, so the tool compares a WebP version that keeps transparency and picks the better one. Choose PNG as the output format to force PNG.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span>Can the result be larger than the original?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>Re-saving an already small file can grow it, so in that case the original is kept and tagged 'Original kept'.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span>Can I compress many photos at once?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>Up to 40 files at a time, processed two at a time. Downloading as a ZIP renames duplicates so nothing is overwritten.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span>Why does my iPhone HEIC file fail?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>Browsers usually cannot decode HEIC. Convert it to JPG in the Photos app or set the camera to Most Compatible and try again.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5"/><path d="M5 19h14"/></svg></span>
+      <span>FileDiet</span>
+    </div>
+    <p class="foot-note">Photo, PDF, text and QR tools. Everything runs in your browser and no file or text is uploaded or stored. Quality and size depend on the original and settings — open your downloaded file once before an important submission.</p>
+    <ul class="foot-sources">
+      <li>Image processing <span>Browser Canvas API</span></li><li>PDF processing <span>pdf-lib (MIT)</span></li><li>ZIP packaging <span>JSZip (MIT)</span></li><li>QR generation <span>qrcode (MIT)</span></li>
+    </ul>
+    <p class="foot-more">Also useful — <a href="https://text.1yeol.com/en/" target="_blank" rel="noopener">text.1yeol.com</a> · <a href="https://qr.1yeol.com/en/" target="_blank" rel="noopener">qr.1yeol.com</a> · <a href="https://hub.1yeol.com/en/" target="_blank" rel="noopener">hub.1yeol.com</a></p>
+    <p class="foot-copy">© 2026 FileDiet · Files and text are processed only in your browser.</p>
+    <p class="foot-legal"><a href="/en/privacy">Privacy Policy</a> · <a href="/en/">Home</a></p>
+  </div>
+</footer>
+
+<script src="/vendor/pdf-lib.min.js?v=20261231" defer></script>
+<script src="/vendor/jszip.min.js?v=20261231" defer></script>
+<script src="/vendor/qrcode.min.js?v=20261231" defer></script>
+<script src="/i18n.js?v=20261231" defer></script>
+<script src="/spell-rules.js?v=20261231" defer></script>
+<script src="/app.js?v=20261231" defer></script>
+</body>
+</html>

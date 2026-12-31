@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e4a43">
+<title>글자수 세기 - 자소서 공백 포함·제외, NEIS·EUC-KR·UTF-8 바이트 계산</title>
+<meta name="description" content="자기소개서 글자수와 바이트를 입력 즉시 셉니다. 공백 포함·제외, NEIS·EUC-KR·UTF-8 바이트, 단어·줄·문장 수와 목표 게이지까지 한 화면에 보여 줍니다. 입력한 글은 서버로 전송되지 않아 안전하고, 결과를 복사해 바로 붙여넣을 수 있습니다.">
+<meta name="keywords" content="글자수 세기, 자소서 글자수, 바이트 계산, NEIS 바이트, EUC-KR 바이트, 공백 제외 글자수, 자기소개서 글자수, 나이스 세특 글자수">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="naver-site-verification" content="2537a7cd0764a9526de662a5857aba3e76c65d10" />
+<link rel="canonical" href="https://file.1yeol.com/char-count/">
+<link rel="alternate" hreflang="ko" href="https://file.1yeol.com/char-count/">
+<link rel="alternate" hreflang="en" href="https://file.1yeol.com/en/char-count/">
+<link rel="alternate" hreflang="x-default" href="https://file.1yeol.com/char-count/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="파일다이어트">
+<meta property="og:title" content="글자수 세기 - 자소서 공백 포함·제외, NEIS·EUC-KR·UTF-8 바이트 계산">
+<meta property="og:description" content="자기소개서 글자수와 바이트를 입력 즉시 셉니다. 공백 포함·제외, NEIS·EUC-KR·UTF-8 바이트, 단어·줄·문장 수와 목표 게이지까지 한 화면에 보여 줍니다. 입력한 글은 서버로 전송되지 않아 안전하고, 결과를 복사해 바로 붙여넣을 수 있습니다.">
+<meta property="og:url" content="https://file.1yeol.com/char-count/">
+<meta property="og:image" content="https://file.1yeol.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="글자수 세기 - 자소서 공백 포함·제외, NEIS·EUC-KR·UTF-8 바이트 계산">
+<meta name="twitter:description" content="자기소개서 글자수와 바이트를 입력 즉시 셉니다. 공백 포함·제외, NEIS·EUC-KR·UTF-8 바이트, 단어·줄·문장 수와 목표 게이지까지 한 화면에 보여 줍니다. 입력한 글은 서버로 전송되지 않아 안전하고, 결과를 복사해 바로 붙여넣을 수 있습니다.">
+<meta name="twitter:image" content="https://file.1yeol.com/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e4a43'/%3E%3Cpath d='M32 14v26m0 0 9-9m-9 9-9-9' fill='none' stroke='%23f4c15d' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M18 46h28' stroke='%23f4c15d' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css?v=20261231">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3132562341790872" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "WebApplication",
+        "SoftwareApplication"
+      ],
+      "@id": "https://file.1yeol.com/char-count/#app",
+      "name": "글자수 세기 — 공백·바이트(NEIS·EUC-KR·UTF-8) 계산기",
+      "url": "https://file.1yeol.com/char-count/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko",
+      "browserRequirements": "JavaScript와 Canvas를 지원하는 최신 브라우저 (Chrome, Edge, Safari, Firefox)",
+      "description": "자기소개서 글자수와 바이트를 입력 즉시 계산합니다. 공백 포함·제외, NEIS·EUC-KR·UTF-8 바이트, 단어·줄·문장 수와 목표 게이지를 제공하는 무료 브라우저 도구입니다.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "featureList": [
+        "공백 포함·제외 글자 수",
+        "NEIS·EUC-KR·UTF-8 바이트 계산",
+        "단어·줄·문장 수",
+        "목표 글자수 게이지와 초과 알림",
+        "원클릭 복사와 초기화",
+        "서버 전송 없는 브라우저 로컬 계산"
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "파일다이어트",
+        "url": "https://file.1yeol.com/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "NEIS 바이트는 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "나이스(학교생활기록부)는 한글 3바이트, 영문·숫자·공백 1바이트, 줄바꿈 2바이트로 셉니다. 이 도구는 그 기준으로 계산하며, 기관 안내가 다르면 그 기준을 따르세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "EUC-KR 바이트와 UTF-8 바이트는 무엇이 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "EUC-KR은 한글을 2바이트로, UTF-8은 한글을 3바이트로 셉니다. 공기업 자소서는 아직 EUC-KR 기준이 많고, 웹·앱은 UTF-8이 표준입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이모지나 줄바꿈도 글자 수에 들어가나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "글자 수는 눈에 보이는 한 글자를 기준으로 세므로 이모지 한 개도 1자이고 줄바꿈도 1자입니다. 공백 제외는 스페이스·탭·줄바꿈을 모두 뺍니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "문장 수는 어떻게 세나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "마침표·물음표·느낌표(。！？ 포함)로 끝나는 구간을 문장으로 셉니다. 줄바꿈만 있으면 문장으로 세지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 글이 저장되거나 전송되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 계산은 브라우저 안에서만 이루어지고, 새로고침하면 입력한 글도 사라집니다. 복사해 두세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "글자 수 제한이 있는 곳에 붙여넣어도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이 도구는 세기만 하고 원본을 바꾸지 않습니다. 복사 버튼으로 결과를 복사해 지원서에 붙여넣으면 됩니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://file.1yeol.com/#howto-이렇게 쓰면 됩니다 — 글자수 세기 — 공백·바이트(NEIS·EUC-KR·UTF-8) 계산기",
+      "name": "이렇게 쓰면 됩니다 — 글자수 세기 — 공백·바이트(NEIS·EUC-KR·UTF-8) 계산기",
+      "inLanguage": "ko",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "글을 붙여넣습니다",
+          "text": "입력하거나 붙여넣으면 즉시 숫자가 바뀝니다."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "목표 기준을 고릅니다",
+          "text": "공백 포함·제외, NEIS·EUC-KR·UTF-8 중에서 실제 기준을 고르고 목표 값을 넣습니다."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "게이지를 확인합니다",
+          "text": "남은 글자 수나 초과분이 표시됩니다. 필요하면 복사해 그대로 붙여넣습니다."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://file.1yeol.com/char-count/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://file.1yeol.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "글자수 세기 — 공백·바이트(NEIS·EUC-KR·UTF-8) 계산기",
+          "item": "https://file.1yeol.com/char-count/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body id="top" data-page="char-count">
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="/" aria-label="파일다이어트 홈">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5"/><path d="M5 19h14"/></svg></span>
+      <span class="brand-text">파일다이어트</span>
+    </a>
+    <nav class="head-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/image-compress/">사진 압축</a>
+      <a href="/webp/">WebP 변환</a>
+      <a href="/pdf-merge/">PDF 합치기</a>
+      <a href="/char-count/" class="is-here">글자수 세기</a>
+      <a href="/spell-check/">맞춤법 점검</a>
+      <a href="/qr/">QR 생성</a>
+    </nav>
+    <span class="head-badge" title="파일 전송 없음">서버 전송 0</span>
+    <div class="lang-switch" role="group" aria-label="언어">
+      <a class="lang-btn" href="/char-count/" aria-pressed="true" aria-current="page">KR</a><span class="lang-sep" aria-hidden="true">/</span><a class="lang-btn" href="/en/char-count/" hreflang="en">EN</a>
+    </div>
+    <nav class="mob-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a><a href="/image-compress/">사진 압축</a><a href="/webp/">WebP 변환</a><a href="/pdf-merge/">PDF 합치기</a><a href="/char-count/" class="is-here">글자수 세기</a><a href="/spell-check/">맞춤법 점검</a><a href="/qr/">QR 생성</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="현재 위치"><a href="/">홈</a><span aria-hidden="true">›</span><span aria-current="page">글자수 세기</span></nav>
+      <div class="hero-main">
+      <div class="hero-copy">
+        <p class="eyebrow">올리기 전에 한 번 깎으세요</p>
+        <h1>글자수 세기<br><span class="hl"><em>공백·바이트·목표</em></span>까지 한 화면에</h1>
+        <p class="hero-lead">붙여넣기만 하면 공백 포함·제외 글자수, NEIS·EUC-KR·UTF-8 바이트, 단어·줄·문장 수가 바로 나옵니다. 목표를 정하면 게이지로 초과 여부를 보여 줍니다.</p>
+        <div class="hero-cta"><a class="btn btn-primary" href="#tool">도구 바로 쓰기</a><a class="btn btn-ghost" href="#compare">한눈에 비교</a></div>
+        <ul class="hero-facts"><li><span>0 B</span>서버로 간 파일</li><li><span>0원</span>회원가입·이용료</li><li><span>즉시</span>브라우저에서 처리</li></ul>
+      </div>
+            <div class="tldr">
+        <p class="tldr-label">3초 요약</p>
+        <p>글자수 세기는 자기소개서·지원서 텍스트의 공백 포함·제외 글자 수, NEIS·EUC-KR·UTF-8 바이트, 단어·줄·문장 수를 입력하는 즉시 계산하는 도구입니다. 목표 글자수를 정하면 남은 양과 초과분을 게이지로 보여 줍니다. 입력한 글은 브라우저에서만 계산되고 서버로 전송되지 않습니다.</p>
+      </div>
+      </div>
+      
+    </div>
+  </section>
+  <div class="wrap">
+    <aside class="ad-wrap" aria-label="광고">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3132562341790872"
+           data-ad-slot="1132751591" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </aside>
+  </div>
+
+  <section id="tool" class="tool">
+    <div class="wrap">
+            <div class="sec-head">
+        <span class="sec-num">04</span>
+        <div>
+          <h2>자소서 글자수 세기 <span class="h2-sub">공백·바이트·목표 게이지</span></h2>
+          <p>공백 포함·제외 글자 수, EUC-KR·NEIS·UTF-8 바이트, 단어·줄·문장 수를 입력하는 즉시 셉니다. 목표 글자수를 정하면 게이지로 초과 여부를 한눈에 보여 줍니다.</p>
+        </div>
+      </div>
+      <div class="tool-grid">
+        <div class="card form-card">
+          <div class="field">
+            <label for="cc-text">세어 볼 글</label>
+            <textarea id="cc-text" class="text-area" rows="12" placeholder="자기소개서나 지원서 내용을 여기에 붙여넣으세요. 입력한 글은 서버로 전송되지 않고 이 브라우저에서만 계산됩니다." spellcheck="false"></textarea>
+          </div>
+          <div class="chips" aria-label="자주 쓰는 기준"><button type="button" class="chip" data-preset="gonggong" data-metric="euckr" data-target="1000">공기업 자소서 1,000B</button><button type="button" class="chip" data-preset="jaso" data-metric="chars" data-target="1000">자소서 1,000자</button><button type="button" class="chip" data-preset="neis" data-metric="neis" data-target="1500">NEIS 세특 1,500B</button><button type="button" class="chip" data-preset="five" data-metric="chars" data-target="500">500자</button></div>
+          <div class="field-row">
+            <div class="field">
+              <label for="cc-metric">목표 기준</label>
+              <select id="cc-metric"><option value="chars">공백 포함 글자</option><option value="charsNo">공백 제외 글자</option><option value="euckr">EUC-KR 바이트</option><option value="neis">NEIS 바이트</option><option value="utf8">UTF-8 바이트</option></select>
+              <p class="hint">바이트 기준은 기관마다 조금씩 다를 수 있습니다. 공고에 적힌 기준이 항상 우선입니다.</p>
+            </div>
+            <div class="field">
+              <label for="cc-target">목표 값</label>
+              <input type="number" id="cc-target" value="1000" min="1" max="200000" step="10" inputmode="numeric">
+              <p class="hint">NEIS(나이스)는 한글 3바이트·영문/숫자 1바이트·줄바꿈 2바이트로 셉니다.</p>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="cc-copy">복사</button>
+            <button type="button" class="btn btn-text btn-sm" id="cc-clear">초기화</button>
+            <span class="action-note" id="cc-note" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="card result-card">
+          <div class="result-top">
+            <p class="result-label">목표 달성률</p>
+            <p class="big-amount"><span id="cc-gauge-pct">0</span><small>%</small></p>
+            <p class="result-sub" id="cc-goal-note">목표를 정하고 글을 넣으면 달성률이 표시됩니다.</p>
+            <div class="gauge" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="cc-gauge">
+              <i id="cc-gauge-bar"></i>
+            </div>
+          </div>
+          <ul class="stat-grid" id="cc-stats"><li><span>공백 포함</span><b id="cc-with">0</b></li><li><span>공백 제외</span><b id="cc-without">0</b></li><li><span>EUC-KR</span><b id="cc-euckr">0</b></li><li><span>NEIS</span><b id="cc-neis">0</b></li><li><span>UTF-8</span><b id="cc-utf8">0</b></li><li><span>단어</span><b id="cc-words">0</b></li><li><span>줄</span><b id="cc-lines">0</b></li><li><span>문장</span><b id="cc-sentences">0</b></li></ul>
+          <p class="fine">입력한 글은 이 브라우저 안에서만 계산되고 어디에도 저장·전송되지 않습니다. 글자 수는 눈에 보이는 한 글자(이모지·결합 문자 포함) 기준이며, 바이트는 NEIS(한글 3B·영문 1B·줄바꿈 2B), EUC-KR(한글 2B·영문 1B), UTF-8 기준으로 셉니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <aside class="ad-wrap" aria-label="광고">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3132562341790872"
+           data-ad-slot="1132751591" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </aside>
+  </div>
+
+  <section id="compare" class="section alt">
+    <div class="wrap">
+            <div class="sec-head">
+        <span class="sec-num">INFO</span>
+        <div>
+          <h2>한눈에 비교</h2>
+          <p>숫자와 기준을 먼저 확인하고 도구를 쓰면 결과가 흔들리지 않습니다.</p>
+        </div>
+      </div>
+      <div class="tip-table-wrap">
+        <table class="tip-table">
+          <caption>기관·용도별로 자주 쓰는 세는 기준</caption>
+          <thead>
+            <tr><th scope="col">용도</th><th scope="col">세는 기준</th><th scope="col">흔한 한도</th><th scope="col">주의</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">공기업·공공기관 자소서</th><td>EUC-KR 바이트(한글 2B)</td><td>1,000B·1,500B</td><td>한글만 약 500~750자</td></tr>
+<tr><th scope="row">학교생활기록부(나이스)</th><td>NEIS 바이트(한글 3B·줄바꿈 2B)</td><td>문항별 1,500B 안팎</td><td>줄바꿈도 2B로 계산</td></tr>
+<tr><th scope="row">일반 기업 자소서</th><td>글자 수(공백 포함)</td><td>500자·1,000자</td><td>공백 포함이 대부분</td></tr>
+<tr><th scope="row">블로그 제목</th><td>글자 수</td><td>100자(네이버)</td><td>본문은 별도 제한 없음</td></tr>
+<tr><th scope="row">SNS 캡션</th><td>글자 수</td><td>2,200자(인스타그램)</td><td>해시태그 포함</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">바이트 기준은 기관마다 조금씩 다릅니다. 공고나 입력창에 적힌 기준이 항상 우선입니다.</p>
+      <div class="steps-box">
+        <h3>이렇게 쓰면 됩니다</h3>
+        <ol class="steps"><li><b>1.</b> 입력하거나 붙여넣으면 즉시 숫자가 바뀝니다.</li><li><b>2.</b> 공백 포함·제외, NEIS·EUC-KR·UTF-8 중에서 실제 기준을 고르고 목표 값을 넣습니다.</li><li><b>3.</b> 남은 글자 수나 초과분이 표시됩니다. 필요하면 복사해 그대로 붙여넣습니다.</li></ol>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <aside class="ad-wrap" aria-label="광고">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3132562341790872"
+           data-ad-slot="1132751591" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </aside>
+  </div>
+
+  <section id="how" class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">SAFE</span>
+        <div>
+          <h2>그래서, 파일이 어디로 가나요? <span class="h2-sub">가지 않습니다</span></h2>
+          <p>사진과 PDF, 자소서에는 얼굴·주민등록번호·계약 내용이 담겨 있습니다. 그래서 이 사이트는 파일과 글을 어디에도 보내지 않는 방식으로 만들었습니다.</p>
+        </div>
+      </div>
+      <div class="how-grid">
+        <article class="how-card">
+          <span class="how-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.3 3.1 7.6 7.5 9 4.4-1.4 7.5-4.7 7.5-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
+          </span>
+          <h3>처리는 내 브라우저가 합니다</h3>
+          <p>압축·변환은 브라우저에 이미 들어 있는 <strong>Canvas</strong>, PDF는 이 페이지에 함께 실려 오는 라이브러리가 담당합니다. 내 컴퓨터의 CPU가 일합니다.</p>
+        </article>
+        <article class="how-card">
+          <span class="how-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.3 3.1 7.6 7.5 9 4.4-1.4 7.5-4.7 7.5-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
+          </span>
+          <h3>업로드 요청이 생기지 않습니다</h3>
+          <p>파일을 읽고 쓰는 동안 서버로 보내는 요청이 하나도 만들어지지 않습니다. 개발자 도구의 <strong>Network</strong> 탭에서 직접 확인할 수 있습니다.</p>
+        </article>
+        <article class="how-card">
+          <span class="how-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.3 3.1 7.6 7.5 9 4.4-1.4 7.5-4.7 7.5-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
+          </span>
+          <h3>남는 것도 없습니다</h3>
+          <p>올린 파일도 결과도 서버에 저장되지 않고, 새로고침하면 브라우저 메모리에서 사라집니다.</p>
+        </article>
+      </div>
+      <div class="how-strip">
+        <p><strong>확인 방법</strong> — 페이지에서 <kbd>F12</kbd>(맥은 <kbd>⌥⌘I</kbd>)를 눌러 개발자 도구를 열고 <em>Network</em> 탭에서 <em>Fetch/XHR</em>을 골라 두세요. 파일을 넣고 처리해도 업로드 요청이 하나도 생기지 않습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+      <div class="related-box">
+        <h3>다른 도구</h3>
+        <div class="related-links"><a href="/image-compress/">사진 용량 줄이기</a><a href="/webp/">WebP 변환</a><a href="/pdf-merge/">PDF 합치기·나누기</a><a href="/spell-check/">맞춤법·띄어쓰기 점검</a><a href="/qr/">QR코드 생성</a><a href="https://text.1yeol.com/" target="_blank" rel="noopener">글자수·바이트 세기 (text.1yeol.com)</a><a href="https://qr.1yeol.com/" target="_blank" rel="noopener">만료 없는 QR 생성기 (qr.1yeol.com)</a><a href="https://hub.1yeol.com/" target="_blank" rel="noopener">모두의 도구함 (hub.1yeol.com)</a></div>
+        <p class="fine">이 밖에 글자수·바이트만 빠르게 세고 싶다면 <a href="https://text.1yeol.com/">text.1yeol.com</a>, QR만 만들고 싶다면 <a href="https://qr.1yeol.com/">qr.1yeol.com</a>에서 같은 방식(브라우저 로컬)으로 쓸 수 있습니다. 도구가 30가지 넘게 모인 목록은 <a href="https://hub.1yeol.com/">hub.1yeol.com</a>에 있습니다.</p>
+      </div>
+  </div>
+  <section id="faq" class="section alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">FAQ</span>
+        <div>
+          <h2>자주 묻는 질문</h2>
+          <p>실제로 가장 많이 나오는 질문만 모았습니다.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary><span>NEIS 바이트는 어떻게 계산하나요?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>나이스(학교생활기록부)는 한글 3바이트, 영문·숫자·공백 1바이트, 줄바꿈 2바이트로 셉니다. 이 도구는 그 기준으로 계산하며, 기관 안내가 다르면 그 기준을 따르세요.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span>EUC-KR 바이트와 UTF-8 바이트는 무엇이 다른가요?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>EUC-KR은 한글을 2바이트로, UTF-8은 한글을 3바이트로 셉니다. 공기업 자소서는 아직 EUC-KR 기준이 많고, 웹·앱은 UTF-8이 표준입니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span>이모지나 줄바꿈도 글자 수에 들어가나요?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>글자 수는 눈에 보이는 한 글자를 기준으로 세므로 이모지 한 개도 1자이고 줄바꿈도 1자입니다. 공백 제외는 스페이스·탭·줄바꿈을 모두 뺍니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span>문장 수는 어떻게 세나요?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>마침표·물음표·느낌표(。！？ 포함)로 끝나는 구간을 문장으로 셉니다. 줄바꿈만 있으면 문장으로 세지 않습니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span>입력한 글이 저장되거나 전송되나요?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>아니요. 계산은 브라우저 안에서만 이루어지고, 새로고침하면 입력한 글도 사라집니다. 복사해 두세요.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span>글자 수 제한이 있는 곳에 붙여넣어도 되나요?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>이 도구는 세기만 하고 원본을 바꾸지 않습니다. 복사 버튼으로 결과를 복사해 지원서에 붙여넣으면 됩니다.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5"/><path d="M5 19h14"/></svg></span>
+      <span>파일다이어트</span>
+    </div>
+    <p class="foot-note">사진·PDF·글자·QR 도구입니다. 모든 처리는 이용자의 브라우저에서 이루어지며 파일과 입력 내용은 서버로 전송·저장되지 않습니다. 결과의 화질·용량은 원본과 설정에 따라 달라지므로, 중요한 제출 전에는 내려받은 파일을 한 번 열어 확인하세요.</p>
+    <ul class="foot-sources">
+      <li>이미지 처리 <span>브라우저 Canvas API</span></li><li>PDF 처리 <span>pdf-lib (MIT)</span></li><li>ZIP 묶기 <span>JSZip (MIT)</span></li><li>QR 생성 <span>qrcode (MIT)</span></li>
+    </ul>
+    <p class="foot-more">함께 쓰면 좋은 곳 — <a href="https://text.1yeol.com/" target="_blank" rel="noopener">글자수·바이트 세기 text.1yeol.com</a> · <a href="https://qr.1yeol.com/" target="_blank" rel="noopener">만료 없는 QR qr.1yeol.com</a> · <a href="https://hub.1yeol.com/" target="_blank" rel="noopener">모두의 도구함 hub.1yeol.com</a></p>
+    <p class="foot-copy">© 2026 파일다이어트 · 파일과 글은 이 브라우저 안에서만 처리됩니다.</p>
+    <p class="foot-legal"><a href="/privacy">개인정보처리방침</a> · <a href="/">홈</a></p>
+  </div>
+</footer>
+
+<script src="/vendor/pdf-lib.min.js?v=20261231" defer></script>
+<script src="/vendor/jszip.min.js?v=20261231" defer></script>
+<script src="/vendor/qrcode.min.js?v=20261231" defer></script>
+<script src="/i18n.js?v=20261231" defer></script>
+<script src="/spell-rules.js?v=20261231" defer></script>
+<script src="/app.js?v=20261231" defer></script>
+</body>
+</html>

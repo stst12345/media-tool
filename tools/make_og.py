@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""og:image (1200×630) 생성 — 파일다이어트.
+"""og:image (1200×630) 생성 — 파일다이어트 6종.
 
 실행: python3 tools/make_og.py
 """
@@ -16,6 +16,15 @@ INK = (255, 255, 255)
 MUTED = (176, 205, 198)
 AMBER = (244, 207, 138)
 MINT = (143, 224, 184)
+
+TOOLS = [
+    ("사진 압축", "100KB · 200KB"),
+    ("WebP 변환", "PNG ↔ JPG"),
+    ("PDF 합치기", "병합 · 쪽 나누기"),
+    ("글자수 세기", "NEIS · EUC-KR"),
+    ("맞춤법 점검", "200가지 규칙"),
+    ("QR 생성", "URL · Wi-Fi"),
+]
 
 
 def font(size):
@@ -35,50 +44,40 @@ def grad():
 def main():
     img = grad()
     d = ImageDraw.Draw(img, "RGBA")
-    # 배경 장식
-    d.ellipse([860, -180, 1400, 380], fill=(244, 207, 138, 26))
-    d.ellipse([-160, 420, 360, 900], fill=(143, 224, 184, 18))
+    d.ellipse([820, -200, 1420, 400], fill=(244, 207, 138, 24))
+    d.ellipse([-180, 400, 380, 940], fill=(143, 224, 184, 16))
 
     # 브랜드
-    d.rounded_rectangle([72, 60, 128, 116], radius=14, fill=(18, 85, 77))
-    d.line([(92, 76), (100, 100), (108, 76)], fill=AMBER, width=5, joint="curve")
-    d.line([(88, 104), (112, 104)], fill=AMBER, width=5)
-    d.text((142, 74), "파일다이어트", font=font(30), fill=INK)
+    d.rounded_rectangle([72, 58, 126, 112], radius=14, fill=(18, 85, 77))
+    d.line([(90, 74), (99, 98), (108, 74)], fill=AMBER, width=5, joint="curve")
+    d.line([(86, 102), (112, 102)], fill=AMBER, width=5)
+    d.text((140, 72), "파일다이어트", font=font(30), fill=INK)
 
-    # 배지
-    d.rounded_rectangle([72, 150, 392, 198], radius=24, fill=(192, 128, 31, 40))
-    d.text((94, 160), "서버 전송 0 B · 회원가입 없음", font=font(21), fill=AMBER)
+    d.rounded_rectangle([72, 144, 470, 192], radius=24, fill=(192, 128, 31, 40))
+    d.text((94, 154), "무료 6종 · 서버 전송 0 B · 회원가입 없음", font=font(20), fill=AMBER)
 
-    # 제목
-    t = font(58)
-    d.text((72, 214), "사진·PDF 용량,", font=t, fill=INK, stroke_width=1, stroke_fill=INK)
-    d.text((72, 288), "서버로 안 보내고", font=t, fill=INK, stroke_width=1, stroke_fill=INK)
-    d.text((72, 362), "줄입니다", font=t, fill=INK, stroke_width=1, stroke_fill=INK)
-    d.rounded_rectangle([76, 440, 258, 451], radius=6, fill=AMBER)
+    t = font(62)
+    d.text((72, 212), "사진·PDF·글자·QR,", font=t, fill=INK, stroke_width=1, stroke_fill=INK)
+    d.text((72, 292), "서버로 안 보내고", font=t, fill=INK, stroke_width=1, stroke_fill=INK)
+    d.text((72, 372), "한곳에서", font=t, fill=INK, stroke_width=1, stroke_fill=INK)
+    d.rounded_rectangle([78, 452, 250, 463], radius=6, fill=AMBER)
 
-    d.text((72, 484), "사진 용량 줄이기 · 포맷 변환 · PDF 합치기", font=font(25), fill=MUTED)
-    d.text((72, 524), "브라우저 안에서 1초, 업로드도 저장도 없습니다", font=font(25), fill=MUTED)
+    d.text((72, 494), "사진 압축 · WebP 변환 · PDF 합치기", font=font(24), fill=MUTED)
+    d.text((72, 532), "글자수 세기 · 맞춤법 점검 · QR 생성", font=font(24), fill=MUTED)
 
-    # 파일 카드
-    cx, cy = 772, 168
-    d.rounded_rectangle([cx, cy, cx + 372, cy + 342], radius=24, fill=(255, 255, 255, 16),
-                        outline=(255, 255, 255, 40), width=2)
-    d.text((cx + 28, cy + 24), "전송 모니터", font=font(18), fill=MUTED)
-    d.ellipse([cx + 300, cy + 30, cx + 310, cy + 40], fill=MINT)
-    d.text((cx + 26, cy + 56), "0", font=font(84), fill=INK)
-    d.text((cx + 84, cy + 108), "개", font=font(24), fill=MUTED)
-    d.text((cx + 28, cy + 150), "서버로 올라간 파일", font=font(20), fill=MUTED)
-    rows = [("JPG", "4.8MB", "182KB"), ("PNG", "2.1MB", "96KB")]
-    y = cy + 190
-    for fmt, before, after in rows:
-        d.rounded_rectangle([cx + 28, y, cx + 88, y + 34], radius=8, fill=(255, 255, 255, 26))
-        d.text((cx + 40, y + 7), fmt, font=font(17), fill=INK)
-        d.text((cx + 104, y + 6), before, font=font(19), fill=MUTED)
-        d.text((cx + 210, y + 6), "→", font=font(19), fill=(143, 180, 172))
-        d.text((cx + 262, y + 6), after, font=font(19), fill=MINT)
-        y += 50
-    d.rounded_rectangle([cx + 28, y + 4, cx + 344, y + 14], radius=5, fill=(255, 255, 255, 30))
-    d.rounded_rectangle([cx + 28, y + 4, cx + 262, y + 14], radius=5, fill=MINT)
+    # 오른쪽: 6종 카드
+    cx, cy, cw = 764, 118, 372
+    ch = 62
+    d.rounded_rectangle([cx, cy, cx + cw, cy + 3 * 76 + 18], radius=26, fill=(255, 255, 255, 14),
+                        outline=(255, 255, 255, 38), width=2)
+    for i, (name, sub) in enumerate(TOOLS):
+        col = i % 2
+        row = i // 2
+        bx = cx + 18 + col * 178
+        by = cy + 18 + row * 76
+        d.rounded_rectangle([bx, by, bx + 168, by + 62], radius=14, fill=(255, 255, 255, 20))
+        d.text((bx + 14, by + 10), name, font=font(21), fill=INK)
+        d.text((bx + 14, by + 36), sub, font=font(15), fill=MINT)
 
     out = ROOT / "og-image.png"
     img.save(out, "PNG", optimize=True)

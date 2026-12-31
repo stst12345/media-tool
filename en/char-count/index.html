@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e4a43">
+<title>Character counter — with and without spaces, NEIS and UTF-8 bytes | FileDiet</title>
+<meta name="description" content="Count characters with and without spaces, NEIS, EUC-KR and UTF-8 bytes, words, lines and sentences as you type, plus a goal gauge. Nothing is uploaded.">
+<meta name="keywords" content="character counter, letter count, byte counter, korean cover letter length, neis byte, euc-kr byte, utf-8 byte, word count">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="naver-site-verification" content="2537a7cd0764a9526de662a5857aba3e76c65d10" />
+<link rel="canonical" href="https://file.1yeol.com/en/char-count/">
+<link rel="alternate" hreflang="ko" href="https://file.1yeol.com/char-count/">
+<link rel="alternate" hreflang="en" href="https://file.1yeol.com/en/char-count/">
+<link rel="alternate" hreflang="x-default" href="https://file.1yeol.com/char-count/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:site_name" content="FileDiet">
+<meta property="og:title" content="Character counter — with and without spaces, NEIS and UTF-8 bytes | FileDiet">
+<meta property="og:description" content="Count characters with and without spaces, NEIS, EUC-KR and UTF-8 bytes, words, lines and sentences as you type, plus a goal gauge. Nothing is uploaded.">
+<meta property="og:url" content="https://file.1yeol.com/en/char-count/">
+<meta property="og:image" content="https://file.1yeol.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Character counter — with and without spaces, NEIS and UTF-8 bytes | FileDiet">
+<meta name="twitter:description" content="Count characters with and without spaces, NEIS, EUC-KR and UTF-8 bytes, words, lines and sentences as you type, plus a goal gauge. Nothing is uploaded.">
+<meta name="twitter:image" content="https://file.1yeol.com/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e4a43'/%3E%3Cpath d='M32 14v26m0 0 9-9m-9 9-9-9' fill='none' stroke='%23f4c15d' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M18 46h28' stroke='%23f4c15d' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css?v=20261231">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3132562341790872" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "WebApplication",
+        "SoftwareApplication"
+      ],
+      "@id": "https://file.1yeol.com/en/char-count/#app",
+      "name": "Character counter with byte counts",
+      "url": "https://file.1yeol.com/en/char-count/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "en",
+      "browserRequirements": "A modern browser with JavaScript and Canvas (Chrome, Edge, Safari, Firefox)",
+      "description": "Count characters with and without spaces, NEIS, EUC-KR and UTF-8 bytes, words, lines and sentences, with a goal gauge — free and fully in the browser.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Characters with and without spaces",
+        "NEIS, EUC-KR and UTF-8 byte counts",
+        "Words, lines and sentences",
+        "Goal gauge and over-limit warning",
+        "One-click copy and reset",
+        "Browser-local counting with no uploads"
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "FileDiet",
+        "url": "https://file.1yeol.com/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How are NEIS bytes counted?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "NEIS counts Hangul as 3 bytes, ASCII and spaces as 1 byte and a line break as 2 bytes. This tool follows that rule; if a notice says otherwise, follow the notice."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between EUC-KR and UTF-8 bytes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "EUC-KR counts Hangul as 2 bytes and UTF-8 as 3. Korean public-sector applications often still use EUC-KR, while the web uses UTF-8."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do emoji and line breaks count as characters?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Characters follow what you see, so one emoji is one character and a line break is one. The no-spaces figure removes spaces, tabs and line breaks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How are sentences counted?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A sentence ends at a period, question mark or exclamation mark (including full-width ones). A lone line break does not create a sentence."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my text saved or uploaded?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Counting happens in your browser, and a refresh clears the text — copy it somewhere safe."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I paste this into a form with a limit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "This tool only measures; it never changes your original. Use Copy and paste the text into the application."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://file.1yeol.com/en/#howto-How to use it — Character counter with byte counts",
+      "name": "How to use it — Character counter with byte counts",
+      "inLanguage": "en",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Paste your text",
+          "text": "Numbers update as you type or paste."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Choose the rule",
+          "text": "Pick with or without spaces, NEIS, EUC-KR or UTF-8, then enter the goal."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Read the gauge",
+          "text": "See the characters left or the overage, then copy the text back out."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://file.1yeol.com/en/char-count/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://file.1yeol.com/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Character counter with byte counts",
+          "item": "https://file.1yeol.com/en/char-count/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body id="top" data-page="char-count">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="/en/" aria-label="FileDiet home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5"/><path d="M5 19h14"/></svg></span>
+      <span class="brand-text">FileDiet</span>
+    </a>
+    <nav class="head-nav" aria-label="Main menu">
+      <a href="/en/">Home</a>
+      <a href="/en/image-compress/">Compress</a>
+      <a href="/en/webp/">WebP</a>
+      <a href="/en/pdf-merge/">PDF</a>
+      <a href="/en/char-count/" class="is-here">Char count</a>
+      <a href="/en/spell-check/">Spell check</a>
+      <a href="/en/qr/">QR</a>
+    </nav>
+    <span class="head-badge" title="No file is uploaded">No upload</span>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <a class="lang-btn" href="/en/char-count/" hreflang="ko">KR</a><span class="lang-sep" aria-hidden="true">/</span><a class="lang-btn" href="/en/char-count/" aria-pressed="true" aria-current="page">EN</a>
+    </div>
+    <nav class="mob-nav" aria-label="Main menu">
+      <a href="/en/">Home</a><a href="/en/image-compress/">Compress</a><a href="/en/webp/">WebP</a><a href="/en/pdf-merge/">PDF</a><a href="/en/char-count/" class="is-here">Char count</a><a href="/en/spell-check/">Spell check</a><a href="/en/qr/">QR</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">Home</a><span aria-hidden="true">›</span><span aria-current="page">Character counter</span></nav>
+      <div class="hero-main">
+      <div class="hero-copy">
+        <p class="eyebrow">Lighten it before you upload</p>
+        <h1>Character counter<br><span class="hl"><em>spaces, bytes and a goal</em></span></h1>
+        <p class="hero-lead">Paste your text and get characters with and without spaces, NEIS, EUC-KR and UTF-8 bytes, plus words, lines and sentences. Set a goal and the gauge shows what is left.</p>
+        <div class="hero-cta"><a class="btn btn-primary" href="#tool">Open the tool</a><a class="btn btn-ghost" href="#compare">Compare at a glance</a></div>
+        <ul class="hero-facts"><li><span>0 B</span>uploaded</li><li><span>Free</span>no sign-up</li><li><span>Instant</span>runs in your browser</li></ul>
+      </div>
+            <div class="tldr">
+        <p class="tldr-label">Quick answer</p>
+        <p>Character counter calculates characters with and without spaces, NEIS, EUC-KR and UTF-8 bytes, and counts of words, lines and sentences the moment you type or paste. A goal gauge shows how much room is left or how far you are over. Text is counted only in your browser and never uploaded.</p>
+      </div>
+      </div>
+      
+    </div>
+  </section>
+  <div class="wrap">
+    <aside class="ad-wrap" aria-label="AD">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3132562341790872"
+           data-ad-slot="1132751591" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </aside>
+  </div>
+
+  <section id="tool" class="tool">
+    <div class="wrap">
+            <div class="sec-head">
+        <span class="sec-num">04</span>
+        <div>
+          <h2>Character counter <span class="h2-sub">spaces · bytes · goal gauge</span></h2>
+          <p>Counts characters with and without spaces, EUC-KR, NEIS and UTF-8 bytes, plus words, lines and sentences as you type. Set a goal to see a live gauge.</p>
+        </div>
+      </div>
+      <div class="tool-grid">
+        <div class="card form-card">
+          <div class="field">
+            <label for="cc-text">Text to count</label>
+            <textarea id="cc-text" class="text-area" rows="12" placeholder="Paste your cover letter or application text here. It stays in this browser and is never sent to a server." spellcheck="false"></textarea>
+          </div>
+          <div class="chips" aria-label="Common goals"><button type="button" class="chip" data-preset="gonggong" data-metric="euckr" data-target="1000">Public firm 1,000 B</button><button type="button" class="chip" data-preset="jaso" data-metric="chars" data-target="1000">Cover letter 1,000 chars</button><button type="button" class="chip" data-preset="neis" data-metric="neis" data-target="1500">NEIS record 1,500 B</button><button type="button" class="chip" data-preset="five" data-metric="chars" data-target="500">500 chars</button></div>
+          <div class="field-row">
+            <div class="field">
+              <label for="cc-metric">Goal metric</label>
+              <select id="cc-metric"><option value="chars">Characters (with spaces)</option><option value="charsNo">Characters (no spaces)</option><option value="euckr">EUC-KR bytes</option><option value="neis">NEIS bytes</option><option value="utf8">UTF-8 bytes</option></select>
+              <p class="hint">Byte rules vary slightly by institution. Always follow the official notice.</p>
+            </div>
+            <div class="field">
+              <label for="cc-target">Goal</label>
+              <input type="number" id="cc-target" value="1000" min="1" max="200000" step="10" inputmode="numeric">
+              <p class="hint">NEIS counts Hangul as 3 bytes, ASCII as 1 byte and a line break as 2 bytes.</p>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="cc-copy">Copy</button>
+            <button type="button" class="btn btn-text btn-sm" id="cc-clear">Reset</button>
+            <span class="action-note" id="cc-note" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="card result-card">
+          <div class="result-top">
+            <p class="result-label">Goal progress</p>
+            <p class="big-amount"><span id="cc-gauge-pct">0</span><small>%</small></p>
+            <p class="result-sub" id="cc-goal-note">Set a goal and add text to see your progress.</p>
+            <div class="gauge" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="cc-gauge">
+              <i id="cc-gauge-bar"></i>
+            </div>
+          </div>
+          <ul class="stat-grid" id="cc-stats"><li><span>With spaces</span><b id="cc-with">0</b></li><li><span>No spaces</span><b id="cc-without">0</b></li><li><span>EUC-KR</span><b id="cc-euckr">0</b></li><li><span>NEIS</span><b id="cc-neis">0</b></li><li><span>UTF-8</span><b id="cc-utf8">0</b></li><li><span>Words</span><b id="cc-words">0</b></li><li><span>Lines</span><b id="cc-lines">0</b></li><li><span>Sentences</span><b id="cc-sentences">0</b></li></ul>
+          <p class="fine">Your text is counted only in this browser and is never stored or sent. Characters follow what you see (emoji and combined marks count as one). Bytes use NEIS (Hangul 3B, ASCII 1B, line break 2B), EUC-KR (Hangul 2B, ASCII 1B) and UTF-8.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <aside class="ad-wrap" aria-label="AD">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3132562341790872"
+           data-ad-slot="1132751591" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </aside>
+  </div>
+
+  <section id="compare" class="section alt">
+    <div class="wrap">
+            <div class="sec-head">
+        <span class="sec-num">INFO</span>
+        <div>
+          <h2>At a glance</h2>
+          <p>Check the numbers first, then use the tool.</p>
+        </div>
+      </div>
+      <div class="tip-table-wrap">
+        <table class="tip-table">
+          <caption>How different destinations count</caption>
+          <thead>
+            <tr><th scope="col">Use</th><th scope="col">Counting rule</th><th scope="col">Common limit</th><th scope="col">Note</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Korean public-sector cover letter</th><td>EUC-KR bytes (Hangul 2B)</td><td>1,000B / 1,500B</td><td>About 500–750 Hangul characters</td></tr>
+<tr><th scope="row">Korean school record (NEIS)</th><td>NEIS bytes (Hangul 3B, line break 2B)</td><td>~1,500B per item</td><td>Line breaks also count as 2B</td></tr>
+<tr><th scope="row">Company cover letter</th><td>Characters with spaces</td><td>500 or 1,000</td><td>Usually includes spaces</td></tr>
+<tr><th scope="row">Blog title</th><td>Characters</td><td>100 (Naver)</td><td>Body has no fixed limit</td></tr>
+<tr><th scope="row">Social caption</th><td>Characters</td><td>2,200 (Instagram)</td><td>Hashtags included</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">Byte rules vary slightly between institutions. The limit written on the form always wins.</p>
+      <div class="steps-box">
+        <h3>How to use it</h3>
+        <ol class="steps"><li><b>1.</b> Numbers update as you type or paste.</li><li><b>2.</b> Pick with or without spaces, NEIS, EUC-KR or UTF-8, then enter the goal.</li><li><b>3.</b> See the characters left or the overage, then copy the text back out.</li></ol>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <aside class="ad-wrap" aria-label="AD">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3132562341790872"
+           data-ad-slot="1132751591" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </aside>
+  </div>
+
+  <section id="how" class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">SAFE</span>
+        <div>
+          <h2>So where do my files go? <span class="h2-sub">Nowhere</span></h2>
+          <p>Photos, PDFs and cover letters carry faces, ID numbers and contract details. That is why this site is built so that no file or text is ever sent anywhere.</p>
+        </div>
+      </div>
+      <div class="how-grid">
+        <article class="how-card">
+          <span class="how-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.3 3.1 7.6 7.5 9 4.4-1.4 7.5-4.7 7.5-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
+          </span>
+          <h3>Your browser does the work</h3>
+          <p>Compression and conversion use the browser's built-in <strong>Canvas</strong>; PDF work uses a library that ships with this page. Your own CPU does the job.</p>
+        </article>
+        <article class="how-card">
+          <span class="how-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.3 3.1 7.6 7.5 9 4.4-1.4 7.5-4.7 7.5-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
+          </span>
+          <h3>No upload requests are made</h3>
+          <p>While files are read and written, not one request leaves for a server. You can confirm it in the <strong>Network</strong> tab of your dev tools.</p>
+        </article>
+        <article class="how-card">
+          <span class="how-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.3 3.1 7.6 7.5 9 4.4-1.4 7.5-4.7 7.5-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
+          </span>
+          <h3>Nothing is left behind</h3>
+          <p>Neither files nor results are stored on a server; a refresh clears them from browser memory.</p>
+        </article>
+      </div>
+      <div class="how-strip">
+        <p><strong>How to check</strong> — Press <kbd>F12</kbd> (<kbd>⌥⌘I</kbd> on Mac), open the developer tools and pick <em>Fetch/XHR</em> in <em>Network</em>. Add a file and process it; no upload request appears.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+      <div class="related-box">
+        <h3>Other tools</h3>
+        <div class="related-links"><a href="/en/image-compress/">Compress photos</a><a href="/en/webp/">Convert to WebP</a><a href="/en/pdf-merge/">Merge & split PDFs</a><a href="/en/spell-check/">Spelling & spacing check</a><a href="/en/qr/">QR code generator</a><a href="https://text.1yeol.com/en/" target="_blank" rel="noopener">text.1yeol.com</a><a href="https://qr.1yeol.com/en/" target="_blank" rel="noopener">qr.1yeol.com</a><a href="https://hub.1yeol.com/en/" target="_blank" rel="noopener">hub.1yeol.com</a></div>
+        <p class="fine">For character and byte counts alone, <a href="https://text.1yeol.com/en/">text.1yeol.com</a> does the same thing, and <a href="https://qr.1yeol.com/en/">qr.1yeol.com</a> is the dedicated QR generator — both run fully in your browser. See <a href="https://hub.1yeol.com/en/">hub.1yeol.com</a> for the full list of tools.</p>
+      </div>
+  </div>
+  <section id="faq" class="section alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">FAQ</span>
+        <div>
+          <h2>Frequently asked questions</h2>
+          <p>The questions that come up most.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary><span>How are NEIS bytes counted?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>NEIS counts Hangul as 3 bytes, ASCII and spaces as 1 byte and a line break as 2 bytes. This tool follows that rule; if a notice says otherwise, follow the notice.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span>What is the difference between EUC-KR and UTF-8 bytes?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>EUC-KR counts Hangul as 2 bytes and UTF-8 as 3. Korean public-sector applications often still use EUC-KR, while the web uses UTF-8.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span>Do emoji and line breaks count as characters?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>Characters follow what you see, so one emoji is one character and a line break is one. The no-spaces figure removes spaces, tabs and line breaks.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span>How are sentences counted?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>A sentence ends at a period, question mark or exclamation mark (including full-width ones). A lone line break does not create a sentence.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span>Is my text saved or uploaded?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>No. Counting happens in your browser, and a refresh clears the text — copy it somewhere safe.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span>Can I paste this into a form with a limit?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>This tool only measures; it never changes your original. Use Copy and paste the text into the application.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5"/><path d="M5 19h14"/></svg></span>
+      <span>FileDiet</span>
+    </div>
+    <p class="foot-note">Photo, PDF, text and QR tools. Everything runs in your browser and no file or text is uploaded or stored. Quality and size depend on the original and settings — open your downloaded file once before an important submission.</p>
+    <ul class="foot-sources">
+      <li>Image processing <span>Browser Canvas API</span></li><li>PDF processing <span>pdf-lib (MIT)</span></li><li>ZIP packaging <span>JSZip (MIT)</span></li><li>QR generation <span>qrcode (MIT)</span></li>
+    </ul>
+    <p class="foot-more">Also useful — <a href="https://text.1yeol.com/en/" target="_blank" rel="noopener">text.1yeol.com</a> · <a href="https://qr.1yeol.com/en/" target="_blank" rel="noopener">qr.1yeol.com</a> · <a href="https://hub.1yeol.com/en/" target="_blank" rel="noopener">hub.1yeol.com</a></p>
+    <p class="foot-copy">© 2026 FileDiet · Files and text are processed only in your browser.</p>
+    <p class="foot-legal"><a href="/en/privacy">Privacy Policy</a> · <a href="/en/">Home</a></p>
+  </div>
+</footer>
+
+<script src="/vendor/pdf-lib.min.js?v=20261231" defer></script>
+<script src="/vendor/jszip.min.js?v=20261231" defer></script>
+<script src="/vendor/qrcode.min.js?v=20261231" defer></script>
+<script src="/i18n.js?v=20261231" defer></script>
+<script src="/spell-rules.js?v=20261231" defer></script>
+<script src="/app.js?v=20261231" defer></script>
+</body>
+</html>

@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://file.1yeol.com/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://file.1yeol.com/"/>
@@ -11,30 +11,132 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://file.1yeol.com/"/>
   </url>
   <url>
+    <loc>https://file.1yeol.com/image-compress/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://file.1yeol.com/image-compress/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://file.1yeol.com/en/image-compress/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://file.1yeol.com/image-compress/"/>
+  </url>
+  <url>
+    <loc>https://file.1yeol.com/webp/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://file.1yeol.com/webp/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://file.1yeol.com/en/webp/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://file.1yeol.com/webp/"/>
+  </url>
+  <url>
+    <loc>https://file.1yeol.com/pdf-merge/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://file.1yeol.com/pdf-merge/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://file.1yeol.com/en/pdf-merge/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://file.1yeol.com/pdf-merge/"/>
+  </url>
+  <url>
+    <loc>https://file.1yeol.com/char-count/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://file.1yeol.com/char-count/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://file.1yeol.com/en/char-count/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://file.1yeol.com/char-count/"/>
+  </url>
+  <url>
+    <loc>https://file.1yeol.com/spell-check/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://file.1yeol.com/spell-check/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://file.1yeol.com/en/spell-check/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://file.1yeol.com/spell-check/"/>
+  </url>
+  <url>
+    <loc>https://file.1yeol.com/qr/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://file.1yeol.com/qr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://file.1yeol.com/en/qr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://file.1yeol.com/qr/"/>
+  </url>
+  <url>
     <loc>https://file.1yeol.com/en/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://file.1yeol.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://file.1yeol.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://file.1yeol.com/"/>
   </url>
   <url>
+    <loc>https://file.1yeol.com/en/image-compress/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://file.1yeol.com/image-compress/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://file.1yeol.com/en/image-compress/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://file.1yeol.com/image-compress/"/>
+  </url>
+  <url>
+    <loc>https://file.1yeol.com/en/webp/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://file.1yeol.com/webp/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://file.1yeol.com/en/webp/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://file.1yeol.com/webp/"/>
+  </url>
+  <url>
+    <loc>https://file.1yeol.com/en/pdf-merge/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://file.1yeol.com/pdf-merge/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://file.1yeol.com/en/pdf-merge/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://file.1yeol.com/pdf-merge/"/>
+  </url>
+  <url>
+    <loc>https://file.1yeol.com/en/char-count/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://file.1yeol.com/char-count/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://file.1yeol.com/en/char-count/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://file.1yeol.com/char-count/"/>
+  </url>
+  <url>
+    <loc>https://file.1yeol.com/en/spell-check/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://file.1yeol.com/spell-check/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://file.1yeol.com/en/spell-check/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://file.1yeol.com/spell-check/"/>
+  </url>
+  <url>
+    <loc>https://file.1yeol.com/en/qr/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://file.1yeol.com/qr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://file.1yeol.com/en/qr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://file.1yeol.com/qr/"/>
+  </url>
+  <url>
     <loc>https://file.1yeol.com/privacy</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://file.1yeol.com/privacy"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://file.1yeol.com/en/privacy"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://file.1yeol.com/privacy"/>
   </url>
   <url>
     <loc>https://file.1yeol.com/en/privacy</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://file.1yeol.com/privacy"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://file.1yeol.com/en/privacy"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://file.1yeol.com/privacy"/>
+    <priority>0.3</priority>
   </url>
 </urlset>
