@@ -9,6 +9,21 @@ from strings import STRINGS
 def S(lang, key):
     return STRINGS[lang][key]
 
+EYEBROW = {
+    "ko": {
+        "default": "올리기 전에 한 번 깎으세요",
+        "char-count": "붙여넣으면 바로 세어 드립니다",
+        "spell-check": "제출 전에 한 번 훑어보세요",
+        "qr": "만료 없는 정적 QR",
+    },
+    "en": {
+        "default": "Lighten it before you upload",
+        "char-count": "Paste it and see the count",
+        "spell-check": "One last read before you send",
+        "qr": "Static, no expiry",
+    },
+}
+
 
 def hero(lang, slug, d, cta=None):
     crumbs = visible_crumbs(lang, slug, TOOL_LABELS.get(slug, {lang: d["h1"]})[lang]) if slug else ""
@@ -32,7 +47,7 @@ def hero(lang, slug, d, cta=None):
       {crumbs}
       <div class="hero-main">
       <div class="hero-copy">
-        <p class="eyebrow">{'올리기 전에 한 번 깎으세요' if lang == 'ko' else 'Lighten it before you upload'}</p>
+        <p class="eyebrow">{EYEBROW[lang][slug if slug in EYEBROW[lang] else 'default']}</p>
         <h1>{d['h1']}</h1>
         <p class="hero-lead">{d['lead']}</p>
         <div class="hero-cta">{cta}</div>

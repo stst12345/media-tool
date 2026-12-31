@@ -11,7 +11,7 @@ BASE = "https://file.1yeol.com"
 ADS_CLIENT = "ca-pub-3132562341790872"
 ADS_SLOT = "1132751591"
 NAVER_VERIFY = "2537a7cd0764a9526de662a5857aba3e76c65d10"
-ASSET_V = "20261231c"
+ASSET_V = "20261231d"
 BRAND = {"ko": "파일다이어트", "en": "FileDiet"}
 BRAND_TAG = {"ko": "사진·PDF·글자·QR 도구", "en": "Photo · PDF · text · QR tools"}
 
