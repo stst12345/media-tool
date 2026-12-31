@@ -1640,6 +1640,15 @@
     location.replace((LANG === 'en' ? '/en' : '') + target);
   })();
 
+  window.addEventListener('hashchange', function () {
+    if ((document.body.getAttribute('data-page') || 'home') !== 'home') return;
+    const map = { '#shrink': '/image-compress/', '#convert': '/webp/', '#pdf': '/pdf-merge/',
+                  '#tips': '/image-compress/', '#char': '/char-count/',
+                  '#spell': '/spell-check/', '#qr': '/qr/' };
+    const target = map[(location.hash || '').toLowerCase()];
+    if (target) location.replace((LANG === 'en' ? '/en' : '') + target);
+  });
+
   /* ---------- 테스트/디버그용 상태 (읽기 전용) ---------- */
   window.__FILEDIET = {
     version: '2026-12-31',
