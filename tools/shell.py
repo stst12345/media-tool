@@ -11,6 +11,7 @@ BASE = "https://file.1yeol.com"
 ADS_CLIENT = "ca-pub-3132562341790872"
 ADS_SLOT = "1132751591"
 NAVER_VERIFY = "2537a7cd0764a9526de662a5857aba3e76c65d10"
+ASSET_V = "20261231b"
 BRAND = {"ko": "파일다이어트", "en": "FileDiet"}
 BRAND_TAG = {"ko": "사진·PDF·글자·QR 도구", "en": "Photo · PDF · text · QR tools"}
 
@@ -100,7 +101,7 @@ def head(lang, *, slug, title, desc, keywords, og_title, og_desc, ld, extra=""):
 <meta name="twitter:description" content="{og_desc}">
 <meta name="twitter:image" content="{BASE}/og-image.png">
 {extra}<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e4a43'/%3E%3Cpath d='M32 14v26m0 0 9-9m-9 9-9-9' fill='none' stroke='%23f4c15d' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M18 46h28' stroke='%23f4c15d' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/style.css?v=20261231">
+<link rel="stylesheet" href="/style.css?v={ASSET_V}">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADS_CLIENT}" crossorigin="anonymous"></script>
 {ld}
 </head>"""
@@ -225,12 +226,12 @@ def footer(lang):
   </div>
 </footer>
 
-<script src="/vendor/pdf-lib.min.js?v=20261231" defer></script>
-<script src="/vendor/jszip.min.js?v=20261231" defer></script>
-<script src="/vendor/qrcode.min.js?v=20261231" defer></script>
-<script src="/i18n.js?v=20261231" defer></script>
-<script src="/spell-rules.js?v=20261231" defer></script>
-<script src="/app.js?v=20261231" defer></script>
+<script src="/vendor/pdf-lib.min.js?v={ASSET_V}" defer></script>
+<script src="/vendor/jszip.min.js?v={ASSET_V}" defer></script>
+<script src="/vendor/qrcode.min.js?v={ASSET_V}" defer></script>
+<script src="/i18n.js?v={ASSET_V}" defer></script>
+<script src="/spell-rules.js?v={ASSET_V}" defer></script>
+<script src="/app.js?v={ASSET_V}" defer></script>
 </body>
 </html>
 """
